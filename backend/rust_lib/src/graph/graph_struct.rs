@@ -2,7 +2,7 @@ use std::{fs::File, io::BufReader};
 
 use pyo3::prelude::*;
 
-use crate::graph::types::GraphMap;
+use crate::graph::{pathfinding::a_star_search, types::{Edge, GraphMap}};
 
 // Graph struct containing graph hashmap.
 #[pyclass]
@@ -21,7 +21,25 @@ impl Graph
         return Graph { graph_hashmap };
     }
 
-    pub fn display(&self)
+    /// Main function to perform A* search to obtain shortest route between start and end node ID if exists.
+    fn pathfind(&self, py: Python<'_>, start_node_id: i64, end_node_id: i64) -> PyResult<Option<Vec<Edge>>>
+    {
+        if self.graph_hashmap.contains_key(&start_node_id) && 
+            self.graph_hashmap.contains_key(&end_node_id)
+        {
+            let shortest_route: Option<Vec<Edge>> = py.detach(
+                || a_star_search(start_node_id, end_node_id, &self.graph_hashmap)
+            );
+
+            return Ok(shortest_route);
+        }
+        else
+        {
+            return Ok(None);
+        }
+    }
+
+    fn display(&self)
     {
         println!("{:?}", self.graph_hashmap);
     }

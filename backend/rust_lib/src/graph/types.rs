@@ -1,18 +1,21 @@
 use std::{cmp::Ordering, collections::HashMap};
 
+use pyo3::pyclass;
 use serde::Deserialize;
 
 /// Struct for edge data in each Node.
-#[derive(Deserialize, Debug)]
+#[pyclass(get_all, skip_from_py_object)]
+#[derive(Deserialize, Debug, Clone)]
 #[allow(dead_code)]
 pub struct Edge { 
-    pub index: Vec<i64>,
+    pub src_node_id: i64,
+    pub dst_node_id: i64,
     pub street_name: String,
     pub speed_kph: f32,
     pub travel_time_s: f32,
     pub length_m: f32,
     pub highway: String,
-    pub lat_long_coords: Vec<Vec<f32>>
+    pub lat_long_coords: Vec<(f32, f32)>
 }
 
 /// Struct for Node data.
