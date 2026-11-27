@@ -27,7 +27,7 @@ pub fn a_star_search(
     let end_node_long: f32 = end_node.long;
 
     // A* search loop.
-    while !node_id_priority_queue.is_empty() || !destination_reached
+    while !node_id_priority_queue.is_empty() && !destination_reached
     {
         if let Some(current_node_id_wrapper) = node_id_priority_queue.pop()
         {
@@ -49,7 +49,7 @@ pub fn a_star_search(
                 for edge in &node.edges
                 {
                     let dst_node_id: i64 = edge.dst_node_id;
-                    if visited_nodes_hashset.contains(&dst_node_id)
+                    if !visited_nodes_hashset.contains(&dst_node_id)
                     {
                         let dst_node: &Node = graph_hashmap.get(&dst_node_id).unwrap();
                         let dst_node_lat: f32 = dst_node.lat;
@@ -62,7 +62,6 @@ pub fn a_star_search(
                         );
 
                         // Calculate updated cost from heuristic.
-                        // Cost sign is flipped to make binary heap prioritise smaller costs.
                         let updated_cost: f32 = current_cost + edge.travel_time_s + hav_dist;
 
                         // Add dst node ID wrapper to priority queue.
