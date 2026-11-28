@@ -1,3 +1,5 @@
+from osmnx_utils.create_ball_tree import create_ball_tree
+import pickle
 import osmnx as ox
 import yaml
 import os
@@ -25,8 +27,12 @@ def download_graph(graph_config_path: str) -> str:
     bottom_lat: float = graph_config["bottom_right_geo_coord"]["lat"]
     right_long: float = graph_config["bottom_right_geo_coord"]["long"]
 
-    file_ext = ".mpk"
-    graph_path = os.path.join(map_dir_path, graph_name + file_ext)
+    graph_file_name = "graph.mpk"
+    balltree_file_name = "balltree.pkl"
+
+    map_dir_path = os.path.join(map_dir_path, graph_name)
+    graph_path = os.path.join(map_dir_path, graph_file_name)
+    balltree_path = os.path.join(map_dir_path, balltree_file_name)
 
     if not os.path.exists(map_dir_path):
         os.makedirs(map_dir_path)
@@ -50,12 +56,18 @@ def download_graph(graph_config_path: str) -> str:
 
         print(f"Saved graph to {graph_path}")
 
+        # Save BallTree of lat/long coordinates. Required for getting nearest node IDs given
+        # lat/long coordinates.
+        all_node_ids, ball_tree = create_ball_tree(graph_dict)
+        with open(balltree_path, "wb") as f:
+            pickle.dump({"node_ids": all_node_ids, "tree": ball_tree}, f)
+
     else:
         pass
 
     return graph_path
 
-def create_graph_dict(graph):
+def create_graph_dict(graph) -> dict:
     """
     Create graph dictionary containing nodes and their edges from OSMnx graph.
 
