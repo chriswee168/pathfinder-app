@@ -8,10 +8,14 @@ import rust_lib
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    graph_path = download_graph("osmnx_utils/graph_config.yaml")
+    graph_path, all_node_ids, ball_tree = download_graph("osmnx_utils/graph_config.yaml")
     print(f"Loading map data from {graph_path}")
-    test = rust_lib.create_graph(graph_path)
-    test.display()
+    graph_obj = rust_lib.create_graph(graph_path)
+
+    app.state.all_node_ids = all_node_ids
+    app.state.ball_tree = ball_tree
+    app.state.graph_obj = graph_obj
+
     yield
 
 app = FastAPI(lifespan=lifespan)

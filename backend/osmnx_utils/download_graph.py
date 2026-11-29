@@ -1,11 +1,13 @@
 from osmnx_utils.create_ball_tree import create_ball_tree
+from sklearn.neighbors import BallTree
 import pickle
 import osmnx as ox
 import yaml
 import os
 import msgpack
+import numpy as np
 
-def download_graph(graph_config_path: str) -> str:
+def download_graph(graph_config_path: str) -> tuple[str, np.ndarray, BallTree]:
     """
     Function to download a new OpenStreetMap graph or load an existing one.
 
@@ -14,6 +16,8 @@ def download_graph(graph_config_path: str) -> str:
     
     Returns:
         graph_path (str): File path to graph as MessagePack file.
+        all_node_ids (np.ndarray): Numpy array of all node IDs.
+        ball_tree (BallTree): BallTree used to obtain nearest node ID given lat/long coordinates.
     """
 
     with open(graph_config_path, "r") as f:
@@ -63,9 +67,13 @@ def download_graph(graph_config_path: str) -> str:
             pickle.dump({"node_ids": all_node_ids, "tree": ball_tree}, f)
 
     else:
-        pass
+        print(f"Loading ball tree from {balltree_path}")
+        with open(balltree_path, "rb") as f:
+            balltree_dict = pickle.load(f)
+            all_node_ids: np.ndarray = balltree_dict["node_ids"]
+            ball_tree: BallTree = balltree_dict["tree"]
 
-    return graph_path
+    return graph_path, all_node_ids, ball_tree
 
 def create_graph_dict(graph) -> dict:
     """
