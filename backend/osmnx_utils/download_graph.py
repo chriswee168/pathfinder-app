@@ -1,11 +1,13 @@
-from typing import Any
-from networkx import MultiDiGraph
+from osmnx_utils.create_ball_tree import create_ball_tree
+from sklearn.neighbors import BallTree
+import pickle
 import osmnx as ox
 import yaml
 import os
-import json
+import msgpack
+import numpy as np
 
-def load_graph(graph_config_path: str) -> dict:
+def download_graph(graph_config_path: str) -> tuple[str, np.ndarray, BallTree]:
     """
     Function to download a new OpenStreetMap graph or load an existing one.
 
@@ -13,7 +15,9 @@ def load_graph(graph_config_path: str) -> dict:
         graph_config_path (str): Path to YAML graph configuration file.
     
     Returns:
-        graph_dict (dict): Graph dictionary.
+        graph_path (str): File path to graph as MessagePack file.
+        all_node_ids (np.ndarray): Numpy array of all node IDs.
+        ball_tree (BallTree): BallTree used to obtain nearest node ID given lat/long coordinates.
     """
 
     with open(graph_config_path, "r") as f:
@@ -27,13 +31,18 @@ def load_graph(graph_config_path: str) -> dict:
     bottom_lat: float = graph_config["bottom_right_geo_coord"]["lat"]
     right_long: float = graph_config["bottom_right_geo_coord"]["long"]
 
-    graph_path = os.path.join(map_dir_path, f"{graph_name}.json")
+    graph_file_name = "graph.mpk"
+    balltree_file_name = "balltree.pkl"
+
+    map_dir_path = os.path.join(map_dir_path, graph_name)
+    graph_path = os.path.join(map_dir_path, graph_file_name)
+    balltree_path = os.path.join(map_dir_path, balltree_file_name)
 
     if not os.path.exists(map_dir_path):
         os.makedirs(map_dir_path)
 
     # Download graph and save as dictionary, or load existing graph dictionary from
-    # JSON.
+    # msgpack file.
     if not os.path.exists(graph_path):
         print(
             f"Downloading graph between (lat: {top_lat}, long: {left_long}) and "
@@ -46,22 +55,27 @@ def load_graph(graph_config_path: str) -> dict:
 
         graph_dict = create_graph_dict(graph)
         
-        with open(graph_path, "w") as f:
-            json.dump(graph_dict, f, indent=4)
+        with open(graph_path, "wb") as f:
+            f.write(msgpack.packb(graph_dict))
 
         print(f"Saved graph to {graph_path}")
 
+        # Save BallTree of lat/long coordinates. Required for getting nearest node IDs given
+        # lat/long coordinates.
+        all_node_ids, ball_tree = create_ball_tree(graph_dict)
+        with open(balltree_path, "wb") as f:
+            pickle.dump({"node_ids": all_node_ids, "tree": ball_tree}, f)
+
     else:
-        print(f"Loading existing graph {graph_path}")
+        print(f"Loading ball tree from {balltree_path}")
+        with open(balltree_path, "rb") as f:
+            balltree_dict = pickle.load(f)
+            all_node_ids: np.ndarray = balltree_dict["node_ids"]
+            ball_tree: BallTree = balltree_dict["tree"]
 
-        with open(graph_path, "r") as f:
-            graph_dict = json.load(f)
-            
-        print(f"Graph {graph_path} loaded.")
+    return graph_path, all_node_ids, ball_tree
 
-    return graph_path, graph_dict
-
-def create_graph_dict(graph):
+def create_graph_dict(graph) -> dict:
     """
     Create graph dictionary containing nodes and their edges from OSMnx graph.
 
@@ -109,7 +123,8 @@ def create_graph_dict(graph):
             highway = "/".join(highway)
         
         graph_dict[u]["edges"].append({
-            "index": (u, v, key), 
+            "src_node_id": u,
+            "dst_node_id": v,
             "street_name": street_name,
             "speed_kph": speed_kph,
             "travel_time_s": travel_time_s,

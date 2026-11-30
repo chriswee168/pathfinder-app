@@ -2,15 +2,20 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from api.v1 import pathfind
-from osmnx_utils.load_graph import load_graph
+from osmnx_utils.download_graph import download_graph
 import os
 import rust_lib
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    graph_path, graph = load_graph("osmnx_utils/graph_config.yaml")
-    test = rust_lib.create_graph(graph_path)
-    test.display()
+    graph_path, all_node_ids, ball_tree = download_graph("osmnx_utils/graph_config.yaml")
+    print(f"Loading map data from {graph_path}")
+    graph_obj = rust_lib.create_graph(graph_path)
+
+    app.state.all_node_ids = all_node_ids
+    app.state.ball_tree = ball_tree
+    app.state.graph_obj = graph_obj
+
     yield
 
 app = FastAPI(lifespan=lifespan)
