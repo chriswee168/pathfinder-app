@@ -6,19 +6,20 @@ router = APIRouter(prefix="/api/v1")
 
 @router.get("/route", status_code=status.HTTP_200_OK)
 def pathfind(
-    start_lat: float,
-    start_long: float,
-    end_lat: float,
-    end_long: float
+    request: Request,
+    src_lat: float,
+    src_long: float,
+    dst_lat: float,
+    dst_long: float
 ):
     """
-    Calculate map route between start and end geographical coordinates.
+    Calculate the shortest route between source and destination geographical coordinates.
 
     Parameters:
-        start_lat (float): Starting latitude.
-        start_long (float): Starting longitude.
-        end_lat (float): Ending latitude.
-        end_long (float): Ending longitude.
+        src_lat (float): Source latitude.
+        src_long (float): Source longitude.
+        dst_lat (float): Destination latitude.
+        end_long (float): Destination longitude.
     """
 
     # Get necessary variables from app state.
