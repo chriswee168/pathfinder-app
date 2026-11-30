@@ -1,25 +1,29 @@
 from fastapi import APIRouter, Request, status
 from sklearn.neighbors import BallTree
+from pydantic import BaseModel, Field
 import numpy as np
 
 router = APIRouter(prefix="/api/v1")
 
-@router.get("/route", status_code=status.HTTP_200_OK)
+# Pydantic models for geographical coordinates.
+class Coordinate(BaseModel):
+    lat: float = Field(strict=True, ge=-90.0, le=90.0)
+    long: float = Field(strict=True, ge=-180.0, le=180.0)
+
+class GeoCoords(BaseModel):
+    src: Coordinate
+    dst: Coordinate
+
+@router.post("/route", status_code=status.HTTP_200_OK)
 def pathfind(
     request: Request,
-    src_lat: float,
-    src_long: float,
-    dst_lat: float,
-    dst_long: float
+    coords: GeoCoords
 ):
     """
     Calculate the shortest route between source and destination geographical coordinates.
 
     Parameters:
-        src_lat (float): Source latitude.
-        src_long (float): Source longitude.
-        dst_lat (float): Destination latitude.
-        end_long (float): Destination longitude.
+        coords (GeoCoords): Request body to contain source and destination lat/long coordinates.
     """
 
     # Get necessary variables from app state.
@@ -29,8 +33,8 @@ def pathfind(
 
     # Get the nearest nodes IDs of source and destination geographical coordinates.
     coords_rad = np.radians([
-        [src_lat, src_long],
-        [dst_lat, dst_long]
+        [coords.src.lat, coords.src.long], 
+        [coords.dst.lat, coords.dst.long]
     ])
 
     dists_rad, idxs = ball_tree.query(coords_rad)
@@ -38,4 +42,4 @@ def pathfind(
     src_node_id = int(all_node_ids[idxs[0, 0]])
     dst_node_id = int(all_node_ids[idxs[1, 0]])
 
-    return {"src_id": src_node_id, "dst_id": dst_node_id}
+    return {"dist_rad": dists_rad.tolist(), "src_id": src_node_id, "dst_id": dst_node_id}
