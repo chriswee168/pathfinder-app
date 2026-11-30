@@ -1,4 +1,6 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Request, status
+from sklearn.neighbors import BallTree
+import numpy as np
 
 router = APIRouter(prefix="/api/v1")
 
@@ -18,4 +20,10 @@ def pathfind(
         end_lat (float): Ending latitude.
         end_long (float): Ending longitude.
     """
+
+    # Get necessary variables from app state.
+    all_node_ids: np.ndarray = request.app.state.all_node_ids
+    ball_tree: BallTree = request.app.state.ball_tree
+    graph_obj = request.app.state.graph_obj
+
     
