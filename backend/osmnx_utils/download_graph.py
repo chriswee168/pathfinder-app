@@ -123,10 +123,15 @@ def create_graph_dict(graph) -> dict:
 
         if isinstance(highway, list):
             highway = "/".join(highway)
+
+        # Include source and destination geographical coordinates.
+        src_coord = (graph_dict[u]["lat"], graph_dict[u]["long"])
+        dst_coord = (graph_dict[v]["lat"], graph_dict[v]["long"])
         
         graph_dict[u]["edges"].append({
-            "src_node_id": u,
             "dst_node_id": v,
+            "src_coord": src_coord,
+            "dst_coord": dst_coord,
             "street_name": street_name,
             "speed_kph": speed_kph,
             "travel_time_s": travel_time_s,
