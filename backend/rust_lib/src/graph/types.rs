@@ -8,8 +8,9 @@ use serde::Deserialize;
 #[derive(Deserialize, Debug, Clone)]
 #[allow(dead_code)]
 pub struct Edge { 
-    pub src_node_id: i64,
     pub dst_node_id: i64,
+    pub src_coord: (f32, f32),
+    pub dst_coord: (f32, f32),
     pub street_name: String,
     pub speed_kph: f32,
     pub travel_time_s: f32,
