@@ -15,7 +15,6 @@ pub struct Edge {
     pub speed_kph: f32,
     pub travel_time_s: f32,
     pub length_m: f32,
-    pub highway: String,
     pub lat_long_coords: Vec<(f32, f32)>
 }
 
