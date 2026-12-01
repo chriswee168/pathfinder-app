@@ -100,9 +100,6 @@ def create_graph_dict(graph) -> dict:
                 "edges": []
             }
         })
-
-    selected_edges = edges["maxspeed"].notna() & edges["name"].notna()
-    edges = edges[selected_edges]
     
     for index, row in edges.iterrows():
         u = index[0]
@@ -119,6 +116,11 @@ def create_graph_dict(graph) -> dict:
         # Convert lists to strings joined with forward slash.
         if isinstance(street_name, list):
             street_name = "/".join(street_name)
+        else:
+            # If street name not available.
+            if not isinstance(street_name, str):
+                street_name = "N/A"
+
         if isinstance(highway, list):
             highway = "/".join(highway)
         
