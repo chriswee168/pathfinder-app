@@ -42,4 +42,7 @@ def pathfind(
     src_node_id = int(all_node_ids[idxs[0, 0]])
     dst_node_id = int(all_node_ids[idxs[1, 0]])
 
+    # Call the A* searching algorithm on Rust backend and return list of Edge objects.
+    shortest_route = graph_obj.pathfind(src_node_id, dst_node_id)
+
     return {"dist_rad": dists_rad.tolist(), "src_id": src_node_id, "dst_id": dst_node_id}
