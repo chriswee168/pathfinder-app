@@ -70,6 +70,41 @@ def route_to_json(shortest_route: list) -> list[dict]:
 
         json_route.append(json_entry)
 
-    json_route_compressed = compress_json_route(json_route)
+    json_route_compressed = deduplicate_json_route(json_route)
+
+    return json_route_compressed
+    
+def deduplicate_json_route(json_route: list[dict]) -> list[dict]:
+    """
+    Reduce number of entries in JSON route by combining adjacent entries 
+    with the same street name.
+    """
+    json_route_compressed: list = []
+    count = 1 # Required for calculating average speed_kph.
+
+    for i, entry in enumerate(json_route, 1):
+        if not json_route_compressed:
+            json_route_compressed.append(entry)
+        else:
+            if entry["street_name"] == json_route_compressed[-1]["street_name"]:
+                # Update all the attributes of the latest recorded JSON entry if current 
+                # entry has same street name.
+                json_route_compressed[-1]["dst_coord"] = entry["dst_coord"] # Set new destination coordinate.
+                json_route_compressed[-1]["speed_kph"] += entry["speed_kph"] # Increment speed km/h.
+                json_route_compressed[-1]["travel_time_s"] += entry["travel_time_s"] # Increment travel time in secs.
+                json_route_compressed[-1]["length_m"] += entry["length_m"] # Increment road length in metres.
+                json_route_compressed[-1]["lat_long_coords"].extend(entry["lat_long_coords"]) # Append lat/long road coordinates.
+                
+                count += 1
+
+                # Calculate average of speed_kph if last entry.
+                if i == len(json_route):
+                    json_route_compressed[-1]["speed_kph"] /= count
+            else:
+                # Calculate average of speed_kph.
+                json_route_compressed[-1]["speed_kph"] /= count
+                # Append JSON entry to JSON list if new street name encountered.
+                json_route_compressed.append(entry)
+                count = 1
 
     return json_route_compressed
