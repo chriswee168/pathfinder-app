@@ -100,9 +100,6 @@ def create_graph_dict(graph) -> dict:
                 "edges": []
             }
         })
-
-    selected_edges = edges["maxspeed"].notna() & edges["name"].notna()
-    edges = edges[selected_edges]
     
     for index, row in edges.iterrows():
         u = index[0]
@@ -112,24 +109,29 @@ def create_graph_dict(graph) -> dict:
         speed_kph = row["speed_kph"]
         travel_time_s = row["travel_time"]
         length_m = row["length"]
-        highway = row["highway"]
         geometry = row["geometry"]
         lat_long_coords = [(lat, long) for long, lat in geometry.coords]
 
         # Convert lists to strings joined with forward slash.
         if isinstance(street_name, list):
             street_name = "/".join(street_name)
-        if isinstance(highway, list):
-            highway = "/".join(highway)
+        else:
+            # If street name not available.
+            if not isinstance(street_name, str):
+                street_name = "N/A"
+
+        # Include source and destination geographical coordinates.
+        src_coord = (graph_dict[u]["lat"], graph_dict[u]["long"])
+        dst_coord = (graph_dict[v]["lat"], graph_dict[v]["long"])
         
         graph_dict[u]["edges"].append({
-            "src_node_id": u,
             "dst_node_id": v,
+            "src_coord": src_coord,
+            "dst_coord": dst_coord,
             "street_name": street_name,
             "speed_kph": speed_kph,
             "travel_time_s": travel_time_s,
             "length_m": length_m,
-            "highway": highway,
             "lat_long_coords": lat_long_coords
         })
 
