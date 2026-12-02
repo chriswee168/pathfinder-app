@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Request, status
+from fastapi.concurrency import run_in_threadpool
 from sklearn.neighbors import BallTree
 from pydantic import BaseModel, Field
 import numpy as np
@@ -15,7 +16,7 @@ class GeoCoords(BaseModel):
     dst: Coordinate
 
 @router.post("/route", status_code=status.HTTP_200_OK)
-def pathfind(
+async def pathfind(
     request: Request,
     coords: GeoCoords
 ):
@@ -43,7 +44,7 @@ def pathfind(
     dst_node_id = int(all_node_ids[idxs[1, 0]])
 
     # Call the A* searching algorithm on Rust backend and return list of Edge objects.
-    shortest_route = graph_obj.pathfind(src_node_id, dst_node_id)
+    shortest_route = await run_in_threadpool(graph_obj.pathfind, src_node_id, dst_node_id)
 
     if shortest_route is not None:
 
