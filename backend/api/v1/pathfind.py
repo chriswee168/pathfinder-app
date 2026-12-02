@@ -86,23 +86,24 @@ def deduplicate_json_route(json_route: list[dict]) -> list[dict]:
         if not json_route_compressed:
             json_route_compressed.append(entry)
         else:
-            if entry["street_name"] == json_route_compressed[-1]["street_name"]:
+            latest_entry = json_route_compressed[-1]
+            if entry["street_name"] == latest_entry["street_name"]:
                 # Update all the attributes of the latest recorded JSON entry if current 
                 # entry has same street name.
-                json_route_compressed[-1]["dst_coord"] = entry["dst_coord"] # Set new destination coordinate.
-                json_route_compressed[-1]["speed_kph"] += entry["speed_kph"] # Increment speed km/h.
-                json_route_compressed[-1]["travel_time_s"] += entry["travel_time_s"] # Increment travel time in secs.
-                json_route_compressed[-1]["length_m"] += entry["length_m"] # Increment road length in metres.
-                json_route_compressed[-1]["lat_long_coords"].extend(entry["lat_long_coords"]) # Append lat/long road coordinates.
+                latest_entry["dst_coord"] = entry["dst_coord"] # Set new destination coordinate.
+                latest_entry["speed_kph"] += entry["speed_kph"] # Increment speed km/h.
+                latest_entry["travel_time_s"] += entry["travel_time_s"] # Increment travel time in secs.
+                latest_entry["length_m"] += entry["length_m"] # Increment road length in metres.
+                latest_entry["lat_long_coords"].extend(entry["lat_long_coords"]) # Append lat/long road coordinates.
                 
                 count += 1
 
                 # Calculate average of speed_kph if last entry.
                 if i == len(json_route):
-                    json_route_compressed[-1]["speed_kph"] /= count
+                    latest_entry["speed_kph"] /= count
             else:
                 # Calculate average of speed_kph.
-                json_route_compressed[-1]["speed_kph"] /= count
+                latest_entry["speed_kph"] /= count
                 # Append JSON entry to JSON list if new street name encountered.
                 json_route_compressed.append(entry)
                 count = 1
