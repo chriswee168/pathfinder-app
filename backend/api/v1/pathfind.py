@@ -45,4 +45,31 @@ def pathfind(
     # Call the A* searching algorithm on Rust backend and return list of Edge objects.
     shortest_route = graph_obj.pathfind(src_node_id, dst_node_id)
 
-    return {"dist_rad": dists_rad.tolist(), "src_id": src_node_id, "dst_id": dst_node_id}
+    if shortest_route is not None:
+
+        # Create JSON route.
+        json_route = route_to_json(shortest_route)
+
+        return json_route
+
+def route_to_json(shortest_route: list) -> list[dict]:
+    """
+    Convert the list of Edge objects to JSON list.
+    """
+    json_route: list = []
+    for entry in shortest_route:
+        json_entry = {
+            "src_coord": entry.src_coord,
+            "dst_coord": entry.dst_coord,
+            "street_name": entry.street_name,
+            "speed_kph": entry.speed_kph,
+            "travel_time_s": entry.travel_time_s,
+            "length_m": entry.length_m,
+            "lat_long_coords": entry.lat_long_coords
+        }
+
+        json_route.append(json_entry)
+
+    json_route_compressed = compress_json_route(json_route)
+
+    return json_route_compressed
