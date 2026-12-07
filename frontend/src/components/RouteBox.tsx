@@ -1,0 +1,54 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, type Dispatch, type SetStateAction } from "react";
+import { RouteList } from "./RouteList";
+
+/**
+ * Main component for storing and displaying list of routes for user.
+ */
+export function RouteBox()
+{
+  const [showList, setShowList] = useState<boolean>(false);
+
+  return (
+    <div className="absolute h-full w-80 flex flex-row-reverse">
+      <RouteTab showList={showList} setShowList={setShowList} />
+      <div className={`absolute bg-white/10 h-full w-full z-1 backdrop-blur-xs duration-500
+        ${showList ? 'translate-x-0' : '-translate-x-80'}`}
+        >
+          <h1 className="absolute text-[30px] text-gray-800 left-1/2 -translate-x-1/2 font-serif">PATHFINDER</h1>
+          <RouteList />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Tab to expand and hide list of routes.
+ */
+function RouteTab({showList, setShowList} : {showList: boolean, setShowList: Dispatch<SetStateAction<boolean>>})
+{
+  return (
+    <div className={`absolute flex bg-white/60 rounded-br-[15px] rounded-tr-[15px] backdrop-blur-xs
+      h-full w-10 -right-10 [writing-mode:vertical-rl] items-center justify-center select-none
+      text-[20px] hover:bg-white/90 z-1 duration-500
+      ${showList ? 'translate-x-0' : '-translate-x-80'}`}
+      onClick={() => setShowList(!showList)}>
+        <RouteTabIcon showList={showList} />
+    </div>
+  )
+}
+/**
+ * Manage route list tab icon.
+ */
+function RouteTabIcon({showList} : {showList: boolean})
+{
+  const arrowStyling: string = "absolute h-15 w-15 text-gray-800";
+  return (
+    <>
+      {showList ? 
+        <ChevronLeft className={arrowStyling} strokeLinecap="butt" strokeLinejoin="miter"/> : 
+        <ChevronRight className={arrowStyling} strokeLinecap="butt" strokeLinejoin="miter"/>
+      }
+    </>
+  )
+}

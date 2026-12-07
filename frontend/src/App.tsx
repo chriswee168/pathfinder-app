@@ -1,12 +1,12 @@
 import './App.css';
 import { MapBox } from './components/MapBox';
-import { RouteList } from './components/RouteList';
+import { RouteBox } from './components/RouteBox';
 
 export default function App() {
 
   return (
     <div className="flex">
-      <RouteList />
+      <RouteBox />
       <MapBox />
     </div>
   )
