@@ -3,7 +3,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { RouteList } from "./RouteList";
 
 /**
- * Main component for storing and displaying list of routes for user.
+ * Main component for storing all route related components.
  */
 export function RouteBox()
 {
