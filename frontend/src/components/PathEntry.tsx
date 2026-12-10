@@ -45,8 +45,8 @@ export function PathEntry()
       <div className="mt-1 mb-2">
         <table>
           <tbody>
-            {Object.entries(testDetails).map(entry => 
-              <tr>
+            {Object.entries(testDetails).map((entry, index) => 
+              <tr key={index}>
                 <th className={`${tableDataStyle} border-r pr-2 text-right`}>{entry[0]}</th>
                 <td className={`${tableDataStyle} pl-2 text-left`}>{entry[1]}</td>
               </tr>
