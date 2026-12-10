@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { RouteEntry, type RouteEntryType } from "./RouteEntry";
+import { RouteEntry } from "./RouteEntry";
 
 /**
  * Store and display route entries.
  */
 export function RouteList()
 {  
-  const [routeEntries, setRouteEntries] = useState<RouteEntryType[]>([]);
+  const [routeEntries, setRouteEntries] = useState<React.JSX.Element[]>([]);
   const noRoutesText = <p className="absolute flex text-white 
     text-4xl text-center top-1/2 -translate-y-1/2">
     No Routes
@@ -14,7 +14,7 @@ export function RouteList()
   
   useEffect(
     () => {
-      let newRouteEntries: RouteEntryType[] = [];
+      let newRouteEntries: React.JSX.Element[] = [];
 
       for (let i = 0; i < 10; i++)
       {
