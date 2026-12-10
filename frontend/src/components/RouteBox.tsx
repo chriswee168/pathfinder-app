@@ -2,6 +2,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { RouteList } from "./RouteList";
 
+type ShowListState = {
+  showList: boolean;
+  setShowList: Dispatch<SetStateAction<boolean>>;
+}
+
 /**
  * Main component for storing all route related components.
  */
@@ -25,7 +30,7 @@ export function RouteBox()
 /**
  * Tab to expand and hide list of routes.
  */
-function RouteTab({showList, setShowList} : {showList: boolean, setShowList: Dispatch<SetStateAction<boolean>>})
+function RouteTab({showList, setShowList}: ShowListState)
 {
   return (
     <div className={`absolute flex bg-white/60 rounded-br-[15px] rounded-tr-[15px] backdrop-blur-xs
