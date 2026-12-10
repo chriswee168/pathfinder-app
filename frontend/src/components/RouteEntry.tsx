@@ -1,7 +1,6 @@
-import { ArrowRight, Circle } from "lucide-react";
-import { useState } from "react";
-
-export type RouteEntryType = React.JSX.Element;
+import { ArrowDown, ArrowRight, Circle } from "lucide-react";
+import { useEffect, useState } from "react";
+import { PathEntry } from "./PathEntry";
 
 /**
  * Entry for storing all route details.
