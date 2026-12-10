@@ -30,7 +30,7 @@ function RouteTab({showList, setShowList} : {showList: boolean, setShowList: Dis
   return (
     <div className={`absolute flex bg-white/60 rounded-br-[15px] rounded-tr-[15px] backdrop-blur-xs
       h-full w-10 -right-10 [writing-mode:vertical-rl] items-center justify-center select-none
-      text-[20px] hover:bg-white/90 z-1 duration-500
+      text-[20px] hover:bg-white/90 z-1 duration-500 border-r-3 border-white/60
       ${showList ? 'translate-x-0' : '-translate-x-80'}`}
       onClick={() => setShowList(!showList)}>
         <RouteTabIcon showList={showList} />
