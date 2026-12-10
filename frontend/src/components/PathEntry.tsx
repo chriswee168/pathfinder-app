@@ -33,8 +33,8 @@ export function PathEntry()
   };
   
   return (
-    <div className={`relative w-full bg-gray-200 hover:bg-gray-300 rounded-[15px] 
-    pt-1.5 pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
+    <div className={`relative w-full bg-gray-white hover:bg-gray-100 rounded-[15px] 
+    pt-1.5 pl-2 pr-2 duration-500 overflow-hidden cursor-pointer ring-2 ring-gray-100
     ${showDetails ? "h-fit" : "h-10"}`} 
     onClick={(e) => {
       e.stopPropagation();
