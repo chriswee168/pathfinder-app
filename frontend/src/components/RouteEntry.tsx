@@ -28,10 +28,10 @@ export function RouteEntry()
 
   return (
     <div className={`relative shrink-0 w-70 bg-white
-    duration-500 rounded-[15px] p-2 select-none overflow-hidden cursor-pointer
+    duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-10"} `}>
       <div className="flex flex-row ring-2 ring-white hover:ring-gray-300
-      rounded-[15px] duration-500" onClick={() => setExpand(!expand)}>
+      rounded-[15px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
         <Circle fill="red" color="transparent" />
         <p className="pl-2 pr-1">Source</p>
         <ArrowRight strokeLinecap="butt" strokeLinejoin="miter"/>
