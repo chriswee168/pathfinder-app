@@ -29,7 +29,7 @@ export function RouteEntry()
   return (
     <div className={`relative shrink-0 w-70 bg-white hover:bg-gray-100 
     duration-500 rounded-[15px] p-2 select-none
-    ${expand ? "h-100" : "h-10"} `}
+    ${expand ? "h-fill" : "h-10"} `}
     onClick={() => setExpand(!expand)}>
       <div className="flex flex-row">
         <Circle fill="red" color="transparent" />
