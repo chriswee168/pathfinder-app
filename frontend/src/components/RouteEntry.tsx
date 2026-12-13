@@ -27,7 +27,7 @@ export function RouteEntry()
     );
 
   return (
-    <div className={`relative shrink-0 w-70 bg-white
+    <div className={`shrink-0 w-70 bg-white
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-10"} `}>
       <div className="flex flex-row ring-2 ring-white hover:ring-gray-300
