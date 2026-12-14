@@ -47,7 +47,7 @@ export function MapBox()
           </Source>
         </Map>
       </div>
-      <RouteModal modalMsg="CREATE NEW ROUTE"/>
+      <RouteModal modalMsg="Create New Route"/>
     </div>
   )
 }
