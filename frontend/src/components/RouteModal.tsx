@@ -44,26 +44,28 @@ export function RouteModal({modalMsg}: {modalMsg: string})
 function ModalTable({states}: {states: RouteEntryType})
 {
   return (
-    <form className="absolute top-10 w-full">
-     <table className="text-left border-2 w-full">
-       <thead>
-        <tr>
-          <th></th>
-          <th>Latitude (deg)</th>
-          <th>Longitude (deg)</th>
-        </tr>
-       </thead>
+    <form className="w-120">
+     <table className="text-left w-full table-fixed">
+      <colgroup>
+        <col className="w-38" />
+      </colgroup>
        <tbody>
-         <tr>
-           <th>Source:</th>
-           <td><ModalTableInput geoValue={states.srcLat}/></td>
-           <td><ModalTableInput geoValue={states.srcLong}/></td>
-         </tr>
-         <tr>
-           <th>Destination:</th>
-           <td><ModalTableInput geoValue={states.dstLat}/></td>
-           <td><ModalTableInput geoValue={states.dstLong}/></td>
-         </tr>
+          <tr>
+            <th className="font-normal">Start Latitude (deg)</th>
+            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLat}/></td>
+          </tr>
+          <tr>
+            <th className="font-normal">Start Longitude (deg)</th>
+            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLong}/></td>
+          </tr>
+          <tr>
+           <th className="font-normal">Stop Latitude (deg)</th>
+           <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
+          </tr>
+          <tr>
+            <th className="font-normal">Stop Latitude (deg)</th>
+            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLong}/></td>
+          </tr>
        </tbody>
      </table>
    </form>
