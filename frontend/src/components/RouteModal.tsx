@@ -1,6 +1,13 @@
 import { X } from "lucide-react";
 import { useState } from "react";
 
+type RouteEntryType = {
+  srcLat: number,
+  srcLong: number,
+  dstLat: number,
+  dstLong: number
+}
+
 /**
  * Modal window to add a new route entry or configure an existing one.
  */
@@ -22,10 +29,57 @@ export function RouteModal({modalMsg}: {modalMsg: string})
             <div className="flex flex-row">
               <h1 className="absolute text-3xl pl-1.5 text-gray-800">{modalMsg}</h1>
             </div>
-            
+            <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
           </div>
         </div>
       }
     </>
+  )
+}
+
+/**
+ * Displays editable latitude and longtitude coordinates for route source
+ * and destination.
+ */
+function ModalTable({states}: {states: RouteEntryType})
+{
+  return (
+    <form className="absolute top-10 w-full">
+     <table className="text-left border-2 w-full">
+       <thead>
+        <tr>
+          <th></th>
+          <th>Latitude (deg)</th>
+          <th>Longitude (deg)</th>
+        </tr>
+       </thead>
+       <tbody>
+         <tr>
+           <th>Source:</th>
+           <td><ModalTableInput geoValue={states.srcLat}/></td>
+           <td><ModalTableInput geoValue={states.srcLong}/></td>
+         </tr>
+         <tr>
+           <th>Destination:</th>
+           <td><ModalTableInput geoValue={states.dstLat}/></td>
+           <td><ModalTableInput geoValue={states.dstLong}/></td>
+         </tr>
+       </tbody>
+     </table>
+   </form>
+  )
+}
+
+/**
+ * Custom component for modal table inputs.
+ */
+function ModalTableInput({geoValue}: {geoValue: number})
+{
+  return (
+    <input type="number" defaultValue={geoValue}
+    className="[appearance:textfield] 
+    [&::-webkit-outer-spin-button]:appearance-none 
+    [&::-webkit-inner-spin-button]:appearance-none"
+    onWheel={(e) => e.currentTarget.blur()} />
   )
 }
