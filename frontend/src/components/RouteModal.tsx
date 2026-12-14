@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { Circle, X } from "lucide-react";
 import { useState } from "react";
 
 type RouteEntryType = {
@@ -38,6 +38,8 @@ export function RouteModal({modalMsg}: {modalMsg: string})
                   <ModalTableInput geoValue={0}/>
                 </div>
               </div>
+              <button className="rounded-[15px] bg-gray-50 hover:bg-gray-100 cursor-pointer w-40 h-12 
+              text-2xl" type="submit">Apply</button>
             </div>
           </div>
         </div>
