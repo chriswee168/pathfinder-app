@@ -79,7 +79,9 @@ function ModalTableInput({geoValue}: {geoValue: number})
     <input type="number" defaultValue={geoValue}
     className="[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
-    [&::-webkit-inner-spin-button]:appearance-none"
+    [&::-webkit-inner-spin-button]:appearance-none
+    h-full w-full p-2 rounded-[15px] bg-gray-50
+    focus:outline-none focus:bg-gray-100"
     onWheel={(e) => e.currentTarget.blur()} />
   )
 }
