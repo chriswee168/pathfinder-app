@@ -53,20 +53,24 @@ function ModalTable({states}: {states: RouteEntryType})
         </colgroup>
         <tbody>
           <tr>
-            <th className="font-normal">Start Latitude (deg)</th>
+            <th className="font-normal">Start Latitude</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLat}/></td>
+            <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Start Longitude (deg)</th>
+            <th className="font-normal">Start Longitude</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLong}/></td>
+            <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Stop Latitude (deg)</th>
+            <th className="font-normal">Stop Latitude</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
+            <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Stop Latitude (deg)</th>
+            <th className="font-normal">Stop Longitude</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLong}/></td>
+            <td><span className="text-2xl">&deg;</span></td>
           </tr>
         </tbody>
       </table>
