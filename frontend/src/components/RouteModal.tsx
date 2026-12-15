@@ -1,11 +1,14 @@
 import { Circle, X } from "lucide-react";
-import { useState } from "react";
+import { useState, type Dispatch, type SetStateAction } from "react";
 
-type RouteEntryType = {
+type ModalFormType = {
   srcLat: number,
   srcLong: number,
   dstLat: number,
-  dstLong: number
+  dstLong: number,
+  red: number,
+  green: number,
+  blue: number
 }
 
 /**
@@ -13,7 +16,7 @@ type RouteEntryType = {
  */
 export function RouteModal({modalMsg}: {modalMsg: string})
 {
-  const [showModal, setShowModal] = useState(true);
+  const [showModal, setShowModal] = useState<boolean>(true);
 
   return (
     <>
@@ -30,7 +33,10 @@ export function RouteModal({modalMsg}: {modalMsg: string})
               <h1 className="text-3xl text-gray-800 pt-2">{modalMsg}</h1>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
+              <ModalForm setModalShow={setShowModal} states={{
+                srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2,
+                red: 0, blue: 0, green: 0
+              }} />
             </div>
           </div>
         </div>
@@ -78,9 +84,9 @@ function ModalTable({states}: {states: RouteEntryType})
         <h1 className="">Route Colour</h1>
         <div className="flex items-center gap-2">
           <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-          <ModalFormInput name="Red" geoValue={0} width="w-12"/>
-          <ModalFormInput name="Green" geoValue={0} width="w-12"/>
-          <ModalFormInput name="Blue" geoValue={0} width="w-12"/>
+          <ModalFormInput name="Red" geoValue={states.red} width="w-12"/>
+          <ModalFormInput name="Green" geoValue={states.green} width="w-12"/>
+          <ModalFormInput name="Blue" geoValue={states.blue} width="w-12"/>
         </div>
       </div>
       <div className="flex flex-row-reverse">
