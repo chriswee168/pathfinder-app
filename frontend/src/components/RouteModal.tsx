@@ -20,7 +20,7 @@ export function RouteModal({modalMsg}: {modalMsg: string})
       {
       showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-130 h-101 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-130 h-87 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -40,8 +40,10 @@ export function RouteModal({modalMsg}: {modalMsg: string})
                 <ModalTableInput geoValue={0}/>
                 <ModalTableInput geoValue={0}/>
               </div>
-              <button className="rounded-[15px] bg-gray-50 hover:bg-gray-100 cursor-pointer w-40 h-12 
-              text-2xl" type="submit">Apply</button>
+            </div>
+            <div className="flex flex-row-reverse">
+              <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
+              cursor-pointer w-25 h-12 text-2xl mr-3 pb-1" type="submit">Apply</button>
             </div>
           </div>
         </div>
