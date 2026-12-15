@@ -31,14 +31,14 @@ export function RouteModal({modalMsg}: {modalMsg: string})
             </div>
             <div className="flex flex-col items-center gap-2">
               <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
-              <h1 className="text-2xl text-gray-800">Edit Route Colour</h1>
-              <div className="flex items-center gap-2">
-                <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-                <div className="flex items-center gap-2 w-40">
-                  <ModalTableInput geoValue={0}/>
-                  <ModalTableInput geoValue={0}/>
-                  <ModalTableInput geoValue={0}/>
-                </div>
+            </div>
+            <div className="flex flex-row gap-6 mt-1 items-center">
+              <h1 className="pl-5">Edit Route Colour</h1>
+              <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
+              <div className="flex items-center gap-2 w-40">
+                <ModalTableInput geoValue={0}/>
+                <ModalTableInput geoValue={0}/>
+                <ModalTableInput geoValue={0}/>
               </div>
               <button className="rounded-[15px] bg-gray-50 hover:bg-gray-100 cursor-pointer w-40 h-12 
               text-2xl" type="submit">Apply</button>
