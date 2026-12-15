@@ -26,8 +26,10 @@ export function RouteModal({modalMsg}: {modalMsg: string})
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
               onClick={() => setShowModal(!showModal)} />
             </div>
-            <div className="flex flex-col items-center gap-2">
+            <div className="flex flex-col pl-5 mb-2">
               <h1 className="text-3xl text-gray-800 pt-2">{modalMsg}</h1>
+            </div>
+            <div className="flex flex-col items-center gap-2">
               <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
               <h1 className="text-2xl text-gray-800">Edit Route Colour</h1>
               <div className="flex items-center gap-2">
