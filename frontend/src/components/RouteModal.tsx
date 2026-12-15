@@ -54,22 +54,22 @@ function ModalTable({states}: {states: RouteEntryType})
         <tbody>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLat" geoValue={states.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLong" geoValue={states.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLat" geoValue={states.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLong" geoValue={states.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
         </tbody>
@@ -78,9 +78,9 @@ function ModalTable({states}: {states: RouteEntryType})
         <h1 className="">Route Colour</h1>
         <div className="flex items-center gap-2">
           <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-          <ModalTableInput geoValue={0} width="w-12"/>
-          <ModalTableInput geoValue={0} width="w-12"/>
-          <ModalTableInput geoValue={0} width="w-12"/>
+          <ModalFormInput name="Red" geoValue={0} width="w-12"/>
+          <ModalFormInput name="Green" geoValue={0} width="w-12"/>
+          <ModalFormInput name="Blue" geoValue={0} width="w-12"/>
         </div>
       </div>
       <div className="flex flex-row-reverse">
@@ -94,10 +94,12 @@ function ModalTable({states}: {states: RouteEntryType})
 /**
  * Custom component for modal table inputs.
  */
-function ModalTableInput({geoValue, width = "w-full"}: {geoValue: number, width?: string})
+function ModalFormInput(
+  {geoValue, name, width = "w-full"}: {geoValue: number, name: string, width?: string}
+)
 {
   return (
-    <input type="number" defaultValue={geoValue}
+    <input type="number" name={name} defaultValue={geoValue}
     className={`[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
