@@ -15,9 +15,9 @@ export function RouteBox()
   const [showList, setShowList] = useState<boolean>(false);
 
   return (
-    <div className="absolute h-full w-80 flex flex-row-reverse z-10">
+    <div className="absolute h-full w-80 flex flex-row-reverse">
       <RouteTab showList={showList} setShowList={setShowList} />
-      <div className={`absolute bg-white/10 h-full w-full backdrop-blur-xs duration-500
+      <div className={`absolute bg-white/10 h-full w-full backdrop-blur-xs duration-500 z-10
         ${showList ? 'translate-x-0' : '-translate-x-80'}`}
         >
           <h1 className="absolute text-[30px] text-gray-800 left-1/2 -translate-x-1/2 font-serif">PATHFINDER</h1>
