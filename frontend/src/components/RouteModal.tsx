@@ -20,7 +20,7 @@ export function RouteModal({modalMsg}: {modalMsg: string})
       {
       showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-130 h-87 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-87 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -46,10 +46,10 @@ export function RouteModal({modalMsg}: {modalMsg: string})
 function ModalTable({states}: {states: RouteEntryType})
 {
   return (
-    <form className="w-124">
+    <form className="w-110">
       <table className="text-left w-full table-fixed">
         <colgroup>
-          <col className="w-38" />
+          <col className="w-30" />
         </colgroup>
         <tbody>
           <tr>
