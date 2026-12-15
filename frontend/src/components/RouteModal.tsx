@@ -88,8 +88,8 @@ function ModalForm(
           </tr>
         </tbody>
       </table>
-      <div className="flex flex-row gap-7 mt-1 items-center">
-        <h1 className="">Route Colour</h1>
+      <div className="flex flex-row gap-11.5 mt-1 items-center">
+        <h1 className="">Route RGB</h1>
         <div className="flex items-center gap-2">
           <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
           <ModalFormInput name="Red" geoValue={states.red} width="w-12"/>
