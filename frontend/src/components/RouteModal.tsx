@@ -74,13 +74,13 @@ function ModalTable({states}: {states: RouteEntryType})
           </tr>
         </tbody>
       </table>
-      <div className="flex flex-row gap-6 mt-1 items-center">
+      <div className="flex flex-row gap-7 mt-1 items-center">
         <h1 className="">Route Colour</h1>
-        <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-        <div className="flex items-center gap-2 w-40">
-          <ModalTableInput geoValue={0}/>
-          <ModalTableInput geoValue={0}/>
-          <ModalTableInput geoValue={0}/>
+        <div className="flex items-center gap-2">
+          <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
+          <ModalTableInput geoValue={0} width="w-12"/>
+          <ModalTableInput geoValue={0} width="w-12"/>
+          <ModalTableInput geoValue={0} width="w-12"/>
         </div>
       </div>
       <div className="flex flex-row-reverse">
@@ -94,15 +94,15 @@ function ModalTable({states}: {states: RouteEntryType})
 /**
  * Custom component for modal table inputs.
  */
-function ModalTableInput({geoValue}: {geoValue: number})
+function ModalTableInput({geoValue, width = "w-full"}: {geoValue: number, width?: string})
 {
   return (
     <input type="number" defaultValue={geoValue}
-    className="[appearance:textfield] 
+    className={`[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
-    h-full w-full p-2 rounded-[15px] bg-gray-50
-    focus:outline-none focus:bg-gray-100"
+    h-full ${width} p-2 rounded-[15px] bg-gray-50
+    focus:outline-none focus:bg-gray-100`}
     onWheel={(e) => e.currentTarget.blur()} />
   )
 }
