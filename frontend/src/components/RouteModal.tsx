@@ -49,10 +49,18 @@ export function RouteModal({modalMsg}: {modalMsg: string})
  * Displays editable latitude and longtitude coordinates for route source
  * and destination.
  */
-function ModalTable({states}: {states: RouteEntryType})
+function ModalForm(
+  {setModalShow, states}: {setModalShow:Dispatch<SetStateAction<boolean>>, states: ModalFormType}
+)
 {
   return (
-    <form className="w-110">
+    <form className="w-110" onSubmit={(event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const data = Object.fromEntries(formData.entries())
+
+      setModalShow(false);
+    }}>
       <table className="text-left w-full table-fixed">
         <colgroup>
           <col className="w-30" />
