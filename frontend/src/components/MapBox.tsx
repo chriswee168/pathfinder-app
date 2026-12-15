@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import Map, { Layer, NavigationControl, Source, type LayerProps } from 'react-map-gl/maplibre';
+import { RouteModal } from './RouteModal';
 
 export function MapBox()
 {
@@ -30,20 +31,23 @@ export function MapBox()
   };
 
   return (
-    <div className='relative'>
-      <Map initialViewState={{
-          longitude: 115.8613,
-          latitude: -31.9523,
-          zoom: 10.5
-        }} 
-        style={{ height: '100vh', width: '100vw' }}
-        mapStyle="https://tiles.openfreemap.org/styles/liberty"
-      >
-        <NavigationControl position="top-right"/>
-        <Source id="my-route-source" type="geojson" data={routeData}>
-          <Layer {...routeStyle} />
-        </Source>
-      </Map>
+    <div>
+      <div className='absolute'>
+        <Map initialViewState={{
+            longitude: 115.8613,
+            latitude: -31.9523,
+            zoom: 10.5
+          }} 
+          style={{ height: '100vh', width: '100vw' }}
+          mapStyle="https://tiles.openfreemap.org/styles/liberty"
+        >
+          <NavigationControl position="top-right"/>
+          <Source id="my-route-source" type="geojson" data={routeData}>
+            <Layer {...routeStyle} />
+          </Source>
+        </Map>
+      </div>
+      <RouteModal modalMsg="Create New Route"/>
     </div>
   )
 }
