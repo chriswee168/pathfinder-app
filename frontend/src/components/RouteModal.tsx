@@ -26,24 +26,11 @@ export function RouteModal({modalMsg}: {modalMsg: string})
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
               onClick={() => setShowModal(!showModal)} />
             </div>
-            <div className="flex flex-col pl-5 mb-2">
+            <div className="flex flex-col pl-3 mb-2">
               <h1 className="text-3xl text-gray-800 pt-2">{modalMsg}</h1>
             </div>
             <div className="flex flex-col items-center gap-2">
               <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
-            </div>
-            <div className="flex flex-row gap-6 mt-1 items-center">
-              <h1 className="pl-5">Edit Route Colour</h1>
-              <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-              <div className="flex items-center gap-2 w-40">
-                <ModalTableInput geoValue={0}/>
-                <ModalTableInput geoValue={0}/>
-                <ModalTableInput geoValue={0}/>
-              </div>
-            </div>
-            <div className="flex flex-row-reverse">
-              <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
-              cursor-pointer w-25 h-12 text-2xl mr-3 pb-1" type="submit">Apply</button>
             </div>
           </div>
         </div>
@@ -59,12 +46,12 @@ export function RouteModal({modalMsg}: {modalMsg: string})
 function ModalTable({states}: {states: RouteEntryType})
 {
   return (
-    <form className="w-120">
-     <table className="text-left w-full table-fixed">
-      <colgroup>
-        <col className="w-38" />
-      </colgroup>
-       <tbody>
+    <form className="w-124">
+      <table className="text-left w-full table-fixed">
+        <colgroup>
+          <col className="w-38" />
+        </colgroup>
+        <tbody>
           <tr>
             <th className="font-normal">Start Latitude (deg)</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLat}/></td>
@@ -74,16 +61,29 @@ function ModalTable({states}: {states: RouteEntryType})
             <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLong}/></td>
           </tr>
           <tr>
-           <th className="font-normal">Stop Latitude (deg)</th>
-           <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
+            <th className="font-normal">Stop Latitude (deg)</th>
+            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude (deg)</th>
             <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLong}/></td>
           </tr>
-       </tbody>
-     </table>
-   </form>
+        </tbody>
+      </table>
+      <div className="flex flex-row gap-6 mt-1 items-center">
+        <h1 className="">Route Colour</h1>
+        <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
+        <div className="flex items-center gap-2 w-40">
+          <ModalTableInput geoValue={0}/>
+          <ModalTableInput geoValue={0}/>
+          <ModalTableInput geoValue={0}/>
+        </div>
+      </div>
+      <div className="flex flex-row-reverse">
+        <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
+        cursor-pointer w-25 h-12 text-2xl pb-1" type="submit">Apply</button>
+      </div>
+    </form>
   )
 }
 
