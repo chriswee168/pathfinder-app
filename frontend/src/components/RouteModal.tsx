@@ -1,5 +1,5 @@
 import { Circle, X } from "lucide-react";
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
 type ModalFormType = {
   srcLat: number,
@@ -9,6 +9,16 @@ type ModalFormType = {
   red: number,
   green: number,
   blue: number
+  redSetter: Dispatch<SetStateAction<number>>
+  greenSetter: Dispatch<SetStateAction<number>>
+  blueSetter: Dispatch<SetStateAction<number>>
+}
+
+type ModalFormInputType = {
+  numValue: number, 
+  name: string, 
+  width?: string,
+  onChangeFn?: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void
 }
 
 /**
@@ -17,6 +27,11 @@ type ModalFormType = {
 export function RouteModal({modalMsg}: {modalMsg: string})
 {
   const [showModal, setShowModal] = useState<boolean>(true);
+
+  // Used for displaying user selected colour.
+  const [red, setRed] = useState<number>(0);
+  const [green, setGreen] = useState<number>(0);
+  const [blue, setBlue] = useState<number>(0);
 
   return (
     <>
@@ -35,7 +50,8 @@ export function RouteModal({modalMsg}: {modalMsg: string})
             <div className="flex flex-col items-center gap-2">
               <ModalForm setModalShow={setShowModal} states={{
                 srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2,
-                red: 0, blue: 0, green: 0
+                red: red, green: green, blue: blue, 
+                redSetter: setRed, greenSetter: setGreen, blueSetter: setBlue
               }} />
             </div>
           </div>
@@ -91,10 +107,13 @@ function ModalForm(
       <div className="flex flex-row gap-11.5 mt-1 items-center">
         <h1 className="">Route RGB</h1>
         <div className="flex items-center gap-2">
-          <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-          <ModalFormInput name="Red" geoValue={states.red} width="w-12"/>
-          <ModalFormInput name="Green" geoValue={states.green} width="w-12"/>
-          <ModalFormInput name="Blue" geoValue={states.blue} width="w-12"/>
+          <Circle className="h-10 w-10" fill={`rgb(${states.red},${states.green},${states.blue})`} color="transparent" />
+          <ModalFormInput name="Red" numValue={states.red} 
+          onChangeFn={(e) => states.redSetter(Number(e.currentTarget.value))} width="w-12"/>
+          <ModalFormInput name="Green" numValue={states.green} 
+          onChangeFn={(e) => states.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
+          <ModalFormInput name="Blue" numValue={states.blue} 
+          onChangeFn={(e) => states.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
         </div>
       </div>
       <div className="flex flex-row-reverse">
@@ -109,16 +128,17 @@ function ModalForm(
  * Custom component for modal table inputs.
  */
 function ModalFormInput(
-  {geoValue, name, width = "w-full"}: {geoValue: number, name: string, width?: string}
+  params: ModalFormInputType
 )
 {
   return (
-    <input type="number" name={name} defaultValue={geoValue}
+    <input type="number" name={params.name} defaultValue={params.numValue}
     className={`[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
-    h-full ${width} p-2 rounded-[15px] bg-gray-50
-    focus:outline-none focus:bg-gray-100`}
-    onWheel={(e) => e.currentTarget.blur()} />
+    h-full ${params.width === undefined ? "w-full" : params.width} 
+    p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
+    onWheel={(e) => e.currentTarget.blur()}
+    onChange={params.onChangeFn}/>
   )
 }
