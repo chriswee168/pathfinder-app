@@ -68,22 +68,22 @@ function ModalForm(
         <tbody>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLat" geoValue={states.srcLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={states.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLong" geoValue={states.srcLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={states.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLat" geoValue={states.dstLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={states.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLong" geoValue={states.dstLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={states.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
         </tbody>
