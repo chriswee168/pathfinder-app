@@ -39,9 +39,9 @@ export function RouteModal({modalMsg}: {modalMsg: string})
       {
       showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-87 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-88 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
-              <X className="absolute w-10 h-10 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
+              <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
               onClick={() => setShowModal(!showModal)} />
             </div>
@@ -83,6 +83,7 @@ function ModalForm(
       <table className="text-left w-full table-fixed">
         <colgroup>
           <col className="w-30" />
+          <col className="w-55" />
         </colgroup>
         <tbody>
           <tr>
@@ -105,20 +106,22 @@ function ModalForm(
             <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
+          <tr>
+            <th className="font-normal">Route RGB</th>
+            <td className="h-12 p-1">
+              <div className="flex gap-2 ">
+                <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
+                <ModalFormInput name="Red" numValue={params.red} 
+                onChangeFn={(e) => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <ModalFormInput name="Green" numValue={params.green} 
+                onChangeFn={(e) => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <ModalFormInput name="Blue" numValue={params.blue} 
+                onChangeFn={(e) => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
+              </div>
+            </td>
+          </tr>
         </tbody>
       </table>
-      <div className="flex flex-row gap-11.5 mt-1 items-center">
-        <h1 className="">Route RGB</h1>
-        <div className="flex items-center gap-2">
-          <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" />
-          <ModalFormInput name="Red" numValue={params.red} 
-          onChangeFn={(e) => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-          <ModalFormInput name="Green" numValue={params.green} 
-          onChangeFn={(e) => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-          <ModalFormInput name="Blue" numValue={params.blue} 
-          onChangeFn={(e) => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
-        </div>
-      </div>
       <div className="flex flex-row-reverse">
         <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
         cursor-pointer w-25 h-12 text-2xl pb-1" type="submit">Apply</button>
