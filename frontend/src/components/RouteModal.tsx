@@ -77,6 +77,7 @@ function ModalForm(
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
       const data = Object.fromEntries(formData.entries())
+      console.log(data);
 
       params.showModalSetter(false);
     }}>
@@ -112,11 +113,11 @@ function ModalForm(
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
                 <ModalFormInput name="Red" numValue={params.red} 
-                onChangeFn={(e) => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
+                onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
                 <ModalFormInput name="Green" numValue={params.green} 
-                onChangeFn={(e) => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
+                onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
                 <ModalFormInput name="Blue" numValue={params.blue} 
-                onChangeFn={(e) => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
+                onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
               </div>
             </td>
           </tr>
@@ -144,7 +145,7 @@ function ModalFormInput(
     [&::-webkit-inner-spin-button]:appearance-none
     h-full ${params.width === undefined ? "w-full" : params.width} 
     p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
-    onWheel={(e) => e.currentTarget.blur()}
+    onWheel={e => e.currentTarget.blur()}
     onChange={params.onChangeFn}/>
   )
 }
