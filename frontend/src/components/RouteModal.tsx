@@ -1,11 +1,25 @@
 import { Circle, X } from "lucide-react";
-import { useState } from "react";
+import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
-type RouteEntryType = {
-  srcLat: number,
-  srcLong: number,
-  dstLat: number,
-  dstLong: number
+type ModalFormType = {
+  srcLat: number;
+  srcLong: number;
+  dstLat: number;
+  dstLong: number;
+  red: number;
+  green: number;
+  blue: number;
+  showModalSetter: Dispatch<SetStateAction<boolean>>;
+  redSetter: Dispatch<SetStateAction<number>>;
+  greenSetter: Dispatch<SetStateAction<number>>;
+  blueSetter: Dispatch<SetStateAction<number>>;
+}
+
+type ModalFormInputType = {
+  numValue: number;
+  name: string;
+  width?: string;
+  onChangeFn?: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
 }
 
 /**
@@ -13,16 +27,21 @@ type RouteEntryType = {
  */
 export function RouteModal({modalMsg}: {modalMsg: string})
 {
-  const [showModal, setShowModal] = useState(true);
+  const [showModal, setShowModal] = useState<boolean>(true);
+
+  // Used for displaying user selected colour.
+  const [red, setRed] = useState<number>(0);
+  const [green, setGreen] = useState<number>(0);
+  const [blue, setBlue] = useState<number>(0);
 
   return (
     <>
       {
       showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-87 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-88 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
-              <X className="absolute w-10 h-10 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
+              <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
               onClick={() => setShowModal(!showModal)} />
             </div>
@@ -30,7 +49,13 @@ export function RouteModal({modalMsg}: {modalMsg: string})
               <h1 className="text-3xl text-gray-800 pt-2">{modalMsg}</h1>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <ModalTable states={{srcLat: -31.23, srcLong: 115.23, dstLat: -31.33, dstLong: 115.2}} />
+              <ModalForm 
+                showModalSetter={setShowModal}
+                srcLat={-31.23} srcLong={115.23} 
+                dstLat={-31.33} dstLong={115.2}
+                red={red} green={green} blue={blue} 
+                redSetter={setRed} greenSetter={setGreen} blueSetter={setBlue}
+               />
             </div>
           </div>
         </div>
@@ -43,46 +68,61 @@ export function RouteModal({modalMsg}: {modalMsg: string})
  * Displays editable latitude and longtitude coordinates for route source
  * and destination.
  */
-function ModalTable({states}: {states: RouteEntryType})
+function ModalForm(
+  params: ModalFormType
+)
 {
   return (
-    <form className="w-110">
+    <form className="w-110" onSubmit={(event) => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const data = Object.fromEntries(formData.entries())
+      console.log(data);
+
+      params.showModalSetter(false);
+    }}>
       <table className="text-left w-full table-fixed">
         <colgroup>
           <col className="w-30" />
+          <col className="w-55" />
         </colgroup>
         <tbody>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.srcLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={params.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={params.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalTableInput geoValue={states.dstLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
+          </tr>
+          <tr>
+            <th className="font-normal">Route RGB</th>
+            <td className="h-12 p-1">
+              <div className="flex gap-2 ">
+                <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
+                <ModalFormInput name="Red" numValue={params.red} 
+                onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <ModalFormInput name="Green" numValue={params.green} 
+                onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <ModalFormInput name="Blue" numValue={params.blue} 
+                onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
+              </div>
+            </td>
           </tr>
         </tbody>
       </table>
-      <div className="flex flex-row gap-7 mt-1 items-center">
-        <h1 className="">Route Colour</h1>
-        <div className="flex items-center gap-2">
-          <Circle className="h-10 w-10" fill="rgb(0, 0, 0)" color="transparent" />
-          <ModalTableInput geoValue={0} width="w-12"/>
-          <ModalTableInput geoValue={0} width="w-12"/>
-          <ModalTableInput geoValue={0} width="w-12"/>
-        </div>
-      </div>
       <div className="flex flex-row-reverse">
         <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
         cursor-pointer w-25 h-12 text-2xl pb-1" type="submit">Apply</button>
@@ -94,15 +134,18 @@ function ModalTable({states}: {states: RouteEntryType})
 /**
  * Custom component for modal table inputs.
  */
-function ModalTableInput({geoValue, width = "w-full"}: {geoValue: number, width?: string})
+function ModalFormInput(
+  params: ModalFormInputType
+)
 {
   return (
-    <input type="number" defaultValue={geoValue}
+    <input type="number" name={params.name} defaultValue={params.numValue}
     className={`[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
-    h-full ${width} p-2 rounded-[15px] bg-gray-50
-    focus:outline-none focus:bg-gray-100`}
-    onWheel={(e) => e.currentTarget.blur()} />
+    h-full ${params.width === undefined ? "w-full" : params.width} 
+    p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
+    onWheel={e => e.currentTarget.blur()}
+    onChange={params.onChangeFn}/>
   )
 }
