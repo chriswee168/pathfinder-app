@@ -25,7 +25,7 @@ export function RouteList()
   );
 
   return (
-    <div className="absolute flex flex-col pt-3 pb-3 gap-3 bg-white/10 
+    <div className="absolute flex flex-col pt-3 pb-3 gap-3 bg-black/10 
     h-[79%] w-75 left-1/2 -translate-x-1/2 items-center
     top-[20%] rounded-[15px] overflow-y-scroll scrollbar-none max-h-none">
       {routeEntries.length === 0 ? noRoutesText : routeEntries}
