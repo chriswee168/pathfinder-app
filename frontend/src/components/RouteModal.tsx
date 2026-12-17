@@ -1,6 +1,12 @@
 import { Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
+type RouteModalType = {
+  modalMsg: string;
+  showModal: boolean;
+  setShowModal: Dispatch<SetStateAction<boolean>>;
+}
+
 type ModalFormType = {
   srcLat: number;
   srcLong: number;
@@ -25,10 +31,8 @@ type ModalFormInputType = {
 /**
  * Modal window to add a new route entry or configure an existing one.
  */
-export function RouteModal({modalMsg}: {modalMsg: string})
+export function RouteModal(params: RouteModalType)
 {
-  const [showModal, setShowModal] = useState<boolean>(true);
-
   // Used for displaying user selected colour.
   const [red, setRed] = useState<number>(0);
   const [green, setGreen] = useState<number>(0);
@@ -37,20 +41,20 @@ export function RouteModal({modalMsg}: {modalMsg: string})
   return (
     <>
       {
-      showModal &&
+      params.showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
           <div className="absolute w-117 h-88 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
-              onClick={() => setShowModal(!showModal)} />
+              onClick={() => params.setShowModal(!params.showModal)} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
-              <h1 className="text-3xl text-gray-800 pt-2">{modalMsg}</h1>
+              <h1 className="text-3xl text-gray-800 pt-2">{params.modalMsg}</h1>
             </div>
             <div className="flex flex-col items-center gap-2">
               <ModalForm 
-                showModalSetter={setShowModal}
+                showModalSetter={params.setShowModal}
                 srcLat={-31.23} srcLong={115.23} 
                 dstLat={-31.33} dstLong={115.2}
                 red={red} green={green} blue={blue} 
