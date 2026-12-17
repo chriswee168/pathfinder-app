@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-import Map, { Layer, NavigationControl, Source, type LayerProps } from 'react-map-gl/maplibre';
+import { useState } from 'react';
+import Map, { Layer, Marker, NavigationControl, Source, type LayerProps } from 'react-map-gl/maplibre';
 import { RouteModal } from './RouteModal';
 
 export function MapBox()
@@ -30,6 +31,16 @@ export function MapBox()
     }
   };
 
+  const [showModal, setShowModal] = useState<boolean>(true);
+  const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
+  const [selectedMarkers, setSelectedMarkers] = useState<React.JSX.Element[]>([]);
+
+  if (selectedMarkers.length == 2)
+  {
+    setShowModal(true);
+    setSelectedMarkers([]);
+  }
+
   return (
     <div>
       <div className='absolute'>
@@ -40,14 +51,25 @@ export function MapBox()
           }} 
           style={{ height: '100vh', width: '100vw' }}
           mapStyle="https://tiles.openfreemap.org/styles/liberty"
+          onClick={e => {
+            const lat = e.lngLat.lat;
+            const long = e.lngLat.lng;
+            setSelectedMarkers(
+              [
+                ...selectedMarkers, 
+                <Marker latitude={lat} longitude={long} color='black'/>
+              ]
+            );
+          }}
         >
           <NavigationControl position="top-right"/>
           <Source id="my-route-source" type="geojson" data={routeData}>
             <Layer {...routeStyle} />
           </Source>
+          {selectedMarkers}
         </Map>
       </div>
-      <RouteModal modalMsg="Create New Route"/>
+      <RouteModal modalMsg="Create New Route" showModal={showModal} setShowModal={setShowModal}/>
     </div>
   )
 }
