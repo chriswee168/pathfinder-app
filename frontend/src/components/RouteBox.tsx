@@ -17,7 +17,7 @@ export function RouteBox()
   return (
     <div className="absolute h-full w-80 flex flex-row-reverse">
       <RouteTab showList={showList} setShowList={setShowList} />
-      <div className={`absolute bg-white/10 h-full w-full backdrop-blur-xs duration-500 z-10
+      <div className={`absolute bg-black/10 h-full w-full backdrop-blur-lg duration-500 z-10
         ${showList ? 'translate-x-0' : '-translate-x-80'}`}
         >
           <h1 className="absolute text-[30px] text-gray-800 left-1/2 -translate-x-1/2 font-serif">PATHFINDER</h1>
@@ -33,9 +33,9 @@ export function RouteBox()
 function RouteTab({showList, setShowList}: ShowListState)
 {
   return (
-    <div className={`absolute flex bg-white/60 rounded-br-[15px] rounded-tr-[15px] backdrop-blur-xs
+    <div className={`absolute flex bg-black/10 rounded-br-[15px] rounded-tr-[15px] backdrop-blur-lg
       h-full w-10 -right-10 [writing-mode:vertical-rl] items-center justify-center select-none
-      text-[20px] hover:bg-white/90 z-1 duration-500 border-r-3 border-white/60 cursor-pointer
+      text-[20px] hover:bg-white/20 z-1 duration-500 border-r-3 border-l border-black/20 cursor-pointer
       ${showList ? 'translate-x-0' : '-translate-x-80'}`}
       onClick={() => setShowList(!showList)}>
         <RouteTabIcon showList={showList} />
