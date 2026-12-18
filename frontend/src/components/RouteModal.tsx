@@ -1,17 +1,23 @@
 import { Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 
-type RouteModalType = {
-  modalMsg: string;
-  showModal: boolean;
-  setShowModal: Dispatch<SetStateAction<boolean>>;
-}
-
-type ModalFormType = {
+type SrcDstCoords = {
   srcLat: number;
   srcLong: number;
   dstLat: number;
   dstLong: number;
+}
+
+type RouteModalType = {
+  modalMsg: string;
+  showModal: boolean;
+  setShowModal: Dispatch<SetStateAction<boolean>>;
+  handleClose: () => void;
+  srcDstCoords: SrcDstCoords;
+}
+
+type ModalFormType = {
+  srcDstCoords: SrcDstCoords;
   red: number;
   green: number;
   blue: number;
@@ -37,7 +43,6 @@ export function RouteModal(params: RouteModalType)
   const [red, setRed] = useState<number>(0);
   const [green, setGreen] = useState<number>(0);
   const [blue, setBlue] = useState<number>(0);
-
   return (
     <>
       {
@@ -47,7 +52,10 @@ export function RouteModal(params: RouteModalType)
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
-              onClick={() => params.setShowModal(!params.showModal)} />
+              onClick={() => {
+                params.setShowModal(!params.showModal);
+                params.handleClose();
+              }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
               <h1 className="text-3xl text-gray-800 pt-2">{params.modalMsg}</h1>
@@ -55,8 +63,7 @@ export function RouteModal(params: RouteModalType)
             <div className="flex flex-col items-center gap-2">
               <ModalForm 
                 showModalSetter={params.setShowModal}
-                srcLat={-31.23} srcLong={115.23} 
-                dstLat={-31.33} dstLong={115.2}
+                srcDstCoords={params.srcDstCoords}
                 red={red} green={green} blue={blue} 
                 redSetter={setRed} greenSetter={setGreen} blueSetter={setBlue}
                />
@@ -93,22 +100,22 @@ function ModalForm(
         <tbody>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={params.srcLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={params.dstLat}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.dstLong}/></td>
+            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
@@ -149,7 +156,6 @@ function ModalFormInput(
     [&::-webkit-inner-spin-button]:appearance-none
     h-full ${params.width === undefined ? "w-full" : params.width} 
     p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
-    onWheel={e => e.currentTarget.blur()}
-    onChange={params.onChangeFn}/>
+    step="any" onWheel={e => e.currentTarget.blur()} onChange={params.onChangeFn}/>
   )
 }
