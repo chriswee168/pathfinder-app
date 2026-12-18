@@ -1,5 +1,7 @@
 import { Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { useRouteListStore } from "../utils/useRouteListStore";
+import { RouteEntry } from "./RouteEntry";
 
 type SrcDstCoords = {
   srcLat: number;
@@ -83,12 +85,15 @@ function ModalForm(
   params: ModalFormType
 )
 {
+  const addToRouteList = useRouteListStore(state => state.addToRouteList);
+
   return (
     <form className="w-110" onSubmit={(event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
       const data = Object.fromEntries(formData.entries())
       console.log(data);
+      addToRouteList(<RouteEntry/>)
 
       params.showModalSetter(false);
     }}>
