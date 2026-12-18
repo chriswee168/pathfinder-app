@@ -33,27 +33,39 @@ export function MapBox()
 
   const [showModal, setShowModal] = useState<boolean>(true);
   const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
-  const selectedMarkers = useRef<React.JSX.Element[]>([]);
-
-  const [,setCount] = useState<number>(0);
+  const [srcMarker, setSrcMarker] = useState<React.JSX.Element | null>(null);
+  const [dstMarker, setDstMarker] = useState<React.JSX.Element | null>(null);
+  const srcLat = useRef(0);
+  const srcLong = useRef(0);
+  const dstLat = useRef(0);
+  const dstLong = useRef(0);
 
   // Remove all selected markers if modal is closed by user.
   const handleModalClose = () => {
-    selectedMarkers.current.length = 0;
+    setSrcMarker(null);
+    setDstMarker(null);
   }
 
   // Display route modal when user clicks two points on map.
   const handleMapMarker = (e: MapLayerMouseEvent) => {
     const lat = e.lngLat.lat;
     const long = e.lngLat.lng;
-    selectedMarkers.current.push(<Marker latitude={lat} longitude={long} color='black'/>);
-    
-    // Start and end markers selected.
-    if (selectedMarkers.current.length == 2)
+    const marker: React.JSX.Element = <Marker latitude={lat} longitude={long} color='black'/>;
+
+    // Display route modal when source and destination points are selected.
+    if (srcMarker == null)
     {
+      setSrcMarker(marker);
+      srcLat.current = lat;
+      srcLong.current = long;
+    }
+    else
+    {
+      setDstMarker(marker);
+      dstLat.current = lat;
+      dstLong.current = long;
       setShowModal(true);
     }
-    setCount((e) => e + 1);
   }
 
   return (
@@ -72,11 +84,17 @@ export function MapBox()
           <Source id="my-route-source" type="geojson" data={routeData}>
             <Layer {...routeStyle} />
           </Source>
-          {...selectedMarkers.current}
+          {srcMarker}
+          {dstMarker}
         </Map>
       </div>
       <RouteModal modalMsg="Create New Route" showModal={showModal} 
-      setShowModal={setShowModal} handleClose={handleModalClose}/>
+      setShowModal={setShowModal} 
+      srcDstCoords={{
+        srcLat: srcLat.current, srcLong: srcLong.current, 
+        dstLat: dstLat.current, dstLong: dstLong.current
+      }} 
+      handleClose={handleModalClose}/>
     </div>
   )
 }
