@@ -5,6 +5,7 @@ type RouteModalType = {
   modalMsg: string;
   showModal: boolean;
   setShowModal: Dispatch<SetStateAction<boolean>>;
+  handleClose: () => void;
 }
 
 type ModalFormType = {
@@ -47,7 +48,10 @@ export function RouteModal(params: RouteModalType)
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
-              onClick={() => params.setShowModal(!params.showModal)} />
+              onClick={() => {
+                params.setShowModal(!params.showModal);
+                params.handleClose();
+              }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
               <h1 className="text-3xl text-gray-800 pt-2">{params.modalMsg}</h1>
