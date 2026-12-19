@@ -34,7 +34,7 @@ export function PathEntry()
   
   return (
     <div className={`relative w-full bg-gray-white ring-2 ring-white hover:ring-gray-300 
-    rounded-[15px] pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
+    rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
     ${showDetails ? "h-fit" : "h-6"}`} 
     onClick={(e) => {
       e.stopPropagation();
