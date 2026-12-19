@@ -28,7 +28,7 @@ export function RouteEntry()
 
   return (
     <div className={`shrink-0 w-70 bg-white
-    duration-500 rounded-[15px] p-2 select-none overflow-hidden
+    duration-500 rounded-[20px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-10"} `}>
       <div className="flex flex-row ring-2 ring-white hover:ring-gray-300
       rounded-[15px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
