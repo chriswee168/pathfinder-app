@@ -1,6 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { useState } from 'react';
-import Map, { Layer, Marker, NavigationControl, Source, type LayerProps } from 'react-map-gl/maplibre';
+import { useRef, useState } from 'react';
+import Map, { Layer, Marker, NavigationControl, Source, type LayerProps, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { RouteModal } from './RouteModal';
 
 export function MapBox()
@@ -33,12 +33,41 @@ export function MapBox()
 
   const [showModal, setShowModal] = useState<boolean>(true);
   const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
-  const [selectedMarkers, setSelectedMarkers] = useState<React.JSX.Element[]>([]);
+  const [srcMarker, setSrcMarker] = useState<React.JSX.Element | null>(null);
+  const [dstMarker, setDstMarker] = useState<React.JSX.Element | null>(null);
 
-  if (selectedMarkers.length == 2)
-  {
-    setShowModal(true);
-    setSelectedMarkers([]);
+  // Variables to store selected latitude and longtitudes of source and destination coordinates.
+  const srcLat = useRef(0);
+  const srcLong = useRef(0);
+  const dstLat = useRef(0);
+  const dstLong = useRef(0);
+
+  // Remove all selected markers if modal is closed by user.
+  const handleModalClose = () => {
+    setSrcMarker(null);
+    setDstMarker(null);
+  }
+
+  // Display route modal when user clicks two points on map.
+  const handleMapMarker = (e: MapLayerMouseEvent) => {
+    const lat = e.lngLat.lat;
+    const long = e.lngLat.lng;
+    const marker: React.JSX.Element = <Marker latitude={lat} longitude={long} color='black'/>;
+
+    // Display route modal when source and destination points are selected.
+    if (srcMarker == null)
+    {
+      setSrcMarker(marker);
+      srcLat.current = lat;
+      srcLong.current = long;
+    }
+    else
+    {
+      setDstMarker(marker);
+      dstLat.current = lat;
+      dstLong.current = long;
+      setShowModal(true);
+    }
   }
 
   return (
@@ -51,25 +80,23 @@ export function MapBox()
           }} 
           style={{ height: '100vh', width: '100vw' }}
           mapStyle="https://tiles.openfreemap.org/styles/liberty"
-          onClick={e => {
-            const lat = e.lngLat.lat;
-            const long = e.lngLat.lng;
-            setSelectedMarkers(
-              [
-                ...selectedMarkers, 
-                <Marker latitude={lat} longitude={long} color='black'/>
-              ]
-            );
-          }}
+          onClick={handleMapMarker}
         >
           <NavigationControl position="top-right"/>
           <Source id="my-route-source" type="geojson" data={routeData}>
             <Layer {...routeStyle} />
           </Source>
-          {selectedMarkers}
+          {srcMarker}
+          {dstMarker}
         </Map>
       </div>
-      <RouteModal modalMsg="Create New Route" showModal={showModal} setShowModal={setShowModal}/>
+      <RouteModal modalMsg="Create New Route" showModal={showModal} 
+      setShowModal={setShowModal} 
+      srcDstCoords={{
+        srcLat: srcLat.current, srcLong: srcLong.current, 
+        dstLat: dstLat.current, dstLong: dstLong.current
+      }} 
+      handleClose={handleModalClose}/>
     </div>
   )
 }

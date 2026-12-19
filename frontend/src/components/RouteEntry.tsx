@@ -7,7 +7,7 @@ import { PathEntry } from "./PathEntry";
  */
 export function RouteEntry()
 {
-  const [expand, setExpand] = useState<boolean>(true);
+  const [expand, setExpand] = useState<boolean>(false);
   const [pathEntries, setPathEntries] = useState<React.JSX.Element[]>([]);
 
   useEffect(
