@@ -6,10 +6,12 @@ import { useRouteListStore } from "../utils/useRouteListStore";
 export function RouteList()
 {
   const routeList = useRouteListStore(state => state.routeList);
-  const noRoutesText = <p className="absolute flex text-white 
-    text-4xl text-center top-1/2 -translate-y-1/2">
-    No Routes
-  </p>;
+  const noRoutesText = 
+    <p className="absolute flex flex-col text-black/20
+    top-1/2 -translate-y-1/2 font-bold text-center">
+      <span className="text-4xl">No Routes</span><br/>
+      Select two locations on the map <br/> to create a new route.
+    </p>;
 
   return (
     <div className="absolute flex flex-col pt-3 pb-3 gap-3
