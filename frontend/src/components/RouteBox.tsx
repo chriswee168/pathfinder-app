@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { RouteList } from "./RouteList";
 
@@ -46,13 +46,9 @@ function RouteTab({showList, setShowList}: ShowListState)
  */
 function RouteTabIcon({showList} : {showList: boolean})
 {
-  const arrowStyling: string = "absolute h-15 w-15 text-gray-800";
   return (
-    <>
-      {showList ? 
-        <ChevronLeft className={arrowStyling} strokeLinecap="butt" strokeLinejoin="miter"/> : 
-        <ChevronRight className={arrowStyling} strokeLinecap="butt" strokeLinejoin="miter"/>
-      }
-    </>
+    <ChevronLeft className={`absolute h-15 w-15 text-gray-800 transition-transform 
+      duration-500 ${showList ? "rotate-0" : "rotate-180" }`} 
+      strokeLinecap="butt" strokeLinejoin="miter"/>
   )
 }
