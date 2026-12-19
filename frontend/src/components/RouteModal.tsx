@@ -29,7 +29,7 @@ type ModalFormType = {
   blueSetter: Dispatch<SetStateAction<number>>;
 }
 
-type ModalFormInputType = {
+type ModalNumberInputType = {
   numValue: number;
   name: string;
   width?: string;
@@ -115,22 +115,22 @@ function ModalForm(
           </tr>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
@@ -138,11 +138,11 @@ function ModalForm(
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalFormInput name="Red" numValue={params.red} 
+                <ModalNumberInput name="Red" numValue={params.red} 
                 onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalFormInput name="Green" numValue={params.green} 
+                <ModalNumberInput name="Green" numValue={params.green} 
                 onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalFormInput name="Blue" numValue={params.blue} 
+                <ModalNumberInput name="Blue" numValue={params.blue} 
                 onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
               </div>
             </td>
@@ -158,10 +158,10 @@ function ModalForm(
 }
 
 /**
- * Custom component for modal table inputs.
+ * Custom component for numerical inputs (RGB inputs and geo coordinates).
  */
-function ModalFormInput(
-  params: ModalFormInputType
+function ModalNumberInput(
+  params: ModalNumberInputType
 )
 {
   return (
