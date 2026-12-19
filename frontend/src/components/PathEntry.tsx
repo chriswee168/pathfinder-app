@@ -41,13 +41,12 @@ export function PathEntry()
       setShowDetails(!showDetails)
     }}>
       <span>Street name 123</span>
-      <hr className="mt-3"/>
       <div className="mt-1 mb-2">
         <table>
           <tbody>
             {Object.entries(testDetails).map((entry, index) => 
               <tr key={index}>
-                <th className={`${tableDataStyle} border-r pr-2 text-right`}>{entry[0]}</th>
+                <th className={`${tableDataStyle} pr-2 text-left`}>{entry[0]}</th>
                 <td className={`${tableDataStyle} pl-2 text-left`}>{entry[1]}</td>
               </tr>
             )}
