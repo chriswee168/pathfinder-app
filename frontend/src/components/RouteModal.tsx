@@ -1,4 +1,4 @@
-import { Circle, X } from "lucide-react";
+import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { useRouteListStore } from "../utils/useRouteListStore";
 import { RouteEntry } from "./RouteEntry";
@@ -50,7 +50,7 @@ export function RouteModal(params: RouteModalType)
       {
       params.showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-88 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-100 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -60,9 +60,10 @@ export function RouteModal(params: RouteModalType)
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
-              <h1 className="text-3xl text-gray-800 pt-2">{params.modalMsg}</h1>
+              <h1 className="text-3xl font-bold text-gray-800 pt-2">{params.modalMsg}</h1>
             </div>
-            <div className="flex flex-col items-center gap-2">
+            
+            <div className="flex flex-col items-center">
               <ModalForm 
                 showModalSetter={params.setShowModal}
                 srcDstCoords={params.srcDstCoords}
@@ -88,7 +89,7 @@ function ModalForm(
   const addToRouteList = useRouteListStore(state => state.addToRouteList);
 
   return (
-    <form className="w-110" onSubmit={(event) => {
+    <form className="w-110 mt-1" onSubmit={(event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
       const data = Object.fromEntries(formData.entries())
@@ -103,6 +104,15 @@ function ModalForm(
           <col className="w-55" />
         </colgroup>
         <tbody>
+          <tr>
+            <td>
+              <div className="flex flex-row w-110 h-10 items-center mb-1">
+                <ModalStringInput name="sourceName" placeholder="Source Name" />
+                <ArrowRight className="w-11 h-11" strokeLinecap="butt" strokeLinejoin="miter" />
+                <ModalStringInput name="destinationName" placeholder="Destination Name"/>
+              </div>
+            </td>
+          </tr>
           <tr>
             <th className="font-normal">Start Latitude</th>
             <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
@@ -162,5 +172,17 @@ function ModalFormInput(
     h-full ${params.width === undefined ? "w-full" : params.width} 
     p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
     step="any" onWheel={e => e.currentTarget.blur()} onChange={params.onChangeFn}/>
+  )
+}
+
+/**
+ * Custom component for source and destination inputs in modal.
+ */
+function ModalStringInput({name, placeholder}: {name: string, placeholder: string})
+{
+  return (
+    <input name={name} type="string" placeholder={placeholder}
+      className="flex w-5/11 h-full rounded-[15px] pl-2 pr-2
+      bg-gray-50 focus:outline-none focus:bg-gray-100"/>
   )
 }
