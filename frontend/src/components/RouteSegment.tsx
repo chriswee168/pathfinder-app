@@ -15,7 +15,7 @@ export type RouteSegmentDetails = {
 }
 
 /**
- * Contains all details of the path.
+ * Route segment component.
  */
 export function RouteSegment(routeSegmentDetails: RouteSegmentDetails)
 {
