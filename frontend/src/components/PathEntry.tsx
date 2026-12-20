@@ -1,11 +1,10 @@
 import { useState } from "react";
 
 /**
- * Interface to contain all path properties.
+ * Contains all path properties.
  */
-interface PathDetails
-{
-  startLat: number, 
+export type PathDetails = {
+  startLat: number,
   startLong: number,
   stopLat: number, 
   stopLong: number,
@@ -17,21 +16,11 @@ interface PathDetails
 /**
  * Contains all details in path.
  */
-export function PathEntry()
+export function PathEntry(pathDetails: PathDetails)
 {
   const [showDetails, setShowDetails] = useState<boolean>(false);
   const tableDataStyle = "text-[13px] pr-1";
 
-  const testDetails: PathDetails = {
-    startLat: -32.11,
-    startLong: 113.44,
-    stopLat: -32.22,
-    stopLong: 113.33,
-    mean_speed_kph: 60,
-    travel_time_sec: 130.2,
-    total_dist_m: 100
-  };
-  
   return (
     <div className={`relative w-full bg-gray-white ring-2 ring-white hover:ring-gray-300 
     rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
@@ -44,7 +33,7 @@ export function PathEntry()
       <div className="mt-1 mb-2">
         <table>
           <tbody>
-            {Object.entries(testDetails).map((entry, index) => 
+            {Object.entries(pathDetails).map((entry, index) => 
               <tr key={index}>
                 <th className={`${tableDataStyle} pr-2 text-left`}>{entry[0]}</th>
                 <td className={`${tableDataStyle} pl-2 text-left`}>{entry[1]}</td>
