@@ -1,6 +1,15 @@
 import { ArrowDown, ArrowRight, Circle } from "lucide-react";
-import { useEffect, useState } from "react";
-import { PathEntry } from "./PathEntry";
+import { useState } from "react";
+import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
+
+// Contains route entry properties.
+type RouteDetails = {
+  srcName: string;
+  dstName: string;
+  totalDistStr: string;
+  totalTimeStr: string;
+  routeSegmentDetails: RouteSegmentDetails[];
+}
 
 /**
  * Entry for storing all route details.
