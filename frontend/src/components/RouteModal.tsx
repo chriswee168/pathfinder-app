@@ -1,7 +1,6 @@
 import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
-import { useRouteListStore } from "../utils/useRouteListStore";
-import { RouteEntry } from "./RouteEntry";
+import { useRouteCollectStore } from "../utils/RouteCollectStore";
 
 type SrcDstCoords = {
   srcLat: number;
@@ -86,7 +85,7 @@ function ModalForm(
   params: ModalFormType
 )
 {
-  const addToRouteList = useRouteListStore(state => state.addToRouteList);
+  const addRouteDataEntry = useRouteCollectStore(state => state.addRouteDataEntry);
 
   return (
     <form className="w-110 mt-1" onSubmit={(event) => {
@@ -94,7 +93,6 @@ function ModalForm(
       const formData = new FormData(event.currentTarget);
       const data = Object.fromEntries(formData.entries())
       console.log(data);
-      addToRouteList(<RouteEntry/>)
 
       params.showModalSetter(false);
     }}>
@@ -107,9 +105,9 @@ function ModalForm(
           <tr>
             <td>
               <div className="flex flex-row w-110 h-10 items-center mb-1">
-                <ModalStringInput name="sourceName" placeholder="Source Name" />
+                <ModalStringInput name="srcName" placeholder="Source Name" />
                 <ArrowRight className="w-11 h-11" strokeLinecap="butt" strokeLinejoin="miter" />
-                <ModalStringInput name="destinationName" placeholder="Destination Name"/>
+                <ModalStringInput name="dstName" placeholder="Destination Name"/>
               </div>
             </td>
           </tr>
