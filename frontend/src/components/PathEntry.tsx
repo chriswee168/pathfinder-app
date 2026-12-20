@@ -34,20 +34,19 @@ export function PathEntry()
   
   return (
     <div className={`relative w-full bg-gray-white ring-2 ring-white hover:ring-gray-300 
-    rounded-[15px] pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
+    rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
     ${showDetails ? "h-fit" : "h-6"}`} 
     onClick={(e) => {
       e.stopPropagation();
       setShowDetails(!showDetails)
     }}>
       <span>Street name 123</span>
-      <hr className="mt-3"/>
       <div className="mt-1 mb-2">
         <table>
           <tbody>
             {Object.entries(testDetails).map((entry, index) => 
               <tr key={index}>
-                <th className={`${tableDataStyle} border-r pr-2 text-right`}>{entry[0]}</th>
+                <th className={`${tableDataStyle} pr-2 text-left`}>{entry[0]}</th>
                 <td className={`${tableDataStyle} pl-2 text-left`}>{entry[1]}</td>
               </tr>
             )}
