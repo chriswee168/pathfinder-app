@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 /**
- * Contains all path properties.
+ * Contains all route segment properties.
  */
-export type PathDetails = {
+export type RouteSegmentDetails = {
   streetName: string;
   startLat: number;
   startLong: number;
@@ -17,25 +17,25 @@ export type PathDetails = {
 /**
  * Contains all details of the path.
  */
-export function PathEntry(pathDetails: PathDetails)
+export function RouteSegment(routeSegmentDetails: RouteSegmentDetails)
 {
   const [showDetails, setShowDetails] = useState<boolean>(false);
   const tableDataStyle = "text-[13px] pr-1";
 
   return (
-    <div key={pathDetails.streetName} className={`relative w-full bg-gray-white ring-2 ring-white hover:ring-gray-300 
+    <div key={routeSegmentDetails.streetName} className={`relative w-full bg-gray-white ring-2 ring-white hover:ring-gray-300 
     rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer
     ${showDetails ? "h-fit" : "h-6"}`} 
     onClick={(e) => {
       e.stopPropagation();
       setShowDetails(!showDetails)
     }}>
-      <span>{pathDetails.streetName}</span>
+      <span>{routeSegmentDetails.streetName}</span>
       <div className="mt-1 mb-2">
         <table>
           <tbody>
             {
-              Object.entries(pathDetails).map((entry, index) => {
+              Object.entries(routeSegmentDetails).map((entry, index) => {
                 if (entry[0] !== "streetName")
                 {
                   return <tr key={index}>
