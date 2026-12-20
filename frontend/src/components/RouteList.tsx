@@ -20,7 +20,15 @@ export function RouteList()
     scrollbar-none max-h-none ring-2 ring-black/10">
       {
         routeDataEntries.size === 0 ? noRoutesText : 
-        Array.from(routeDataEntries, ([name, routeData]) => <RouteEntry key={name} />)
+        Array.from(routeDataEntries, ([_, routeData]) => 
+          <RouteEntry 
+            srcName={routeData.srcName}
+            dstName={routeData.dstName}
+            totalDistStr={routeData.totalDistStr}
+            totalTimeStr={routeData.totalTimeStr}
+            routeSegmentDetails={routeData.routeSegmentDetails} 
+          />
+        )
       }
     </div>
   )

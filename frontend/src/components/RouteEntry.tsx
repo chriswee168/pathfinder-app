@@ -3,7 +3,7 @@ import { useState } from "react";
 import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
 // Contains route entry properties.
-type RouteDetails = {
+export type RouteDetails = {
   srcName: string;
   dstName: string;
   totalDistStr: string;
