@@ -2,13 +2,12 @@ import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
+import type { GeoCoord } from "./MapBox";
 import type { RouteSegmentDetails } from "./RouteSegment";
 
 type SrcDstCoords = {
-  srcLat: number;
-  srcLong: number;
-  dstLat: number;
-  dstLong: number;
+  src: GeoCoord;
+  dst: GeoCoord;
 }
 
 type RouteModalType = {
@@ -144,22 +143,22 @@ function ModalForm(params: ModalFormType)
           </tr>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>

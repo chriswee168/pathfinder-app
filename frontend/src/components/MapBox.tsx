@@ -1,7 +1,13 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import Map, { Layer, Marker, NavigationControl, Source, type LayerProps, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { RouteModal } from './RouteModal';
+
+// Type for single geo coordinate.
+export type GeoCoord = {
+  lat: number, 
+  long: number
+}
 
 export function MapBox()
 {
