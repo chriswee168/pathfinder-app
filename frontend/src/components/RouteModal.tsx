@@ -104,6 +104,9 @@ function ModalForm(params: ModalFormType)
         dstName: formDataStr["dstName"],
         totalDistStr: "100km",
         totalTimeStr: "55mins",
+        red: formDataStr["red"], 
+        green: formDataStr["green"], 
+        blue: formDataStr["blue"],
         routeSegmentDetails
       }
     );
@@ -156,11 +159,11 @@ function ModalForm(params: ModalFormType)
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalNumberInput name="Red" numValue={params.red} 
+                <ModalNumberInput name="red" numValue={params.red} 
                 onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="Green" numValue={params.green} 
+                <ModalNumberInput name="green" numValue={params.green} 
                 onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="Blue" numValue={params.blue} 
+                <ModalNumberInput name="blue" numValue={params.blue} 
                 onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
               </div>
             </td>

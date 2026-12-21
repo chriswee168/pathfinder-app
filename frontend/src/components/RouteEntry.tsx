@@ -8,6 +8,7 @@ export type RouteDetails = {
   dstName: string;
   totalDistStr: string;
   totalTimeStr: string;
+  red: string, green: string, blue: string;
   routeSegmentDetails: RouteSegmentDetails[];
 }
 
@@ -19,13 +20,16 @@ export function RouteEntry(routeDetails: RouteDetails)
   const [expand, setExpand] = useState<boolean>(false);
 
   return (
-    <div key={`${routeDetails.srcName}_${routeDetails.dstName}`} className={`shrink-0 w-70 bg-white
+    <div className={`shrink-0 w-70 bg-white
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-25"} `}>
       <div className="flex flex-col ring-2 ring-white hover:ring-gray-300 h-fit
       rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
-        <div className="flex flex-row p-1">
-          <Circle fill="red" color="transparent" />
+        <div className="relative flex flex-row p-1">
+          <Circle fill={
+            `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
+            color="transparent" 
+          />
           <p className="pl-1.5 pr-1">{routeDetails.srcName}</p>
           <ArrowRight strokeLinecap="butt" strokeLinejoin="miter"/>
           <p className="pl-1">{routeDetails.dstName}</p>
