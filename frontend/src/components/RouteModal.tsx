@@ -2,13 +2,12 @@ import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
+import type { GeoCoord } from "./MapBox";
 import type { RouteSegmentDetails } from "./RouteSegment";
 
 type SrcDstCoords = {
-  srcLat: number;
-  srcLong: number;
-  dstLat: number;
-  dstLong: number;
+  src: GeoCoord;
+  dst: GeoCoord;
 }
 
 type RouteModalType = {
@@ -51,7 +50,7 @@ export function RouteModal(params: RouteModalType)
       {
       params.showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-100 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-112 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -100,6 +99,7 @@ function ModalForm(params: ModalFormType)
     addRouteDataEntry(
       `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
       {
+        title: formDataStr["title"],
         srcName: formDataStr["srcName"],
         dstName: formDataStr["dstName"],
         totalDistStr: "100km",
@@ -127,31 +127,38 @@ function ModalForm(params: ModalFormType)
         <tbody>
           <tr>
             <td>
+              <div className="flex flex-row w-110 h-10 mb-2">
+                <ModalStringInput name="title" placeholder="Route Name" />
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
               <div className="flex flex-row w-110 h-10 items-center mb-1">
                 <ModalStringInput name="srcName" placeholder="Source Name" />
-                <ArrowRight className="w-11 h-11" strokeLinecap="butt" strokeLinejoin="miter" />
+                <ArrowRight className="w-20 h-20" strokeLinecap="butt" strokeLinejoin="miter" />
                 <ModalStringInput name="dstName" placeholder="Destination Name"/>
               </div>
             </td>
           </tr>
           <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
@@ -203,7 +210,7 @@ function ModalStringInput({name, placeholder}: {name: string, placeholder: strin
 {
   return (
     <input name={name} type="string" placeholder={placeholder}
-      className="flex w-5/11 h-full rounded-[15px] pl-2 pr-2
+      className="flex w-full h-full rounded-[15px] pl-2 pr-2
       bg-gray-50 focus:outline-none focus:bg-gray-100"/>
   )
 }
