@@ -1,33 +1,25 @@
 import { ArrowDown, ArrowRight, Circle } from "lucide-react";
-import { useEffect, useState } from "react";
-import { PathEntry } from "./PathEntry";
+import { useState } from "react";
+import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
+
+// Contains route entry properties.
+export type RouteDetails = {
+  srcName: string;
+  dstName: string;
+  totalDistStr: string;
+  totalTimeStr: string;
+  routeSegmentDetails: RouteSegmentDetails[];
+}
 
 /**
  * Entry for storing all route details.
  */
-export function RouteEntry()
+export function RouteEntry(routeDetails: RouteDetails)
 {
   const [expand, setExpand] = useState<boolean>(false);
-  const [pathEntries, setPathEntries] = useState<React.JSX.Element[]>([]);
-
-  useEffect(
-      () => {
-        let newPathEntries: React.JSX.Element[] = [];
-        
-        for (let i = 0; i < 5 * 2; i += 2)
-        {
-          newPathEntries.push(<PathEntry key={i}/>);
-          if (i < 5 * 2 - 2)
-          {
-            newPathEntries.push(<ArrowDown key={i + 1} strokeLinecap="butt" strokeLinejoin="miter"/>)
-          }
-        }
-        setPathEntries(newPathEntries);
-      }, []
-    );
 
   return (
-    <div className={`shrink-0 w-70 bg-white
+    <div key={`${routeDetails.srcName}_${routeDetails.dstName}`} className={`shrink-0 w-70 bg-white
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-25"} `}>
       <div className="flex flex-col ring-2 ring-white hover:ring-gray-300 h-fit
@@ -46,17 +38,34 @@ export function RouteEntry()
           <tbody>
             <tr>
               <th>Distance</th>
-              <td>100km</td>
+              <td>{routeDetails.totalDistStr}</td>
             </tr>
             <tr>
               <th>Travel Time</th>
-              <td>100mins</td>
+              <td>{routeDetails.totalTimeStr}</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div className="flex flex-col gap-1 mt-2">
-        {pathEntries}
+        {
+          // Generate RouteSegment components from path entry types.
+          routeDetails.routeSegmentDetails.map((entry, index) => (
+            <>
+              <RouteSegment
+                streetName={entry.streetName}
+                startLat={entry.startLat}
+                startLong={entry.startLong}
+                stopLat={entry.stopLat}
+                stopLong={entry.stopLong}
+                mean_speed_kph={entry.mean_speed_kph}
+                total_dist_m={entry.total_dist_m}
+                travel_time_sec={entry.travel_time_sec}
+              />
+              <ArrowDown key={index} strokeLinecap="butt" strokeLinejoin="miter"/>
+            </>)
+          )
+        }
       </div>
 
     </div>

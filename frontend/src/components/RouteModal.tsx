@@ -1,7 +1,8 @@
-import { Circle, X } from "lucide-react";
+import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
-import { useRouteListStore } from "../utils/useRouteListStore";
-import { RouteEntry } from "./RouteEntry";
+import { createStrFormData } from "../utils/createStrFormData";
+import { useRouteCollectStore } from "../utils/RouteCollectStore";
+import type { RouteSegmentDetails } from "./RouteSegment";
 
 type SrcDstCoords = {
   srcLat: number;
@@ -29,7 +30,7 @@ type ModalFormType = {
   blueSetter: Dispatch<SetStateAction<number>>;
 }
 
-type ModalFormInputType = {
+type ModalNumberInputType = {
   numValue: number;
   name: string;
   width?: string;
@@ -50,7 +51,7 @@ export function RouteModal(params: RouteModalType)
       {
       params.showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-88 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-117 h-100 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -60,9 +61,10 @@ export function RouteModal(params: RouteModalType)
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
-              <h1 className="text-3xl text-gray-800 pt-2">{params.modalMsg}</h1>
+              <h1 className="text-3xl font-bold text-gray-800 pt-2">{params.modalMsg}</h1>
             </div>
-            <div className="flex flex-col items-center gap-2">
+            
+            <div className="flex flex-col items-center">
               <ModalForm 
                 showModalSetter={params.setShowModal}
                 srcDstCoords={params.srcDstCoords}
@@ -81,20 +83,37 @@ export function RouteModal(params: RouteModalType)
  * Displays editable latitude and longtitude coordinates for route source
  * and destination.
  */
-function ModalForm(
-  params: ModalFormType
-)
+function ModalForm(params: ModalFormType)
 {
-  const addToRouteList = useRouteListStore(state => state.addToRouteList);
+  const addRouteDataEntry = useRouteCollectStore(state => state.addRouteDataEntry);
+
+  // Add new route entry to route collection.
+  const handleAddRoute = (formData: FormData) => 
+  {
+    // Contains list of route segment details obtained via API call to backend.
+    let formDataStr: Record<string, string> = createStrFormData(formData);
+
+    // Contains list of route segment details obtained via API call to backend.
+    const routeSegmentDetails: RouteSegmentDetails[] = [];
+
+    // Add route data entry.
+    addRouteDataEntry(
+      `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
+      {
+        srcName: formDataStr["srcName"],
+        dstName: formDataStr["dstName"],
+        totalDistStr: "100km",
+        totalTimeStr: "55mins",
+        routeSegmentDetails
+      }
+    );
+  }
 
   return (
-    <form className="w-110" onSubmit={(event) => {
+    <form className="w-110 mt-1" onSubmit={(event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
-      const data = Object.fromEntries(formData.entries())
-      console.log(data);
-      addToRouteList(<RouteEntry/>)
-
+      handleAddRoute(formData);
       params.showModalSetter(false);
     }}>
       <table className="text-left w-full table-fixed">
@@ -104,23 +123,32 @@ function ModalForm(
         </colgroup>
         <tbody>
           <tr>
+            <td>
+              <div className="flex flex-row w-110 h-10 items-center mb-1">
+                <ModalStringInput name="srcName" placeholder="Source Name" />
+                <ArrowRight className="w-11 h-11" strokeLinecap="butt" strokeLinejoin="miter" />
+                <ModalStringInput name="dstName" placeholder="Destination Name"/>
+              </div>
+            </td>
+          </tr>
+          <tr>
             <th className="font-normal">Start Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.srcLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Start Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.srcLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Latitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dstLat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Stop Longitude</th>
-            <td className="h-12 p-1"><ModalFormInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
+            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dstLong}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
@@ -128,11 +156,11 @@ function ModalForm(
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalFormInput name="Red" numValue={params.red} 
+                <ModalNumberInput name="Red" numValue={params.red} 
                 onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalFormInput name="Green" numValue={params.green} 
+                <ModalNumberInput name="Green" numValue={params.green} 
                 onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalFormInput name="Blue" numValue={params.blue} 
+                <ModalNumberInput name="Blue" numValue={params.blue} 
                 onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
               </div>
             </td>
@@ -148,10 +176,10 @@ function ModalForm(
 }
 
 /**
- * Custom component for modal table inputs.
+ * Custom component for numerical inputs (RGB inputs and geo coordinates).
  */
-function ModalFormInput(
-  params: ModalFormInputType
+function ModalNumberInput(
+  params: ModalNumberInputType
 )
 {
   return (
@@ -162,5 +190,17 @@ function ModalFormInput(
     h-full ${params.width === undefined ? "w-full" : params.width} 
     p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
     step="any" onWheel={e => e.currentTarget.blur()} onChange={params.onChangeFn}/>
+  )
+}
+
+/**
+ * Custom component for source and destination inputs in modal.
+ */
+function ModalStringInput({name, placeholder}: {name: string, placeholder: string})
+{
+  return (
+    <input name={name} type="string" placeholder={placeholder}
+      className="flex w-5/11 h-full rounded-[15px] pl-2 pr-2
+      bg-gray-50 focus:outline-none focus:bg-gray-100"/>
   )
 }
