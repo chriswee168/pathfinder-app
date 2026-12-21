@@ -117,11 +117,8 @@ function ModalForm(params: ModalFormType)
   }
 
   // Add new route entry to route collection.
-  const handleAddRoute = (formData: FormData) => 
+  const addNewRoute = (formDataStr: Record<string, string>) => 
   {
-    // Contains list of route segment details obtained via API call to backend.
-    let formDataStr: Record<string, string> = createStrFormData(formData);
-
     // Contains list of route segment details obtained via API call to backend.
     const routeSegmentDetails: RouteSegmentDetails[] = [];
 
@@ -142,13 +139,28 @@ function ModalForm(params: ModalFormType)
     );
   }
 
-  return (
-    <form className="w-110 mt-1" onSubmit={(event) => {
-      event.preventDefault();
-      const formData = new FormData(event.currentTarget);
-      handleAddRoute(formData);
+  // Main handler for form onSubmit.
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) =>
+  {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+
+    // Convert all form data values to string.
+    let formDataStr: Record<string, string> = createStrFormData(formData);
+
+    // Ensure all string inputs from form is valid (not empty/not filled out).
+    const strInputsValid = checkStrValidity(formDataStr);
+
+    if (strInputsValid)
+    {
+      addNewRoute(formDataStr);
       params.showModalSetter(false);
-    }}>
+    }
+
+  }
+
+  return (
+    <form className="w-110 mt-1" onSubmit={handleSubmit}>
       <table className="text-left w-full table-fixed">
         <colgroup>
           <col className="w-30" />
