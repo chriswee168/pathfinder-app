@@ -39,39 +39,35 @@ export function MapBox()
 
   const [showModal, setShowModal] = useState<boolean>(true);
   const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
-  const [srcMarker, setSrcMarker] = useState<React.JSX.Element | null>(null);
-  const [dstMarker, setDstMarker] = useState<React.JSX.Element | null>(null);
 
-  // Variables to store selected latitude and longtitudes of source and destination coordinates.
-  const srcLat = useRef(0);
-  const srcLong = useRef(0);
-  const dstLat = useRef(0);
-  const dstLong = useRef(0);
+  // States required to display markers selected by user.
+  const [srcMarker, setSrcMarker] = useState<GeoCoord>({lat: 0, long: 0});
+  const [dstMarker, setDstMarker] = useState<GeoCoord>({lat: 0, long: 0});
+  const [srcChosen, setSrcChosen] = useState<boolean>(false);
+  const [dstChosen, setDstChosen] = useState<boolean>(false);
 
   // Remove all selected markers if modal is closed by user.
   const handleModalClose = () => {
-    setSrcMarker(null);
-    setDstMarker(null);
+    setSrcChosen(false);
+    setDstChosen(false);
   }
 
   // Display route modal when user clicks two points on map.
   const handleMapMarker = (e: MapLayerMouseEvent) => {
     const lat = e.lngLat.lat;
     const long = e.lngLat.lng;
-    const marker: React.JSX.Element = <Marker latitude={lat} longitude={long} color='black'/>;
+    const marker: GeoCoord = {lat, long};
 
     // Display route modal when source and destination points are selected.
-    if (srcMarker == null)
+    if (!srcChosen)
     {
       setSrcMarker(marker);
-      srcLat.current = lat;
-      srcLong.current = long;
+      setSrcChosen(true);
     }
     else
     {
       setDstMarker(marker);
-      dstLat.current = lat;
-      dstLong.current = long;
+      setDstChosen(true);
       setShowModal(true);
     }
   }
@@ -92,15 +88,21 @@ export function MapBox()
           <Source id="my-route-source" type="geojson" data={routeData}>
             <Layer {...routeStyle} />
           </Source>
-          {srcMarker}
-          {dstMarker}
+          {
+            srcChosen &&
+            <Marker latitude={srcMarker.lat} longitude={srcMarker.long} color='black'/>
+          }
+          {
+            dstChosen &&
+            <Marker latitude={dstMarker.lat} longitude={dstMarker.long} color='black'/>
+          }
         </Map>
       </div>
       <RouteModal modalMsg="Create New Route" showModal={showModal} 
       setShowModal={setShowModal} 
       srcDstCoords={{
-        srcLat: srcLat.current, srcLong: srcLong.current, 
-        dstLat: dstLat.current, dstLong: dstLong.current
+        src: {lat: srcMarker.lat, long: srcMarker.long},
+        dst: {lat: dstMarker.lat, long: dstMarker.long}
       }} 
       handleClose={handleModalClose}/>
     </div>
