@@ -1,6 +1,8 @@
 import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
+import type { RouteSegmentDetails } from "./RouteSegment";
 
 type SrcDstCoords = {
   srcLat: number;
@@ -81,19 +83,37 @@ export function RouteModal(params: RouteModalType)
  * Displays editable latitude and longtitude coordinates for route source
  * and destination.
  */
-function ModalForm(
-  params: ModalFormType
-)
+function ModalForm(params: ModalFormType)
 {
   const addRouteDataEntry = useRouteCollectStore(state => state.addRouteDataEntry);
+
+  // Add new route entry to route collection.
+  const handleAddRoute = (formData: FormData) => 
+  {
+    // Contains list of route segment details obtained via API call to backend.
+    let formDataStr: Record<string, string> = createStrFormData(formData);
+
+    // Contains list of route segment details obtained via API call to backend.
+    const routeSegmentDetails: RouteSegmentDetails[] = [];
+
+    // Add route data entry.
+    addRouteDataEntry(
+      `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
+      {
+        srcName: formDataStr["srcName"],
+        dstName: formDataStr["dstName"],
+        totalDistStr: "100km",
+        totalTimeStr: "55mins",
+        routeSegmentDetails
+      }
+    );
+  }
 
   return (
     <form className="w-110 mt-1" onSubmit={(event) => {
       event.preventDefault();
       const formData = new FormData(event.currentTarget);
-      const data = Object.fromEntries(formData.entries())
-      console.log(data);
-
+      handleAddRoute(formData);
       params.showModalSetter(false);
     }}>
       <table className="text-left w-full table-fixed">
