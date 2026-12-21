@@ -4,6 +4,7 @@ import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
 // Contains route entry properties.
 export type RouteDetails = {
+  title: string;
   srcName: string;
   dstName: string;
   totalDistStr: string;
@@ -33,7 +34,7 @@ export function RouteEntry(routeDetails: RouteDetails)
           <div className={`ml-1.5 mr-1 w-56 rounded ring-2 ring-gray-300
           overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
           onClick={() => setExpand(!expand)}>
-            <p className="pl-1 pr-1">{routeDetails.srcName}</p>
+            <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
         </div>
         <table className="ml-2 mb-1 text-left">
