@@ -35,6 +35,8 @@ export function MapBox()
   const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
   const [srcMarker, setSrcMarker] = useState<React.JSX.Element | null>(null);
   const [dstMarker, setDstMarker] = useState<React.JSX.Element | null>(null);
+
+  // Variables to store selected latitude and longtitudes of source and destination coordinates.
   const srcLat = useRef(0);
   const srcLong = useRef(0);
   const dstLat = useRef(0);
