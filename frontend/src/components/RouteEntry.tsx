@@ -26,9 +26,9 @@ export function RouteEntry(routeDetails: RouteDetails)
       rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
         <div className="flex flex-row p-1">
           <Circle fill="red" color="transparent" />
-          <p className="pl-1.5 pr-1">Source</p>
+          <p className="pl-1.5 pr-1">{routeDetails.srcName}</p>
           <ArrowRight strokeLinecap="butt" strokeLinejoin="miter"/>
-          <p className="pl-1">Destination</p>
+          <p className="pl-1">{routeDetails.dstName}</p>
         </div>
         <table className="ml-2 mb-1 text-left">
           <colgroup>
