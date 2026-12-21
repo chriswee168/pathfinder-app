@@ -97,6 +97,25 @@ function ModalForm(params: ModalFormType)
   const [srcValid, setSrcValid] = useState<boolean>(true);
   const [dstValid, setDstValid] = useState<boolean>(true);
 
+  const strInputNames = ["title", "srcName", "dstName"];
+  const strInputSetters = [setTitleValid, setSrcValid, setDstValid];
+
+  // Change state of string inputs that are empty.
+  const checkStrValidity = (formDataStr: Record<string, string>) => {
+    let allValid: boolean = true;
+    
+    for (let i = 0; i < 3; i++)
+    {
+      if (formDataStr[strInputNames[i]] === "")
+      {
+        strInputSetters[i](false);
+        allValid = false;
+      }
+    }
+
+    return allValid;
+  }
+
   // Add new route entry to route collection.
   const handleAddRoute = (formData: FormData) => 
   {
