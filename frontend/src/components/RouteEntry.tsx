@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Circle } from "lucide-react";
+import { ArrowDown, Circle } from "lucide-react";
 import { useState } from "react";
 import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
@@ -25,17 +25,15 @@ export function RouteEntry(routeDetails: RouteDetails)
     ${expand ? "h-fill" : "h-26"} `}>
       <div className="flex flex-col ring-2 ring-white hover:ring-gray-300 h-fit
       rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
-        <div className="relative flex flex-row p-1 mt-1">
+        <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
-          <div className="ml-1.5 mr-1 w-25 h-6 rounded ring-2 ring-gray-300 overflow-y-scroll scrollbar-none">
-            <p className="w-max pl-1 pr-1">{routeDetails.srcName}</p>
-          </div>
-          <ArrowRight strokeLinecap="butt" strokeLinejoin="miter"/>
-          <div className="ml-1 w-25 h-fit rounded ring-2 ring-gray-300 overflow-y-scroll scrollbar-none">
-            <p className="w-max pl-1 pr-1">{routeDetails.dstName}</p>
+          <div className={`ml-1.5 mr-1 w-56 rounded ring-2 ring-gray-300
+          overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
+          onClick={() => setExpand(!expand)}>
+            <p className="pl-1 pr-1">{routeDetails.srcName}</p>
           </div>
         </div>
         <table className="ml-2 mb-1 text-left">
