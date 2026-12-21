@@ -36,6 +36,13 @@ type ModalNumberInputType = {
   onChangeFn?: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
 }
 
+type ModalStringInputType = {
+  valid: boolean;
+  setValid: Dispatch<SetStateAction<boolean>>;
+  name: string;
+  placeholder: string;
+}
+
 /**
  * Modal window to add a new route entry or configure an existing one.
  */
@@ -86,6 +93,10 @@ function ModalForm(params: ModalFormType)
 {
   const addRouteDataEntry = useRouteCollectStore(state => state.addRouteDataEntry);
 
+  const [titleValid, setTitleValid] = useState<boolean>(true);
+  const [srcValid, setSrcValid] = useState<boolean>(true);
+  const [dstValid, setDstValid] = useState<boolean>(true);
+
   // Add new route entry to route collection.
   const handleAddRoute = (formData: FormData) => 
   {
@@ -128,16 +139,19 @@ function ModalForm(params: ModalFormType)
           <tr>
             <td>
               <div className="flex flex-row w-110 h-10 mb-2">
-                <ModalStringInput name="title" placeholder="Route Name" />
+                <ModalStringInput name="title" placeholder="Route Name" 
+                valid={titleValid} setValid={setTitleValid} />
               </div>
             </td>
           </tr>
           <tr>
             <td>
               <div className="flex flex-row w-110 h-10 items-center mb-1">
-                <ModalStringInput name="srcName" placeholder="Source Name" />
+                <ModalStringInput name="srcName" placeholder="Source Name"
+                valid={srcValid} setValid={setSrcValid} />
                 <ArrowRight className="w-20 h-20" strokeLinecap="butt" strokeLinejoin="miter" />
-                <ModalStringInput name="dstName" placeholder="Destination Name"/>
+                <ModalStringInput name="dstName" placeholder="Destination Name"
+                valid={dstValid} setValid={setDstValid}/>
               </div>
             </td>
           </tr>
@@ -206,11 +220,15 @@ function ModalNumberInput(
 /**
  * Custom component for source and destination inputs in modal.
  */
-function ModalStringInput({name, placeholder}: {name: string, placeholder: string})
+function ModalStringInput(params: ModalStringInputType)
 {
   return (
-    <input name={name} type="string" placeholder={placeholder}
-      className="flex w-full h-full rounded-[15px] pl-2 pr-2
-      bg-gray-50 focus:outline-none focus:bg-gray-100"/>
+    <input name={params.name} type="string" 
+      placeholder={params.valid ? params.placeholder : "Invalid Input."}
+      className={`flex w-full h-full rounded-[15px] pl-2 pr-2
+      ${params.valid ? "bg-gray-50" : "bg-red-300"} 
+      ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-400"} 
+      focus:outline-none`}
+      onChange={() => params.setValid(true)}/>
   )
 }
