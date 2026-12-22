@@ -243,7 +243,7 @@ function ModalNumberInput(
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
     h-full ${params.width === undefined ? "w-full" : params.width} 
-    p-2 rounded-[15px] bg-gray-50 focus:outline-none focus:bg-gray-100`}
+    p-2 rounded-[15px] bg-gray-50 focus:outline-gray-200 focus:bg-gray-100`}
     step="any" onWheel={e => e.currentTarget.blur()} onChange={params.onChangeFn}/>
   )
 }
@@ -257,9 +257,9 @@ function ModalStringInput(params: ModalStringInputType)
     <input name={params.name} type="string" 
       placeholder={params.valid ? params.placeholder : "Invalid Input."}
       className={`flex w-full h-full rounded-[15px] pl-2 pr-2
-      ${params.valid ? "bg-gray-50" : "bg-red-300"} 
-      ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-400"} 
-      focus:outline-none`}
+      ${params.valid ? "bg-gray-50" : "bg-red-200"} 
+      ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-300"} 
+      ${params.valid ? "focus:outline-gray-200" : "focus:outline-red-400"}`}
       onChange={() => params.setValid(true)}/>
   )
 }
