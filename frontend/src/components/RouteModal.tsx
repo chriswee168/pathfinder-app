@@ -34,6 +34,8 @@ type ModalNumberInputType = {
   name: string;
   width?: string;
   onChangeFn?: (e: ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
+  /** Contains lowest and highest possible number values inclusive. [low, highest] */
+  numRange: [number, number];
 }
 
 type ModalStringInputType = {
@@ -188,22 +190,34 @@ function ModalForm(params: ModalFormType)
           </tr>
           <tr>
             <th className="font-normal">Source Lat</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat}/></td>
+            <td className="h-12 p-1">
+              <ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat} 
+              numRange={[-90, 90]}/>
+            </td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Source Long</th>
-            <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long}/></td>
+            <td className="h-12 p-1">
+              <ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long} 
+              numRange={[-180, 180]}/>
+            </td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Destination Lat</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat}/></td>
+            <td className="h-12 p-1">
+              <ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat} 
+              numRange={[-90, 90]}/>
+            </td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
             <th className="font-normal">Destination Long</th>
-            <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long}/></td>
+            <td className="h-12 p-1">
+              <ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long} 
+              numRange={[-180, 180]}/>
+            </td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
@@ -211,11 +225,11 @@ function ModalForm(params: ModalFormType)
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalNumberInput name="red" numValue={params.red} 
+                <ModalNumberInput name="red" numValue={params.red} numRange={[0, 255]}
                 onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="green" numValue={params.green} 
+                <ModalNumberInput name="green" numValue={params.green} numRange={[0, 255]}
                 onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="blue" numValue={params.blue} 
+                <ModalNumberInput name="blue" numValue={params.blue} numRange={[0, 255]}
                 onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
               </div>
             </td>
@@ -247,10 +261,20 @@ function ModalNumberInput(
     step="any" onWheel={e => e.currentTarget.blur()} 
     onChange={params.onChangeFn}
     onBlur={e => {
+      const numValue: number = Number(e.currentTarget.value);
       // Set value to zero if user didn't give a numerical input.
       if (e.currentTarget.value == "")
       {
         e.currentTarget.value = "0";
+      }
+      // Ensure user input value is between low and high range inclusively.
+      else if (numValue < params.numRange[0])
+      {
+        e.currentTarget.value = String(params.numRange[0]);
+      }
+      else if (numValue > params.numRange[1])
+      {
+        e.currentTarget.value = String(params.numRange[1]);
       }
     }}
     />
