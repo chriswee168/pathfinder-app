@@ -5,7 +5,7 @@ import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { GeoCoord } from "./MapBox";
 import type { RouteSegmentDetails } from "./RouteSegment";
 
-type SrcDstCoords = {
+export type SrcDstCoords = {
   src: GeoCoord;
   dst: GeoCoord;
 }
