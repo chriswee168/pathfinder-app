@@ -23,6 +23,7 @@ export function RouteList()
         Array.from(routeDataEntries, ([_, routeData]) => 
           <RouteEntry 
             key={`${routeData.srcName}_${routeData.dstName}`}
+            title={routeData.title}
             srcName={routeData.srcName}
             dstName={routeData.dstName}
             totalDistStr={routeData.totalDistStr}
