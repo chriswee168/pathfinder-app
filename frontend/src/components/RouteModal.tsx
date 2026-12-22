@@ -244,7 +244,16 @@ function ModalNumberInput(
     [&::-webkit-inner-spin-button]:appearance-none
     h-full ${params.width === undefined ? "w-full" : params.width} 
     p-2 rounded-[15px] bg-gray-50 focus:outline-gray-200 focus:bg-gray-100`}
-    step="any" onWheel={e => e.currentTarget.blur()} onChange={params.onChangeFn}/>
+    step="any" onWheel={e => e.currentTarget.blur()} 
+    onChange={params.onChangeFn}
+    onBlur={e => {
+      // Set value to zero if user didn't give a numerical input.
+      if (e.currentTarget.value == "")
+      {
+        e.currentTarget.value = "0";
+      }
+    }}
+    />
   )
 }
 
