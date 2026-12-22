@@ -22,10 +22,15 @@ export function RouteList()
         routeDataEntries.size === 0 ? noRoutesText : 
         Array.from(routeDataEntries, ([_, routeData]) => 
           <RouteEntry 
+            key={`${routeData.srcName}_${routeData.dstName}`}
+            title={routeData.title}
             srcName={routeData.srcName}
             dstName={routeData.dstName}
             totalDistStr={routeData.totalDistStr}
             totalTimeStr={routeData.totalTimeStr}
+            red={routeData.red}
+            green={routeData.green}
+            blue={routeData.blue}
             routeSegmentDetails={routeData.routeSegmentDetails} 
           />
         )
