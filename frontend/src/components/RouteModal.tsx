@@ -57,7 +57,7 @@ export function RouteModal(params: RouteModalType)
       {
       params.showModal &&
         <div className="absolute w-screen h-screen bg-black/50 z-20">
-          <div className="absolute w-117 h-112 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
+          <div className="absolute w-120 h-112 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
@@ -160,7 +160,7 @@ function ModalForm(params: ModalFormType)
   }
 
   return (
-    <form className="w-110 mt-1" onSubmit={handleSubmit}>
+    <form className="w-114 mt-1" onSubmit={handleSubmit}>
       <table className="text-left w-full table-fixed">
         <colgroup>
           <col className="w-31" />
@@ -169,7 +169,7 @@ function ModalForm(params: ModalFormType)
         <tbody>
           <tr>
             <td>
-              <div className="flex flex-row w-110 h-10 mb-2">
+              <div className="flex flex-row w-114 h-10 mb-2">
                 <ModalStringInput name="title" placeholder="Route Name" 
                 valid={titleValid} setValid={setTitleValid} />
               </div>
@@ -177,7 +177,7 @@ function ModalForm(params: ModalFormType)
           </tr>
           <tr>
             <td>
-              <div className="flex flex-row w-110 h-10 items-center mb-1">
+              <div className="flex flex-row w-114 h-10 items-center mb-1">
                 <ModalStringInput name="srcName" placeholder="Source Name"
                 valid={srcValid} setValid={setSrcValid} />
                 <ArrowRight className="w-20 h-20" strokeLinecap="butt" strokeLinejoin="miter" />
@@ -255,7 +255,7 @@ function ModalStringInput(params: ModalStringInputType)
 {
   return (
     <input name={params.name} type="string" 
-      placeholder={params.valid ? params.placeholder : "Invalid Input."}
+      placeholder={params.valid ? params.placeholder : params.placeholder + " Required"}
       className={`flex w-full h-full rounded-[15px] pl-2 pr-2
       ${params.valid ? "bg-gray-50" : "bg-red-200"} 
       ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-300"} 
