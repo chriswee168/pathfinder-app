@@ -163,7 +163,7 @@ function ModalForm(params: ModalFormType)
     <form className="w-110 mt-1" onSubmit={handleSubmit}>
       <table className="text-left w-full table-fixed">
         <colgroup>
-          <col className="w-30" />
+          <col className="w-31" />
           <col className="w-55" />
         </colgroup>
         <tbody>
@@ -187,22 +187,22 @@ function ModalForm(params: ModalFormType)
             </td>
           </tr>
           <tr>
-            <th className="font-normal">Start Latitude</th>
+            <th className="font-normal">Source Lat</th>
             <td className="h-12 p-1"><ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Start Longitude</th>
+            <th className="font-normal">Source Long</th>
             <td className="h-12 p-1"><ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Stop Latitude</th>
+            <th className="font-normal">Destination Lat</th>
             <td className="h-12 p-1"><ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Stop Longitude</th>
+            <th className="font-normal">Destination Long</th>
             <td className="h-12 p-1"><ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long}/></td>
             <td><span className="text-2xl">&deg;</span></td>
           </tr>
