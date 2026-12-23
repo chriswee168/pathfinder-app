@@ -5,12 +5,12 @@ export function convertMetresStr(distanceM: number)
     let newValue: number;
     if (distanceM < 1000)
     {
-        unit = "metres";
+        unit = "m";
         newValue = distanceM;
     }
     else
     {
-        unit = "kilometres";
+        unit = "km";
         newValue = distanceM / 1000;
     }
 
