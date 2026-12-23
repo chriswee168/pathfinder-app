@@ -67,7 +67,10 @@ export function RouteEntry(routeDetails: RouteDetails)
                 length_m={entry.length_m}
                 travel_time_s={entry.travel_time_s}
               />
-              <ArrowDown strokeLinecap="butt" strokeLinejoin="miter"/>
+              {
+                index < routeDetails.routeSegmentDetails.length - 1 &&
+                <ArrowDown strokeLinecap="butt" strokeLinejoin="miter"/>
+              }
             </div>
           ))
         }
