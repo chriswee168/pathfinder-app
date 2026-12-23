@@ -39,16 +39,16 @@ export function RouteEntry(routeDetails: RouteDetails)
         </div>
         <table className="ml-2 mb-1 text-left">
           <colgroup>
-            <col className="w-20" />
+            <col className="w-25" />
             <col className="w-33" />
           </colgroup>
           <tbody>
             <tr>
-              <th>Distance</th>
+              <th>Est. Distance</th>
               <td>{routeDetails.totalDistStr}</td>
             </tr>
             <tr>
-              <th>Travel Time</th>
+              <th>Est. Time</th>
               <td>{routeDetails.totalTimeStr}</td>
             </tr>
           </tbody>
