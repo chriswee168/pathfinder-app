@@ -21,17 +21,17 @@ export function RouteEntry(routeDetails: RouteDetails)
   const [expand, setExpand] = useState<boolean>(false);
 
   return (
-    <div className={`shrink-0 w-70 bg-white
+    <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-26"} `}>
-      <div className="flex flex-col ring-2 ring-white hover:ring-gray-300 h-fit
+      <div className="flex flex-col ring-2 ring-white hover:ring-black/10 h-fit
       rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
-          <div className={`ml-1.5 mr-1 max-w-55.5 rounded ring-2 ring-gray-300
+          <div className={`ml-1.5 mr-1 max-w-55.5 rounded ring-2 ring-black/10
           overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
           onClick={() => setExpand(!expand)}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
