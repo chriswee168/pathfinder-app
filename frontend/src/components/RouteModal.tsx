@@ -30,6 +30,7 @@ type ModalFormType = {
   redSetter: Dispatch<SetStateAction<number>>;
   greenSetter: Dispatch<SetStateAction<number>>;
   blueSetter: Dispatch<SetStateAction<number>>;
+  handleClose: () => void;
 }
 
 type ModalNumberInputType = {
@@ -81,6 +82,7 @@ export function RouteModal(params: RouteModalType)
                 srcDstCoords={params.srcDstCoords}
                 red={red} green={green} blue={blue} 
                 redSetter={setRed} greenSetter={setGreen} blueSetter={setBlue}
+                handleClose={params.handleClose}
                />
             </div>
           </div>
@@ -187,6 +189,7 @@ function ModalForm(params: ModalFormType)
         console.log(totalTimeStr, totalDistStr);
         addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
         params.showModalSetter(false);
+        params.handleClose(); // Clear user selected source and destination markers.
       })
       .catch(error => console.error(error));
     }
