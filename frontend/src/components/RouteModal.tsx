@@ -1,6 +1,6 @@
 import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
-import { apiCalcRoute, type RouteSegmentType } from "../api/apiCalcRoute";
+import { apiCalcRoute } from "../api/apiCalcRoute";
 import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { GeoCoord } from "./MapBox";
@@ -171,7 +171,7 @@ function ModalForm(params: ModalFormType)
         if (!response.ok) throw new Error(`Error: ${response.status} ${response.statusText}`);
         return response.json();
       })
-      .then((data: RouteSegmentType[]) => {
+      .then((data: RouteSegmentDetails[]) => {
         for (const a of data)
         {
           console.log(a); 
