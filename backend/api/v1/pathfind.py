@@ -88,7 +88,9 @@ def deduplicate_json_route(json_route: list[dict]) -> list[dict]:
             json_route_compressed.append(entry)
         else:
             latest_entry = json_route_compressed[-1]
-            if entry["street_name"] == latest_entry["street_name"]:
+            if entry["street_name"] == latest_entry["street_name"] or \
+                entry["street_name"] == "N/A" or latest_entry["street_name"] == "N/A":
+
                 # Update all the attributes of the latest recorded JSON entry if current 
                 # entry has same street name.
                 latest_entry["dst_coord"] = entry["dst_coord"] # Set new destination coordinate.
