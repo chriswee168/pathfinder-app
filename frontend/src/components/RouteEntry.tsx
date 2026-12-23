@@ -58,7 +58,7 @@ export function RouteEntry(routeDetails: RouteDetails)
         {
           // Generate RouteSegment components from path entry types.
           routeDetails.routeSegmentDetails.map((entry, index) => (
-            <>
+            <div key={index}>
               <RouteSegment
                 street_name={entry.street_name}
                 src_coord={entry.src_coord}
@@ -67,9 +67,9 @@ export function RouteEntry(routeDetails: RouteDetails)
                 length_m={entry.length_m}
                 travel_time_s={entry.travel_time_s}
               />
-              <ArrowDown key={index} strokeLinecap="butt" strokeLinejoin="miter"/>
-            </>)
-          )
+              <ArrowDown strokeLinecap="butt" strokeLinejoin="miter"/>
+            </div>
+          ))
         }
       </div>
 
