@@ -122,7 +122,11 @@ function ModalForm(params: ModalFormType)
   }
 
   // Add new route entry to route collection.
-  const addNewRoute = (formDataStr: Record<string, string>, routeSegmentDetails: RouteSegmentDetails[]) => 
+  const addNewRoute = (
+    formDataStr: Record<string, string>, 
+    totalTimeStr: string,
+    totalDistStr: string,
+    routeSegmentDetails: RouteSegmentDetails[]) => 
   {
     // Add route data entry.
     addRouteDataEntry(
@@ -131,11 +135,11 @@ function ModalForm(params: ModalFormType)
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
         dstName: formDataStr["dstName"],
-        totalDistStr: "100km",
-        totalTimeStr: "55mins",
         red: formDataStr["red"], 
         green: formDataStr["green"], 
         blue: formDataStr["blue"],
+        totalDistStr,
+        totalTimeStr,
         routeSegmentDetails
       }
     );
@@ -181,7 +185,7 @@ function ModalForm(params: ModalFormType)
         const totalTimeStr = convertSecsStr(totalSecs);
         const totalDistStr = convertMetresStr(totalDistM);
         console.log(totalTimeStr, totalDistStr);
-        addNewRoute(formDataStr, routeSegments);
+        addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
         params.showModalSetter(false);
       })
       .catch(error => console.error(error));
