@@ -122,11 +122,8 @@ function ModalForm(params: ModalFormType)
   }
 
   // Add new route entry to route collection.
-  const addNewRoute = (formDataStr: Record<string, string>) => 
+  const addNewRoute = (formDataStr: Record<string, string>, routeSegmentDetails: RouteSegmentDetails[]) => 
   {
-    // Contains list of route segment details obtained via API call to backend.
-    const routeSegmentDetails: RouteSegmentDetails[] = [];
-
     // Add route data entry.
     addRouteDataEntry(
       `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
@@ -158,7 +155,7 @@ function ModalForm(params: ModalFormType)
 
     if (strInputsValid)
     {
-      
+      // Send HTTP POST request to perform A* search and return route segments.
       apiCalcRoute(
         {
           lat: Number(formDataStr["srcLat"]), 
@@ -184,11 +181,10 @@ function ModalForm(params: ModalFormType)
         const totalTimeStr = convertSecsStr(totalSecs);
         const totalDistStr = convertMetresStr(totalDistM);
         console.log(totalTimeStr, totalDistStr);
+        addNewRoute(formDataStr, routeSegments);
+        params.showModalSetter(false);
       })
       .catch(error => console.error(error));
-
-      addNewRoute(formDataStr);
-      params.showModalSetter(false);
     }
 
   }
