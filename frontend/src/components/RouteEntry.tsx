@@ -60,14 +60,12 @@ export function RouteEntry(routeDetails: RouteDetails)
           routeDetails.routeSegmentDetails.map((entry, index) => (
             <>
               <RouteSegment
-                streetName={entry.streetName}
-                startLat={entry.startLat}
-                startLong={entry.startLong}
-                stopLat={entry.stopLat}
-                stopLong={entry.stopLong}
-                mean_speed_kph={entry.mean_speed_kph}
-                total_dist_m={entry.total_dist_m}
-                travel_time_sec={entry.travel_time_sec}
+                street_name={entry.street_name}
+                src_coord={entry.src_coord}
+                dst_coord={entry.dst_coord}
+                speed_kph={entry.speed_kph}
+                length_m={entry.length_m}
+                travel_time_s={entry.travel_time_s}
               />
               <ArrowDown key={index} strokeLinecap="butt" strokeLinejoin="miter"/>
             </>)

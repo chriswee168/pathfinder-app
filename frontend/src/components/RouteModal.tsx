@@ -1,11 +1,14 @@
 import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { apiCalcRoute } from "../api/apiCalcRoute";
+import { convertMetresStr } from "../utils/convertMetresStr";
+import { convertSecsStr } from "../utils/convertSecsStr";
 import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { GeoCoord } from "./MapBox";
 import type { RouteSegmentDetails } from "./RouteSegment";
 
-type SrcDstCoords = {
+export type SrcDstCoords = {
   src: GeoCoord;
   dst: GeoCoord;
 }
@@ -119,11 +122,12 @@ function ModalForm(params: ModalFormType)
   }
 
   // Add new route entry to route collection.
-  const addNewRoute = (formDataStr: Record<string, string>) => 
+  const addNewRoute = (
+    formDataStr: Record<string, string>, 
+    totalTimeStr: string,
+    totalDistStr: string,
+    routeSegmentDetails: RouteSegmentDetails[]) => 
   {
-    // Contains list of route segment details obtained via API call to backend.
-    const routeSegmentDetails: RouteSegmentDetails[] = [];
-
     // Add route data entry.
     addRouteDataEntry(
       `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
@@ -131,11 +135,11 @@ function ModalForm(params: ModalFormType)
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
         dstName: formDataStr["dstName"],
-        totalDistStr: "100km",
-        totalTimeStr: "55mins",
         red: formDataStr["red"], 
         green: formDataStr["green"], 
         blue: formDataStr["blue"],
+        totalDistStr,
+        totalTimeStr,
         routeSegmentDetails
       }
     );
@@ -155,8 +159,36 @@ function ModalForm(params: ModalFormType)
 
     if (strInputsValid)
     {
-      addNewRoute(formDataStr);
-      params.showModalSetter(false);
+      // Send HTTP POST request to perform A* search and return route segments.
+      apiCalcRoute(
+        {
+          lat: Number(formDataStr["srcLat"]), 
+          long: Number(formDataStr["srcLong"]),
+        },
+        {
+          lat: Number(formDataStr["dstLat"]), 
+          long: Number(formDataStr["dstLong"]),
+        }
+      )
+      .then(response => {
+        if (!response.ok) throw new Error(`Error: ${response.status} ${response.statusText}`);
+        return response.json();
+      })
+      .then((routeSegments: RouteSegmentDetails[]) => {
+        let totalDistM: number = 0, totalSecs: number = 0;
+        for (const segment of routeSegments)
+        {
+          totalDistM += segment.length_m;
+          totalSecs += segment.travel_time_s;
+        }
+
+        const totalTimeStr = convertSecsStr(totalSecs);
+        const totalDistStr = convertMetresStr(totalDistM);
+        console.log(totalTimeStr, totalDistStr);
+        addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
+        params.showModalSetter(false);
+      })
+      .catch(error => console.error(error));
     }
 
   }
