@@ -176,7 +176,8 @@ function ModalForm(params: ModalFormType)
         {
           console.log(a); 
         }
-      });
+      })
+      .catch(error => console.error(error));
 
       addNewRoute(formDataStr);
       params.showModalSetter(false);
