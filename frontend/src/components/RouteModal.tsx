@@ -1,6 +1,8 @@
 import { ArrowRight, Circle, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../api/apiCalcRoute";
+import { convertMetresStr } from "../utils/convertMetresStr";
+import { convertSecsStr } from "../utils/convertSecsStr";
 import { createStrFormData } from "../utils/createStrFormData";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { GeoCoord } from "./MapBox";
@@ -171,11 +173,17 @@ function ModalForm(params: ModalFormType)
         if (!response.ok) throw new Error(`Error: ${response.status} ${response.statusText}`);
         return response.json();
       })
-      .then((data: RouteSegmentDetails[]) => {
-        for (const a of data)
+      .then((routeSegments: RouteSegmentDetails[]) => {
+        let totalDistM: number = 0, totalSecs: number = 0;
+        for (const segment of routeSegments)
         {
-          console.log(a); 
+          totalDistM += segment.length_m;
+          totalSecs += segment.travel_time_s;
         }
+
+        const totalTimeStr = convertSecsStr(totalSecs);
+        const totalDistStr = convertMetresStr(totalDistM);
+        console.log(totalTimeStr, totalDistStr);
       })
       .catch(error => console.error(error));
 
