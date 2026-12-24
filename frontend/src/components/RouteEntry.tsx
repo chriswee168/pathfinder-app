@@ -19,13 +19,14 @@ export type RouteDetails = {
 export function RouteEntry(routeDetails: RouteDetails)
 {
   const [expand, setExpand] = useState<boolean>(false);
+  const srcDstNameStyle: string = "mt-2 w-fit pl-2 pr-2 pb-1 pt-1 rounded-[16px]";
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-26"} `}>
       <div className="flex flex-col ring-2 ring-white hover:ring-black/10 h-fit
-      rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
+      rounded-[10px] duration-500 mb-3 cursor-pointer" onClick={() => setExpand(!expand)}>
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
@@ -54,6 +55,7 @@ export function RouteEntry(routeDetails: RouteDetails)
           </tbody>
         </table>
       </div>
+      <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
       <div className="flex flex-col gap-1 mt-2">
         {
           // Generate RouteSegment components from path entry types.
@@ -75,7 +77,7 @@ export function RouteEntry(routeDetails: RouteDetails)
           ))
         }
       </div>
-
+      <p className={`bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
     </div>
   )
 }
