@@ -9,7 +9,7 @@ export type RouteDetails = {
   dstName: string;
   totalDistStr: string;
   totalTimeStr: string;
-  red: string, green: string, blue: string;
+  colourHex: string;
   routeSegmentDetails: RouteSegmentDetails[];
 }
 
@@ -26,8 +26,7 @@ export function RouteEntry(routeDetails: RouteDetails)
     duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill`}>
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
-          <Circle fill={
-            `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
+          <Circle fill={routeDetails.colourHex} 
             color="transparent" 
           />
           <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold

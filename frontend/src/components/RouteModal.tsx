@@ -1,4 +1,4 @@
-import { ArrowRight, Circle, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../api/apiCalcRoute";
 import { convertMetresStr } from "../utils/convertMetresStr";
@@ -23,13 +23,7 @@ type RouteModalType = {
 
 type ModalFormType = {
   srcDstCoords: SrcDstCoords;
-  red: number;
-  green: number;
-  blue: number;
   showModalSetter: Dispatch<SetStateAction<boolean>>;
-  redSetter: Dispatch<SetStateAction<number>>;
-  greenSetter: Dispatch<SetStateAction<number>>;
-  blueSetter: Dispatch<SetStateAction<number>>;
   handleClose: () => void;
 }
 
@@ -83,8 +77,6 @@ export function RouteModal(params: RouteModalType)
               <ModalForm 
                 showModalSetter={params.setShowModal}
                 srcDstCoords={params.srcDstCoords}
-                red={red} green={green} blue={blue} 
-                redSetter={setRed} greenSetter={setGreen} blueSetter={setBlue}
                 handleClose={params.handleClose}
                />
             </div>
@@ -140,9 +132,7 @@ function ModalForm(params: ModalFormType)
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
         dstName: formDataStr["dstName"],
-        red: formDataStr["red"], 
-        green: formDataStr["green"], 
-        blue: formDataStr["blue"],
+        colourHex: formDataStr["colourHex"], 
         totalDistStr,
         totalTimeStr,
         routeSegmentDetails
@@ -194,10 +184,6 @@ function ModalForm(params: ModalFormType)
         params.showModalSetter(false);
         params.handleClose(); // Clear user selected source and destination markers.
 
-        // Reset RGB values.
-        params.redSetter(0);
-        params.greenSetter(0);
-        params.blueSetter(0);
       })
       .catch(error => console.error(error));
     }
