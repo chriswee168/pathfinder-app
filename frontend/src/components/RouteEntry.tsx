@@ -56,6 +56,7 @@ export function RouteEntry(routeDetails: RouteDetails)
         </table>
       </div>
       <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
+      <ArrowDown className="mt-1 -mb-2 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
       <div className="flex flex-col gap-1 mt-2">
         {
           // Generate RouteSegment components from path entry types.
@@ -69,10 +70,7 @@ export function RouteEntry(routeDetails: RouteDetails)
                 length_m={entry.length_m}
                 travel_time_s={entry.travel_time_s}
               />
-              {
-                index < routeDetails.routeSegmentDetails.length - 1 &&
-                <ArrowDown strokeLinecap="butt" strokeLinejoin="miter"/>
-              }
+              <ArrowDown className="-mb-1 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
             </div>
           ))
         }
