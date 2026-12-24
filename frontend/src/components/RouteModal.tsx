@@ -70,6 +70,9 @@ export function RouteModal(params: RouteModalType)
               onClick={() => {
                 params.setShowModal(!params.showModal);
                 params.handleClose();
+                setRed(0);
+                setGreen(0);
+                setBlue(0);
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
@@ -190,10 +193,14 @@ function ModalForm(params: ModalFormType)
         addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
         params.showModalSetter(false);
         params.handleClose(); // Clear user selected source and destination markers.
+
+        // Reset RGB values.
+        params.redSetter(0);
+        params.greenSetter(0);
+        params.blueSetter(0);
       })
       .catch(error => console.error(error));
     }
-
   }
 
   return (
