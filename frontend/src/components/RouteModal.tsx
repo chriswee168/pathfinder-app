@@ -263,16 +263,10 @@ function ModalForm(params: ModalFormType)
             <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal text-gray-700">Route RGB</th>
+            <th className="font-normal text-gray-700">Route Colour</th>
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
-                <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalNumberInput name="red" numValue={params.red} numRange={[0, 255]}
-                onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="green" numValue={params.green} numRange={[0, 255]}
-                onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="blue" numValue={params.blue} numRange={[0, 255]}
-                onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <input name="colourHex" type="color" className="colour-picker-style" />
               </div>
             </td>
           </tr>
