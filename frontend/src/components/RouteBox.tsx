@@ -47,7 +47,7 @@ function RouteTab({showList, setShowList}: ShowListState)
 function RouteTabIcon({showList} : {showList: boolean})
 {
   return (
-    <ChevronLeft className={`absolute h-15 w-15 text-gray-800 transition-transform 
+    <ChevronLeft className={`h-15 w-15 text-gray-700 transition-transform 
       duration-500 ${showList ? "rotate-0" : "rotate-180" }`} 
       strokeLinecap="butt" strokeLinejoin="miter"/>
   )
