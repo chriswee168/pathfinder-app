@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { convertMetresStr } from "../utils/convertMetresStr";
+import { convertSecsStr } from "../utils/convertSecsStr";
 
 /**
  * Contains all route segment properties.
@@ -57,16 +59,16 @@ export function RouteSegment(routeSegmentDetails: RouteSegmentDetails)
               <td className={tableDataStyle}>{routeSegmentDetails.dst_coord[1]}</td>
             </tr>
             <tr>
-              <th className={tableDataStyle}>Speed KM/H:</th>
+              <th className={tableDataStyle}>Speed (KM/H):</th>
               <td className={tableDataStyle}>{routeSegmentDetails.speed_kph}</td>
             </tr>
             <tr>
-              <th className={tableDataStyle}>Travel Time (secs):</th>
-              <td className={tableDataStyle}>{routeSegmentDetails.travel_time_s}</td>
+              <th className={tableDataStyle}>Travel Time:</th>
+              <td className={tableDataStyle}>{convertSecsStr(routeSegmentDetails.travel_time_s)}</td>
             </tr>
             <tr>
-              <th className={tableDataStyle}>Length (metres):</th>
-              <td className={tableDataStyle}>{routeSegmentDetails.length_m}</td>
+              <th className={tableDataStyle}>Length:</th>
+              <td className={tableDataStyle}>{convertMetresStr(routeSegmentDetails.length_m)}</td>
             </tr>
           </tbody>
         </table>
