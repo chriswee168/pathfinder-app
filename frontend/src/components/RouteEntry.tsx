@@ -32,24 +32,24 @@ export function RouteEntry(routeDetails: RouteDetails)
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
-          <div className={`ml-1.5 mr-1 max-w-55.5 rounded 
+          <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold
           overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
           onClick={() => setExpand(!expand)}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
         </div>
-        <table className="ml-2 mb-1 text-left">
+        <table className="ml-2 mb-1 text-left text-gray-700">
           <colgroup>
             <col className="w-25" />
             <col className="w-33" />
           </colgroup>
           <tbody>
             <tr>
-              <th>Est. Distance</th>
+              <th className="font-normal">Est. Distance</th>
               <td>{routeDetails.totalDistStr}</td>
             </tr>
             <tr>
-              <th>Est. Time</th>
+              <th className="font-normal">Est. Time</th>
               <td>{routeDetails.totalTimeStr}</td>
             </tr>
           </tbody>
