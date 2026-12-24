@@ -1,4 +1,4 @@
-import { ArrowDown, Circle } from "lucide-react";
+import { ArrowDown, ChevronDown, Circle } from "lucide-react";
 import { useState } from "react";
 import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
@@ -19,21 +19,19 @@ export type RouteDetails = {
 export function RouteEntry(routeDetails: RouteDetails)
 {
   const [expand, setExpand] = useState<boolean>(false);
-  const srcDstNameStyle: string = "mt-2 w-fit pl-2 pr-2 pb-1 pt-1 rounded-[16px]";
+  const srcDstNameStyle: string = "mt-2 w-fit pl-2 pr-2 pb-1 pt-1 rounded-2xl";
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill`}>
-      <div className="flex flex-col ring-2 ring-white hover:ring-black/10 h-fit
-      rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
+      <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
           <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold
-          overflow-y-scroll scrollbar-none duration-500 h-fill`}
-          onClick={() => setExpand(!expand)}>
+          overflow-y-scroll scrollbar-none duration-500 h-fill`}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
         </div>
@@ -54,7 +52,7 @@ export function RouteEntry(routeDetails: RouteDetails)
           </tbody>
         </table>
       </div>
-      <div className={`overflow-hidden duration-500 ${expand ? "h-fill p-1" : "h-0"}`}>
+      <div className={`overflow-hidden duration-500 ${expand ? "h-fill" : "h-0"}`}>
         <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
         <ArrowDown className="mt-1 -mb-2 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
         <div className="flex flex-col gap-1 mt-2">
@@ -76,6 +74,12 @@ export function RouteEntry(routeDetails: RouteDetails)
           }
         </div>
         <p className={`bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
+      </div>
+      <div className="flex mt-2 h-6 items-center justify-center rounded-2xl
+      hover:bg-black/10 cursor-pointer duration-500"
+      onClick={() => setExpand(!expand)}>
+        <ChevronDown className={`text-gray-700 w-10 h-10 transition-transform duration-500 
+        ${expand ? "-scale-y-100" : "scale-y-100" }`} strokeLinecap="butt" strokeLinejoin="miter"/>
       </div>
     </div>
   )
