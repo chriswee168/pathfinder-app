@@ -4,3 +4,24 @@
 {
     interpolate-size: allow-keywords;
 }
+
+/* Custom style for colour picker. */
+@utility colour-picker-style
+{
+    @apply w-30 h-8 bg-transparent cursor-pointer;
+
+    &::-webkit-color-swatch-wrapper
+    {
+        @apply p-0;
+    }
+
+    &::-webkit-color-swatch
+    {
+        @apply rounded-2xl border-0;
+    }
+         
+    &::-moz-color-swatch
+    {
+        @apply rounded-2xl border-0;
+    }
+}

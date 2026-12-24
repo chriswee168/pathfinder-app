@@ -16,7 +16,7 @@ export function RouteList()
 
   return (
     <div className="absolute flex flex-col pt-3 pb-3 gap-3
-    h-[calc(100vh-5rem-0.75rem)] w-75 top-20 items-center rounded-[15px] overflow-y-scroll 
+    h-[calc(100vh-1.5rem)] w-75 top-3 items-center rounded-[15px] overflow-y-scroll 
     scrollbar-none max-h-none ring-2 ring-black/10">
       {
         routeDataEntries.size === 0 ? noRoutesText : 
@@ -28,9 +28,7 @@ export function RouteList()
             dstName={routeData.dstName}
             totalDistStr={routeData.totalDistStr}
             totalTimeStr={routeData.totalTimeStr}
-            red={routeData.red}
-            green={routeData.green}
-            blue={routeData.blue}
+            colourHex={routeData.colourHex}
             routeSegmentDetails={routeData.routeSegmentDetails} 
           />
         )
