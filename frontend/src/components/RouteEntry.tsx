@@ -21,17 +21,17 @@ export function RouteEntry(routeDetails: RouteDetails)
   const [expand, setExpand] = useState<boolean>(false);
 
   return (
-    <div className={`shrink-0 w-70 bg-white
+    <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden
     ${expand ? "h-fill" : "h-26"} `}>
-      <div className="flex flex-col ring-2 ring-white hover:ring-gray-300 h-fit
+      <div className="flex flex-col ring-2 ring-white hover:ring-black/10 h-fit
       rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
-          <div className={`ml-1.5 mr-1 max-w-55.5 rounded ring-2 ring-gray-300
+          <div className={`ml-1.5 mr-1 max-w-55.5 rounded ring-2 ring-black/10
           overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
           onClick={() => setExpand(!expand)}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
@@ -39,16 +39,16 @@ export function RouteEntry(routeDetails: RouteDetails)
         </div>
         <table className="ml-2 mb-1 text-left">
           <colgroup>
-            <col className="w-20" />
+            <col className="w-25" />
             <col className="w-33" />
           </colgroup>
           <tbody>
             <tr>
-              <th>Distance</th>
+              <th>Est. Distance</th>
               <td>{routeDetails.totalDistStr}</td>
             </tr>
             <tr>
-              <th>Travel Time</th>
+              <th>Est. Time</th>
               <td>{routeDetails.totalTimeStr}</td>
             </tr>
           </tbody>
@@ -58,7 +58,7 @@ export function RouteEntry(routeDetails: RouteDetails)
         {
           // Generate RouteSegment components from path entry types.
           routeDetails.routeSegmentDetails.map((entry, index) => (
-            <>
+            <div key={index}>
               <RouteSegment
                 street_name={entry.street_name}
                 src_coord={entry.src_coord}
@@ -67,9 +67,12 @@ export function RouteEntry(routeDetails: RouteDetails)
                 length_m={entry.length_m}
                 travel_time_s={entry.travel_time_s}
               />
-              <ArrowDown key={index} strokeLinecap="butt" strokeLinejoin="miter"/>
-            </>)
-          )
+              {
+                index < routeDetails.routeSegmentDetails.length - 1 &&
+                <ArrowDown strokeLinecap="butt" strokeLinejoin="miter"/>
+              }
+            </div>
+          ))
         }
       </div>
 
