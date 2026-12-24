@@ -52,7 +52,7 @@ export function RouteEntry(routeDetails: RouteDetails)
         </table>
       </div>
       <div className={`overflow-hidden duration-500 ${expand ? "h-fill" : "h-0"}`}>
-        <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
+        <p className={`min-w-[10ch] pb-1.5 text-center bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
         <ArrowDown className="mt-1 -mb-2 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
         <div className="flex flex-col gap-1 mt-2">
           {
@@ -72,7 +72,7 @@ export function RouteEntry(routeDetails: RouteDetails)
             ))
           }
         </div>
-        <p className={`bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
+        <p className={`min-w-[10ch] pb-1.5 text-center bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
       </div>
       <div className="flex mt-2 h-6 items-center justify-center rounded-2xl
       hover:bg-black/10 cursor-pointer duration-500"
