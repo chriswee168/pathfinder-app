@@ -32,7 +32,8 @@ export function RouteSegment(routeSegmentDetails: RouteSegmentDetails)
 
   return (
     <div className={`w-full ring-2 ring-white hover:ring-black/10 
-    rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer text-left
+    rounded-xl pl-2 pr-2 duration-500 overflow-hidden cursor-pointer 
+    text-left text-gray-700
     ${showDetails ? "h-fit" : "h-6"}`} 
     onClick={(e) => {
       e.stopPropagation();
