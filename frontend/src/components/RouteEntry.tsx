@@ -23,17 +23,16 @@ export function RouteEntry(routeDetails: RouteDetails)
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
-    duration-500 rounded-[15px] p-2 select-none overflow-hidden
-    ${expand ? "h-fill" : "h-26"} `}>
+    duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill`}>
       <div className="flex flex-col ring-2 ring-white hover:ring-black/10 h-fit
-      rounded-[10px] duration-500 mb-3 cursor-pointer" onClick={() => setExpand(!expand)}>
+      rounded-[10px] duration-500 cursor-pointer" onClick={() => setExpand(!expand)}>
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={
             `rgb(${routeDetails.red},${routeDetails.green},${routeDetails.blue})`} 
             color="transparent" 
           />
           <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold
-          overflow-y-scroll scrollbar-none duration-500 ${expand ? "h-fill" : "h-6"}`}
+          overflow-y-scroll scrollbar-none duration-500 h-fill`}
           onClick={() => setExpand(!expand)}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
@@ -55,27 +54,29 @@ export function RouteEntry(routeDetails: RouteDetails)
           </tbody>
         </table>
       </div>
-      <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
-      <ArrowDown className="mt-1 -mb-2 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
-      <div className="flex flex-col gap-1 mt-2">
-        {
-          // Generate RouteSegment components from path entry types.
-          routeDetails.routeSegmentDetails.map((entry, index) => (
-            <div key={index}>
-              <RouteSegment
-                street_name={entry.street_name}
-                src_coord={entry.src_coord}
-                dst_coord={entry.dst_coord}
-                speed_kph={entry.speed_kph}
-                length_m={entry.length_m}
-                travel_time_s={entry.travel_time_s}
-              />
-              <ArrowDown className="-mb-1 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
-            </div>
-          ))
-        }
+      <div className={`overflow-hidden duration-500 ${expand ? "h-fill p-1" : "h-0"}`}>
+        <p className={`bg-purple-100 text-purple-500 ${srcDstNameStyle}`}>{routeDetails.srcName}</p>
+        <ArrowDown className="mt-1 -mb-2 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
+        <div className="flex flex-col gap-1 mt-2">
+          {
+            // Generate RouteSegment components from path entry types.
+            routeDetails.routeSegmentDetails.map((entry, index) => (
+              <div key={index}>
+                <RouteSegment
+                  street_name={entry.street_name}
+                  src_coord={entry.src_coord}
+                  dst_coord={entry.dst_coord}
+                  speed_kph={entry.speed_kph}
+                  length_m={entry.length_m}
+                  travel_time_s={entry.travel_time_s}
+                />
+                <ArrowDown className="-mb-1 ml-1 w-8 h-7 text-gray-700" strokeLinecap="butt" strokeLinejoin="miter"/>
+              </div>
+            ))
+          }
+        </div>
+        <p className={`bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
       </div>
-      <p className={`bg-orange-100 text-orange-500 ${srcDstNameStyle}`}>{routeDetails.dstName}</p>
     </div>
   )
 }
