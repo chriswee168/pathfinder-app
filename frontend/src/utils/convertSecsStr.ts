@@ -5,17 +5,17 @@ export function convertSecsStr(timeSecs: number)
     let newValue: number;
     if (timeSecs < 60)
     {
-        unit = "seconds";
+        unit = "secs";
         newValue = timeSecs;
     }
     else if (timeSecs < 3600)
     {
-        unit = "minutes";
+        unit = "mins";
         newValue = timeSecs / 60;
     }
     else
     {
-        unit = "hours";
+        unit = "hrs";
         newValue = timeSecs / 3600;
 
     }
