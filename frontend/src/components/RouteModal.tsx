@@ -65,7 +65,7 @@ export function RouteModal(params: RouteModalType)
         <div className="absolute w-screen h-screen bg-black/50 z-20">
           <div className="absolute w-120 h-112 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
-              <X className="absolute w-10 h-10 m-1 text-gray-800 hover:text-red-500 rounded-tr-[15px] 
+              <X className="absolute w-10 h-10 m-1 text-gray-700 hover:text-red-500 rounded-tr-[15px] 
               rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
               onClick={() => {
                 params.setShowModal(!params.showModal);
@@ -73,7 +73,7 @@ export function RouteModal(params: RouteModalType)
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
-              <h1 className="text-3xl font-bold text-gray-800 pt-2">{params.modalMsg}</h1>
+              <h1 className="text-3xl font-bold text-gray-700 pt-2">{params.modalMsg}</h1>
             </div>
             
             <div className="flex flex-col items-center">
@@ -217,46 +217,46 @@ function ModalForm(params: ModalFormType)
               <div className="flex flex-row w-114 h-10 items-center mb-1">
                 <ModalStringInput name="srcName" placeholder="Source Name"
                 valid={srcValid} setValid={setSrcValid} />
-                <ArrowRight className="w-20 h-20" strokeLinecap="butt" strokeLinejoin="miter" />
+                <ArrowRight className="text-gray-700 w-20 h-20" strokeLinecap="butt" strokeLinejoin="miter" />
                 <ModalStringInput name="dstName" placeholder="Destination Name"
                 valid={dstValid} setValid={setDstValid}/>
               </div>
             </td>
           </tr>
           <tr>
-            <th className="font-normal">Source Lat</th>
+            <th className="font-normal text-gray-700">Source Lat</th>
             <td className="h-12 p-1">
               <ModalNumberInput name="srcLat" numValue={params.srcDstCoords.src.lat} 
               numRange={[-90, 90]}/>
             </td>
-            <td><span className="text-2xl">&deg;</span></td>
+            <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Source Long</th>
+            <th className="font-normal text-gray-700">Source Long</th>
             <td className="h-12 p-1">
               <ModalNumberInput name="srcLong" numValue={params.srcDstCoords.src.long} 
               numRange={[-180, 180]}/>
             </td>
-            <td><span className="text-2xl">&deg;</span></td>
+            <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Destination Lat</th>
+            <th className="font-normal text-gray-700">Destination Lat</th>
             <td className="h-12 p-1">
               <ModalNumberInput name="dstLat" numValue={params.srcDstCoords.dst.lat} 
               numRange={[-90, 90]}/>
             </td>
-            <td><span className="text-2xl">&deg;</span></td>
+            <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Destination Long</th>
+            <th className="font-normal text-gray-700">Destination Long</th>
             <td className="h-12 p-1">
               <ModalNumberInput name="dstLong" numValue={params.srcDstCoords.dst.long} 
               numRange={[-180, 180]}/>
             </td>
-            <td><span className="text-2xl">&deg;</span></td>
+            <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal">Route RGB</th>
+            <th className="font-normal text-gray-700">Route RGB</th>
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
                 <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
@@ -272,7 +272,7 @@ function ModalForm(params: ModalFormType)
         </tbody>
       </table>
       <div className="flex flex-row-reverse">
-        <button className="rounded-4xl bg-gray-800 text-white hover:bg-black 
+        <button className="rounded-4xl bg-gray-700 text-white hover:bg-black 
         cursor-pointer w-25 h-12 text-2xl pb-1" type="submit">Apply</button>
       </div>
     </form>
@@ -291,7 +291,7 @@ function ModalNumberInput(
     className={`[appearance:textfield] 
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
-    h-full ${params.width === undefined ? "w-full" : params.width} 
+    h-full ${params.width === undefined ? "w-full" : params.width} text-gray-700 
     p-2 rounded-[15px] bg-gray-50 focus:outline-gray-200 focus:bg-gray-100`}
     step="any" onWheel={e => e.currentTarget.blur()} 
     onChange={params.onChangeFn}
@@ -324,7 +324,7 @@ function ModalStringInput(params: ModalStringInputType)
   return (
     <input name={params.name} type="string" 
       placeholder={params.valid ? params.placeholder : params.placeholder + " Required"}
-      className={`flex w-full h-full rounded-[15px] pl-2 pr-2
+      className={`flex w-full h-full rounded-[15px] pl-2 pr-2 text-gray-700 placeholder:text-black/30
       ${params.valid ? "bg-gray-50" : "bg-red-200"} 
       ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-300"} 
       ${params.valid ? "focus:outline-gray-200" : "focus:outline-red-400"}`}
