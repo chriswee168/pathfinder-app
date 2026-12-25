@@ -28,9 +28,7 @@ export function RouteList()
             dstName={routeData.dstName}
             totalDistStr={routeData.totalDistStr}
             totalTimeStr={routeData.totalTimeStr}
-            red={routeData.red}
-            green={routeData.green}
-            blue={routeData.blue}
+            colourHex={routeData.colourHex}
             routeSegmentDetails={routeData.routeSegmentDetails} 
           />
         )

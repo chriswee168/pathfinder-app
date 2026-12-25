@@ -1,4 +1,4 @@
-import { ArrowRight, Circle, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../api/apiCalcRoute";
 import { convertMetresStr } from "../utils/convertMetresStr";
@@ -23,13 +23,7 @@ type RouteModalType = {
 
 type ModalFormType = {
   srcDstCoords: SrcDstCoords;
-  red: number;
-  green: number;
-  blue: number;
   showModalSetter: Dispatch<SetStateAction<boolean>>;
-  redSetter: Dispatch<SetStateAction<number>>;
-  greenSetter: Dispatch<SetStateAction<number>>;
-  blueSetter: Dispatch<SetStateAction<number>>;
   handleClose: () => void;
 }
 
@@ -54,10 +48,6 @@ type ModalStringInputType = {
  */
 export function RouteModal(params: RouteModalType)
 {
-  // Used for displaying user selected colour.
-  const [red, setRed] = useState<number>(0);
-  const [green, setGreen] = useState<number>(0);
-  const [blue, setBlue] = useState<number>(0);
   return (
     <>
       {
@@ -70,9 +60,6 @@ export function RouteModal(params: RouteModalType)
               onClick={() => {
                 params.setShowModal(!params.showModal);
                 params.handleClose();
-                setRed(0);
-                setGreen(0);
-                setBlue(0);
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
@@ -83,8 +70,6 @@ export function RouteModal(params: RouteModalType)
               <ModalForm 
                 showModalSetter={params.setShowModal}
                 srcDstCoords={params.srcDstCoords}
-                red={red} green={green} blue={blue} 
-                redSetter={setRed} greenSetter={setGreen} blueSetter={setBlue}
                 handleClose={params.handleClose}
                />
             </div>
@@ -140,9 +125,7 @@ function ModalForm(params: ModalFormType)
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
         dstName: formDataStr["dstName"],
-        red: formDataStr["red"], 
-        green: formDataStr["green"], 
-        blue: formDataStr["blue"],
+        colourHex: formDataStr["colourHex"], 
         totalDistStr,
         totalTimeStr,
         routeSegmentDetails
@@ -194,10 +177,6 @@ function ModalForm(params: ModalFormType)
         params.showModalSetter(false);
         params.handleClose(); // Clear user selected source and destination markers.
 
-        // Reset RGB values.
-        params.redSetter(0);
-        params.greenSetter(0);
-        params.blueSetter(0);
       })
       .catch(error => console.error(error));
     }
@@ -263,16 +242,10 @@ function ModalForm(params: ModalFormType)
             <td><span className="text-2xl text-gray-700">&deg;</span></td>
           </tr>
           <tr>
-            <th className="font-normal text-gray-700">Route RGB</th>
+            <th className="font-normal text-gray-700">Route Colour</th>
             <td className="h-12 p-1">
               <div className="flex gap-2 ">
-                <Circle className="h-10 w-10" fill={`rgb(${params.red},${params.green},${params.blue})`} color="transparent" /> 
-                <ModalNumberInput name="red" numValue={params.red} numRange={[0, 255]}
-                onChangeFn={e => params.redSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="green" numValue={params.green} numRange={[0, 255]}
-                onChangeFn={e => params.greenSetter(Number(e.currentTarget.value))} width="w-12"/>
-                <ModalNumberInput name="blue" numValue={params.blue} numRange={[0, 255]}
-                onChangeFn={e => params.blueSetter(Number(e.currentTarget.value))} width="w-12"/>
+                <input name="colourHex" type="color" className="colour-picker-style" />
               </div>
             </td>
           </tr>
