@@ -48,10 +48,6 @@ type ModalStringInputType = {
  */
 export function RouteModal(params: RouteModalType)
 {
-  // Used for displaying user selected colour.
-  const [red, setRed] = useState<number>(0);
-  const [green, setGreen] = useState<number>(0);
-  const [blue, setBlue] = useState<number>(0);
   return (
     <>
       {
@@ -64,9 +60,6 @@ export function RouteModal(params: RouteModalType)
               onClick={() => {
                 params.setShowModal(!params.showModal);
                 params.handleClose();
-                setRed(0);
-                setGreen(0);
-                setBlue(0);
               }} />
             </div>
             <div className="flex flex-col pl-3 mb-2">
