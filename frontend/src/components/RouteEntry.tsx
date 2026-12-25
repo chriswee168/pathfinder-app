@@ -23,7 +23,7 @@ export function RouteEntry(routeDetails: RouteDetails)
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
-    duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill`}>
+    duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill shadow-xl`}>
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={routeDetails.colourHex} 
