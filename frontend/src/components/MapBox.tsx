@@ -1,6 +1,9 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
-import Map, { Layer, Marker, NavigationControl, Source, type LayerProps, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
+import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
+import { useRouteCollectStore } from '../utils/RouteCollectStore';
+import type { RouteDetails } from './RouteEntry';
+import { RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
 
 // Type for single geo coordinate.
@@ -11,34 +14,7 @@ export type GeoCoord = {
 
 export function MapBox()
 {
-  const routeData = {
-    type: 'Feature',
-    geometry: {
-      type: 'LineString',
-      coordinates: [
-        [115.937158, -32.035516], // Start (e.g., Perth CBD)
-        [115.936373, -32.036310], // Waypoint
-        [115.935428, -32.035618], // End (e.g., Ferndale area)
-      ],
-    },
-  };
-
-  const routeStyle: LayerProps = {
-    id: 'my-route-source',
-    type: "line",
-    paint: {
-      'line-color': '#10b981',
-      'line-opacity': 1,
-      'line-width': 5
-    },
-    layout: {
-      "line-join": 'round',
-      'line-cap': 'round',
-    }
-  };
-
   const [showModal, setShowModal] = useState<boolean>(true);
-  const [allMarkers, setAllMarkers] = useState<React.JSX.Element[]>([]);
 
   // States required to display markers selected by user.
   const [srcMarker, setSrcMarker] = useState<GeoCoord>({lat: 0, long: 0});
@@ -72,6 +48,10 @@ export function MapBox()
     }
   }
 
+  // Get route data entries hashmap map to draw all route lines on map.
+  const routeDataEntries: Map<string, RouteDetails> = 
+    useRouteCollectStore(state => state.routeDataEntries)
+
   return (
     <div>
       <div className='absolute'>
@@ -81,13 +61,15 @@ export function MapBox()
             zoom: 10.5
           }} 
           style={{ height: '100vh', width: '100vw' }}
-          mapStyle="https://tiles.openfreemap.org/styles/liberty"
+          mapStyle="https://tiles.openfreemap.org/styles/bright"
           onClick={handleMapMarker}
         >
           <NavigationControl position="top-right"/>
-          <Source id="my-route-source" type="geojson" data={routeData}>
-            <Layer {...routeStyle} />
-          </Source>
+          {
+            Array.from(routeDataEntries, ([_, routeDetails], index) => 
+              <RouteLine key={index} routeDetails={routeDetails} />
+            )
+          }
           {
             srcChosen &&
             <Marker latitude={srcMarker.lat} longitude={srcMarker.long} color='black'/>
