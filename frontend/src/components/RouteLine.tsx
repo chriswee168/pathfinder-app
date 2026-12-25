@@ -30,13 +30,13 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         srcCoord !== undefined && 
         <Marker latitude={srcCoord[0]} longitude={srcCoord[1]}>
-          <Circle className="w-5 h-5" fill="#ad46ff" color="transparent"/>
-        </Marker>      
+          <Circle className="w-5 h-5 text-blue-400 fill-current" />
+        </Marker>
       }
       {
         dstCoord !== undefined &&
         <Marker latitude={dstCoord[0]} longitude={dstCoord[1]}>
-          <Circle className="w-5 h-5" fill="#fd9a00" color="transparent"/>
+          <Circle className="w-5 h-5 text-orange-400 fill-current" />
         </Marker>
       }
     </>
