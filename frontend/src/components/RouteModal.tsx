@@ -56,7 +56,7 @@ export function RouteModal(params: RouteModalType)
           <div className="absolute w-120 h-112 top-1/2 left-1/2 -translate-1/2 bg-white rounded-[15px]">
             <div className="flex flex-row-reverse">
               <X className="absolute w-10 h-10 m-1 text-gray-700 hover:text-red-500 rounded-tr-[15px] 
-              rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" 
+              rounded-bl-[15px] cursor-pointer" strokeLinecap="butt" strokeLinejoin="miter" strokeWidth={1}
               onClick={() => {
                 params.setShowModal(!params.showModal);
                 params.handleClose();
@@ -120,7 +120,7 @@ function ModalForm(params: ModalFormType)
   {
     // Add route data entry.
     addRouteDataEntry(
-      `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
+      formDataStr["title"],
       {
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
