@@ -22,7 +22,7 @@ export function RouteList()
         routeDataEntries.size === 0 ? noRoutesText : 
         Array.from(routeDataEntries, ([_, routeData]) => 
           <RouteEntry 
-            key={`${routeData.srcName}_${routeData.dstName}`}
+            key={routeData.title}
             title={routeData.title}
             srcName={routeData.srcName}
             dstName={routeData.dstName}

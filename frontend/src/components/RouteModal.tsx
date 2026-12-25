@@ -120,7 +120,7 @@ function ModalForm(params: ModalFormType)
   {
     // Add route data entry.
     addRouteDataEntry(
-      `${formDataStr["srcName"]}_${formDataStr["dstName"]}`,
+      formDataStr["title"],
       {
         title: formDataStr["title"],
         srcName: formDataStr["srcName"],
