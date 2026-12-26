@@ -1,5 +1,6 @@
 import { ArrowDown, ChevronDown, Circle, X } from "lucide-react";
 import { useState } from "react";
+import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
 // Contains route entry properties.
@@ -20,12 +21,14 @@ export function RouteEntry(routeDetails: RouteDetails)
 {
   const [expand, setExpand] = useState<boolean>(false);
   const srcDstNameStyle: string = "mt-2 w-fit pl-2 pr-2 pb-1 pt-1 rounded-2xl";
+  const deleteRouteEntry = useRouteCollectStore(state => state.deleteRouteDataEntry)
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill shadow-xl`}>
       <X className="absolute right-4 cursor-pointer text-gray-700 hover:text-red-500" 
-        strokeLinecap="butt" strokeLinejoin="miter" strokeWidth={1.5}></X>
+        strokeLinecap="butt" strokeLinejoin="miter" strokeWidth={1.5} 
+        onClick={() => deleteRouteEntry(routeDetails.title)}/>
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={routeDetails.colourHex} 
