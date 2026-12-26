@@ -32,7 +32,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         <Marker latitude={srcCoord[0]} longitude={srcCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-blue-400" />
-            <MarkerPopUp text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+            <MarkerLabel text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
           </div>
         </Marker>
       }
@@ -41,7 +41,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         <Marker latitude={dstCoord[0]} longitude={dstCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-orange-400" />
-            <MarkerPopUp text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+            <MarkerLabel text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
           </div>
         </Marker>
       }
@@ -61,7 +61,7 @@ function MarkerCircle(
 }
 
 /** Used to display the source and destination names on route markers. */
-function MarkerPopUp(
+function MarkerLabel(
   {text, textColour, bgColour}: {text: string, textColour: string, bgColour: string}
 )
 {
