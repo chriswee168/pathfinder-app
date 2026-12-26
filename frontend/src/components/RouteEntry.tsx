@@ -31,8 +31,8 @@ export function RouteEntry(routeDetails: RouteDetails)
           <Circle fill={routeDetails.colourHex} 
             color="transparent" 
           />
-          <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold
-          overflow-y-scroll scrollbar-none duration-500 h-fill`}>
+          <div className={`ml-1.5 mr-1 max-w-52 rounded text-gray-700 font-bold
+          overflow-y-scroll scrollbar-none duration-500 h-fill wrap-break-word`}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
         </div>
