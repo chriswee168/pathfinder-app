@@ -1,4 +1,4 @@
-import { ArrowDown, ChevronDown, Circle } from "lucide-react";
+import { ArrowDown, ChevronDown, Circle, X } from "lucide-react";
 import { useState } from "react";
 import { RouteSegment, type RouteSegmentDetails } from "./RouteSegment";
 
@@ -24,13 +24,15 @@ export function RouteEntry(routeDetails: RouteDetails)
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
     duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill shadow-xl`}>
+      <X className="absolute right-4 cursor-pointer text-gray-700 hover:text-red-500" 
+        strokeLinecap="butt" strokeLinejoin="miter" strokeWidth={1.5}></X>
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={routeDetails.colourHex} 
             color="transparent" 
           />
-          <div className={`ml-1.5 mr-1 max-w-55.5 rounded text-gray-700 font-bold
-          overflow-y-scroll scrollbar-none duration-500 h-fill`}>
+          <div className={`ml-1.5 mr-1 max-w-52 rounded text-gray-700 font-bold
+          overflow-y-scroll scrollbar-none duration-500 h-fill wrap-break-word`}>
             <p className="pl-1 pr-1">{routeDetails.title}</p>
           </div>
         </div>
