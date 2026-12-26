@@ -66,7 +66,7 @@ function MarkerLabel(
 )
 {
   return (
-    <div className={`font-bold max-w-30 ${textColour} ${bgColour} 
+    <div className={`font-bold min-w-[10ch] max-w-30 ${textColour} ${bgColour} 
     rounded-2xl p-1 ring-2 ring-black/10`}>
       {text}
     </div>
