@@ -27,7 +27,7 @@ export function SegmentLine({idStr, coordinates, colour}: SegmentLineType)
     type: "line",
     paint: {
       'line-color': colour,
-      'line-opacity': 0.75,
+      'line-opacity': 1.0,
       'line-width': 5
     },
     layout: {
