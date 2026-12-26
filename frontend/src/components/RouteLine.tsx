@@ -29,16 +29,46 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 
       {
         srcCoord !== undefined && 
-        <Marker latitude={srcCoord[0]} longitude={srcCoord[1]}>
-          <Circle className="w-5 h-5 text-blue-400 fill-current" />
+        <Marker latitude={srcCoord[0]} longitude={srcCoord[1]} anchor="left">
+          <div className="flex items-center">
+            <MarkerCircle markerColour="text-blue-400" />
+            <MarkerPopUp text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+          </div>
         </Marker>
       }
       {
         dstCoord !== undefined &&
-        <Marker latitude={dstCoord[0]} longitude={dstCoord[1]}>
-          <Circle className="w-5 h-5 text-orange-400 fill-current" />
+        <Marker latitude={dstCoord[0]} longitude={dstCoord[1]} anchor="left">
+          <div className="flex items-center">
+            <MarkerCircle markerColour="text-orange-400" />
+            <MarkerPopUp text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+          </div>
         </Marker>
       }
     </>
   );  
+}
+
+/** Custom styled markers for route lines. */
+function MarkerCircle(
+  {markerColour}: {markerColour: string}
+)
+{
+  return (
+    <Circle className={`w-5 h-5 ${markerColour} fill-current -translate-x-1/2 
+    ring-4 ring-black/10 rounded-full`} />
+  )
+}
+
+/** Used to display the source and destination names on route markers. */
+function MarkerPopUp(
+  {text, textColour, bgColour}: {text: string, textColour: string, bgColour: string}
+)
+{
+  return (
+    <div className={`font-bold max-w-30 ${textColour} ${bgColour} 
+    rounded-2xl p-1 ring-2 ring-black/10`}>
+      {text}
+    </div>
+  )
 }
