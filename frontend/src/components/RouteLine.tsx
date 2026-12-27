@@ -1,5 +1,6 @@
 import { Circle } from "lucide-react";
 import { Marker } from "react-map-gl/maplibre";
+import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { RouteDetails } from "./RouteEntry";
 import { SegmentLine } from "./SegmentLine";
@@ -7,9 +8,7 @@ import { SegmentLine } from "./SegmentLine";
 /** Route line component to store route segments. */
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 {
-  const routeLinesCoords = routeDetails.routeSegmentDetails.map(
-    segment => segment.lat_long_coords
-  );
+  const joinedSegmentCoords: number[][] = joinSegmentCoords(routeDetails.routeSegmentDetails);
   
   // Get the source and destination coordinates.
   const srcCoord = routeLinesCoords.at(0)?.at(0); // Very first pair.
