@@ -81,7 +81,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 }
 
 /** Custom styled markers for route lines. */
-function MarkerCircle(
+export function MarkerCircle(
   {markerColour, focused}: {markerColour: string, focused: boolean}
 )
 {
