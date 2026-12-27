@@ -1,5 +1,6 @@
 import { Circle } from "lucide-react";
 import { Marker } from "react-map-gl/maplibre";
+import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { RouteDetails } from "./RouteEntry";
 import { SegmentLine } from "./SegmentLine";
 
@@ -14,6 +15,29 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
   const srcCoord = routeLinesCoords.at(0)?.at(0); // Very first pair.
   const dstCoord = routeLinesCoords.at(-1)?.at(-1); // Very last pair.
 
+  const selectedRouteNames = useRouteCollectStore(state => state.selectedRouteNames)
+  const selectedNamesList = Object.entries(selectedRouteNames);
+  let focused: boolean;
+  let showLabel: boolean;
+  if (selectedNamesList.length == 0)
+  {
+    focused = true;
+    showLabel = false;
+  }
+  else
+  {
+    if (Object.hasOwn(selectedRouteNames, routeDetails.title))
+    {
+      focused = true;
+      showLabel = true;
+    }
+    else
+    {
+      focused = false;
+      showLabel = false;
+    }
+  }
+
   return (
     <>
       {
@@ -23,6 +47,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
             idStr={`${routeDetails.title}-${index}`} 
             colour={routeDetails.colourHex} 
             coordinates={coords} 
+            focused={focused}
           />
         })
       }
@@ -31,8 +56,11 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         srcCoord !== undefined && 
         <Marker latitude={srcCoord[0]} longitude={srcCoord[1]} anchor="left">
           <div className="flex items-center">
-            <MarkerCircle markerColour="text-blue-400" />
-            <MarkerLabel text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+            <MarkerCircle markerColour="text-blue-400" focused={focused} />
+            {
+              showLabel && 
+              <MarkerLabel text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+            }
           </div>
         </Marker>
       }
@@ -40,8 +68,11 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         dstCoord !== undefined &&
         <Marker latitude={dstCoord[0]} longitude={dstCoord[1]} anchor="left">
           <div className="flex items-center">
-            <MarkerCircle markerColour="text-orange-400" />
-            <MarkerLabel text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+            <MarkerCircle markerColour="text-orange-400" focused={focused} />
+            {
+              showLabel && 
+              <MarkerLabel text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+            }
           </div>
         </Marker>
       }
@@ -51,12 +82,12 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 
 /** Custom styled markers for route lines. */
 function MarkerCircle(
-  {markerColour}: {markerColour: string}
+  {markerColour, focused}: {markerColour: string, focused: boolean}
 )
 {
   return (
     <Circle className={`w-5 h-5 ${markerColour} fill-current -translate-x-1/2 
-    ring-4 ring-black/10 rounded-full`} />
+    ring-4 ring-black/10 rounded-full ${!focused && "opacity-25" }`} />
   )
 }
 
