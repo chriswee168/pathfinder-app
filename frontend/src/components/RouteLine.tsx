@@ -59,7 +59,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 
       {
         srcCoord !== undefined && 
-        <Marker latitude={srcCoord[0]} longitude={srcCoord[1]} anchor="left">
+        <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-blue-400" focused={focused} />
             {
@@ -71,7 +71,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       }
       {
         dstCoord !== undefined &&
-        <Marker latitude={dstCoord[0]} longitude={dstCoord[1]} anchor="left">
+        <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-orange-400" focused={focused} />
             {
