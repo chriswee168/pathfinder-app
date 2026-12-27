@@ -1,19 +1,20 @@
 import { Circle } from "lucide-react";
-import { Marker } from "react-map-gl/maplibre";
+import { Layer, Marker, Source } from "react-map-gl/maplibre";
+import { getRouteGeoJSON } from "../utils/getRouteGeoJSON";
+import { getRouteStyle } from "../utils/getRouteStyle";
+import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { RouteDetails } from "./RouteEntry";
-import { SegmentLine } from "./SegmentLine";
 
 /** Route line component to store route segments. */
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 {
-  const routeLinesCoords = routeDetails.routeSegmentDetails.map(
-    segment => segment.lat_long_coords
-  );
+  const joinedSegmentCoords: number[][] = joinSegmentCoords(routeDetails.routeSegmentDetails);
+  const longLatCoords: number[][] = joinedSegmentCoords.map(coord => coord.toReversed());
   
   // Get the source and destination coordinates.
-  const srcCoord = routeLinesCoords.at(0)?.at(0); // Very first pair.
-  const dstCoord = routeLinesCoords.at(-1)?.at(-1); // Very last pair.
+  const srcCoord = longLatCoords.at(0); // Very first pair.
+  const dstCoord = longLatCoords.at(-1); // Very last pair.
 
   const selectedRouteNames = useRouteCollectStore(state => state.selectedRouteNames)
   const selectedNamesList = Object.entries(selectedRouteNames);
@@ -38,23 +39,27 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
     }
   }
 
+  // Get route GeoJSON and route line styles.
+  const routeGeoJSON = getRouteGeoJSON(longLatCoords);
+  const [lineStyle, lineBorderStyle] = getRouteStyle(
+    routeDetails.title, 
+    routeDetails.colourHex,
+    focused
+  );
+
   return (
     <>
-      {
-        routeLinesCoords.map((coords, index) => {
-          return <SegmentLine 
-            key={`${routeDetails.title}-${index}`}
-            idStr={`${routeDetails.title}-${index}`} 
-            colour={routeDetails.colourHex} 
-            coordinates={coords} 
-            focused={focused}
-          />
-        })
-      }
+      <Source type="geojson" data={routeGeoJSON}>
+          <Layer {...lineStyle} />
+      </Source>
+      
+      <Source type="geojson" data={routeGeoJSON}>
+        <Layer {...lineBorderStyle} />
+      </Source>
 
       {
         srcCoord !== undefined && 
-        <Marker latitude={srcCoord[0]} longitude={srcCoord[1]} anchor="left">
+        <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-blue-400" focused={focused} />
             {
@@ -66,7 +71,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       }
       {
         dstCoord !== undefined &&
-        <Marker latitude={dstCoord[0]} longitude={dstCoord[1]} anchor="left">
+        <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
           <div className="flex items-center">
             <MarkerCircle markerColour="text-orange-400" focused={focused} />
             {

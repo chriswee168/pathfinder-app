@@ -60,7 +60,7 @@ export function RouteEntry(routeDetails: RouteDetails)
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={routeDetails.colourHex} 
-            color="transparent" 
+            color="#0000001A" strokeWidth={4}
           />
           <div className={`ml-1.5 mr-1 max-w-52 rounded text-gray-700 font-bold
           overflow-y-scroll scrollbar-none duration-500 h-fill wrap-break-word`}>
