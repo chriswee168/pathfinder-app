@@ -21,7 +21,23 @@ export function RouteEntry(routeDetails: RouteDetails)
 {
   const [expand, setExpand] = useState<boolean>(false);
   const srcDstNameStyle: string = "mt-2 w-fit pl-2 pr-2 pb-1 pt-1 rounded-2xl";
-  const deleteRouteEntry = useRouteCollectStore(state => state.deleteRouteDataEntry)
+  const deleteRouteEntry = useRouteCollectStore(state => state.deleteRouteDataEntry);
+
+  // Controls whether route line is emphasised on map.
+  const addSelectedRouteName = useRouteCollectStore(state => state.addSelectedRouteName);
+  const deleteSelectedRouteName = useRouteCollectStore(state => state.deleteSelectedRouteName);
+
+  /** Add or delete route entry name from selected routes. */
+  const handleSelected = () => {
+    if (!expand)
+    {
+      addSelectedRouteName(routeDetails.title);
+    }
+    else
+    {
+      deleteSelectedRouteName(routeDetails.title);
+    }
+  }
 
   return (
     <div className={`shrink-0 w-70 bg-white ring-2 ring-black/10
@@ -81,7 +97,10 @@ export function RouteEntry(routeDetails: RouteDetails)
       </div>
       <div className="flex mt-2 h-6 items-center justify-center rounded-2xl
       hover:bg-black/10 cursor-pointer duration-500"
-      onClick={() => setExpand(!expand)}>
+      onClick={() => {
+        handleSelected();
+        setExpand(!expand);
+      }}>
         <ChevronDown className={`text-gray-700 w-10 h-10 transition-transform duration-500 
         ${expand ? "-scale-y-100" : "scale-y-100" }`} strokeLinecap="butt" strokeLinejoin="miter"/>
       </div>
