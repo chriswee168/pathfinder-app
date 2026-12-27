@@ -39,6 +39,14 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
     }
   }
 
+  // Get route GeoJSON and route line styles.
+  const routeGeoJSON = getRouteGeoJSON(longLatCoords);
+  const [lineStyle, lineBorderStyle] = getRouteStyle(
+    routeDetails.title, 
+    routeDetails.colourHex,
+    focused
+  );
+
   return (
     <>
       {
