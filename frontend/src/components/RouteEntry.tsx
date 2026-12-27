@@ -24,10 +24,21 @@ export function RouteEntry(routeDetails: RouteDetails)
   const deleteRouteEntry = useRouteCollectStore(state => state.deleteRouteDataEntry);
 
   // Controls whether route line is emphasised on map.
+  const selectedRouteNames = useRouteCollectStore(state => state.selectedRouteNames);
   const addSelectedRouteName = useRouteCollectStore(state => state.addSelectedRouteName);
   const deleteSelectedRouteName = useRouteCollectStore(state => state.deleteSelectedRouteName);
 
-  /** Add or delete route entry name from selected routes. */
+  /** Delete route entry and also its name in selected routes if it exists. */
+  const handleDeletion = () => {
+    deleteRouteEntry(routeDetails.title);
+    
+    if (!Object.hasOwn(selectedRouteNames, routeDetails.title))
+    {
+      deleteSelectedRouteName(routeDetails.title);
+    }
+  }
+
+  /** Add or delete route entry name from selected routes depending on expand state. */
   const handleSelected = () => {
     if (!expand)
     {
@@ -44,7 +55,7 @@ export function RouteEntry(routeDetails: RouteDetails)
     duration-500 rounded-[15px] p-2 select-none overflow-hidden h-fill shadow-xl`}>
       <X className="absolute right-4 cursor-pointer text-gray-700 hover:text-red-500" 
         strokeLinecap="butt" strokeLinejoin="miter" strokeWidth={1.5} 
-        onClick={() => deleteRouteEntry(routeDetails.title)}/>
+        onClick={handleDeletion}/>
       <div className="flex flex-col h-fit rounded-[10px] duration-500">
         <div className="flex flex-row p-1 mt-1">
           <Circle fill={routeDetails.colourHex} 
