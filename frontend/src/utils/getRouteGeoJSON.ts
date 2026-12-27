@@ -1,6 +1,6 @@
 /** Get GeoJSON data of route line. */
 export function getRouteGeoJSON(
-    longLatCoords: [number, number][]
+    longLatCoords: number[][]
 )
 {
     const routeGeoJSON = {

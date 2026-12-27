@@ -1,18 +1,20 @@
 import { Circle } from "lucide-react";
-import { Marker } from "react-map-gl/maplibre";
+import { Layer, Marker, Source } from "react-map-gl/maplibre";
+import { getRouteGeoJSON } from "../utils/getRouteGeoJSON";
+import { getRouteStyle } from "../utils/getRouteStyle";
 import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { RouteDetails } from "./RouteEntry";
-import { SegmentLine } from "./SegmentLine";
 
 /** Route line component to store route segments. */
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 {
   const joinedSegmentCoords: number[][] = joinSegmentCoords(routeDetails.routeSegmentDetails);
+  const longLatCoords: number[][] = joinedSegmentCoords.map(coord => coord.reverse());
   
   // Get the source and destination coordinates.
-  const srcCoord = routeLinesCoords.at(0)?.at(0); // Very first pair.
-  const dstCoord = routeLinesCoords.at(-1)?.at(-1); // Very last pair.
+  const srcCoord = longLatCoords.at(0); // Very first pair.
+  const dstCoord = longLatCoords.at(-1); // Very last pair.
 
   const selectedRouteNames = useRouteCollectStore(state => state.selectedRouteNames)
   const selectedNamesList = Object.entries(selectedRouteNames);
