@@ -49,17 +49,13 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 
   return (
     <>
-      {
-        routeLinesCoords.map((coords, index) => {
-          return <SegmentLine 
-            key={`${routeDetails.title}-${index}`}
-            idStr={`${routeDetails.title}-${index}`} 
-            colour={routeDetails.colourHex} 
-            coordinates={coords} 
-            focused={focused}
-          />
-        })
-      }
+      <Source id={routeDetails.title} type="geojson" data={routeGeoJSON}>
+        <Layer {...lineStyle} />
+      </Source>
+
+      <Source id={`${routeDetails.title}_border`} type="geojson" data={routeGeoJSON}>
+        <Layer {...lineBorderStyle} />
+      </Source>
 
       {
         srcCoord !== undefined && 
