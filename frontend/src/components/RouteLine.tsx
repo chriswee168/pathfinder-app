@@ -10,7 +10,7 @@ import type { RouteDetails } from "./RouteEntry";
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 {
   const joinedSegmentCoords: number[][] = joinSegmentCoords(routeDetails.routeSegmentDetails);
-  const longLatCoords: number[][] = joinedSegmentCoords.map(coord => coord.reverse());
+  const longLatCoords: number[][] = joinedSegmentCoords.map(coord => coord.toReversed());
   
   // Get the source and destination coordinates.
   const srcCoord = longLatCoords.at(0); // Very first pair.
