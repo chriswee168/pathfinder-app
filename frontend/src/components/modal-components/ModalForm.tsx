@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../../api/apiCalcRoute";
 import { convertMetresStr } from "../../utils/convertMetresStr";
@@ -7,7 +8,6 @@ import { useRouteCollectStore } from "../../utils/RouteCollectStore";
 import type { SrcDstCoords } from "../RouteModal";
 import type { RouteSegmentDetails } from "../RouteSegment";
 import { ModalNumberInput, ModalStringInput } from "./ModalInputs";
-import { ArrowRight } from "lucide-react";
 
 type ModalFormType = {
   /** Source and destination GeoCoords. */

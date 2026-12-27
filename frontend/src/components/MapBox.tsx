@@ -48,10 +48,10 @@ export function MapBox()
     }
   }
 
-  // Get route data entries hashmap map to draw all route lines on map.
-  const routeDataEntries: Map<string, RouteDetails> = 
+  // Get route data entries record to draw all route lines on map.
+  const routeDataEntries: Record<string, RouteDetails> = 
     useRouteCollectStore(state => state.routeDataEntries)
-
+  
   return (
     <div>
       <div className='absolute'>
@@ -66,8 +66,8 @@ export function MapBox()
         >
           <NavigationControl position="top-right"/>
           {
-            Array.from(routeDataEntries, ([_, routeDetails], index) => 
-              <RouteLine key={index} routeDetails={routeDetails} />
+            Object.entries(routeDataEntries).map(([name, routeDetails]) => 
+              <RouteLine key={name} routeDetails={routeDetails} />
             )
           }
           {

@@ -19,7 +19,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         routeLinesCoords.map((coords, index) => {
           return <SegmentLine 
-            key={index}
+            key={`${routeDetails.title}-${index}`}
             idStr={`${routeDetails.title}-${index}`} 
             colour={routeDetails.colourHex} 
             coordinates={coords} 
