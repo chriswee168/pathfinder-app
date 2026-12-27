@@ -48,6 +48,8 @@ export function RouteEntry(routeDetails: RouteDetails)
     {
       deleteSelectedRouteName(routeDetails.title);
     }
+
+    setExpand(!expand);
   }
 
   return (
@@ -110,7 +112,6 @@ export function RouteEntry(routeDetails: RouteDetails)
       hover:bg-black/10 cursor-pointer duration-500"
       onClick={() => {
         handleSelected();
-        setExpand(!expand);
       }}>
         <ChevronDown className={`text-gray-700 w-10 h-10 transition-transform duration-500 
         ${expand ? "-scale-y-100" : "scale-y-100" }`} strokeLinecap="butt" strokeLinejoin="miter"/>
