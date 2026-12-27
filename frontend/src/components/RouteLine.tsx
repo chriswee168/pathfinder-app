@@ -49,11 +49,11 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
 
   return (
     <>
-      <Source id={routeDetails.title} type="geojson" data={routeGeoJSON}>
-        <Layer {...lineStyle} />
+      <Source type="geojson" data={routeGeoJSON}>
+          <Layer {...lineStyle} />
       </Source>
-
-      <Source id={`${routeDetails.title}_border`} type="geojson" data={routeGeoJSON}>
+      
+      <Source type="geojson" data={routeGeoJSON}>
         <Layer {...lineBorderStyle} />
       </Source>
 
