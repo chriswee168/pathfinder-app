@@ -31,8 +31,7 @@ export function RouteEntry(routeDetails: RouteDetails)
   /** Delete route entry and also its name in selected routes if it exists. */
   const handleDeletion = () => {
     deleteRouteEntry(routeDetails.title);
-    
-    if (!Object.hasOwn(selectedRouteNames, routeDetails.title))
+    if (Object.hasOwn(selectedRouteNames, routeDetails.title))
     {
       deleteSelectedRouteName(routeDetails.title);
     }
