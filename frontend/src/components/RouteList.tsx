@@ -19,8 +19,8 @@ export function RouteList()
     h-[calc(100vh-1.5rem)] w-75 top-3 items-center rounded-[15px] overflow-y-scroll 
     scrollbar-none max-h-none ring-2 ring-black/10">
       {
-        routeDataEntries.size === 0 ? noRoutesText : 
-        Array.from(routeDataEntries, ([_, routeData]) => 
+        Object.keys(routeDataEntries).length === 0 ? noRoutesText : 
+        Object.entries(routeDataEntries).map(([_, routeData]) => 
           <RouteEntry 
             key={routeData.title}
             title={routeData.title}

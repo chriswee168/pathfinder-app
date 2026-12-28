@@ -17,11 +17,11 @@
 
     &::-webkit-color-swatch
     {
-        @apply rounded-2xl border-0;
+        @apply rounded-2xl border-2 border-black/10;
     }
          
     &::-moz-color-swatch
     {
-        @apply rounded-2xl border-0;
+        @apply rounded-2xl border-2 border-black/10;
     }
 }
