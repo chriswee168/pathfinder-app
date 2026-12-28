@@ -1,6 +1,6 @@
 import './App.css';
 import { MapBox } from './components/MapBox';
-import { NotificationBox } from './components/notification-components/NotificationList';
+import { NoteList } from './components/notes-components/NoteList';
 import { RouteBox } from './components/RouteBox';
 
 export default function App() {
@@ -9,7 +9,7 @@ export default function App() {
     <div className="w-screen h-screen">
       <RouteBox />
       <MapBox />
-      <NotificationBox />
+      <NoteList />
     </div>
   )
 }
