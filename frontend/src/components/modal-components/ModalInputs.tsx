@@ -34,7 +34,7 @@ export function ModalNumberInput(
     [&::-webkit-outer-spin-button]:appearance-none 
     [&::-webkit-inner-spin-button]:appearance-none
     h-full ${params.width === undefined ? "w-full" : params.width} text-gray-700 
-    p-2 rounded-[15px] bg-gray-50 focus:outline-gray-200 focus:bg-gray-100`}
+    p-2 rounded-[15px] bg-gray-50 outline-2 outline-black/10 focus:outline-black/30`}
     step="any" onWheel={e => e.currentTarget.blur()} 
     onChange={params.onChangeFn}
     onBlur={e => {
@@ -66,10 +66,10 @@ export function ModalStringInput(params: ModalStringInputType)
   return (
     <input name={params.name} type="string" 
       placeholder={params.valid ? params.placeholder : params.placeholder + " Required"}
-      className={`flex w-full h-full rounded-[15px] pl-2 pr-2 text-gray-700 placeholder:text-black/30
-      ${params.valid ? "bg-gray-50" : "bg-red-200"} 
-      ${params.valid ? "focus:bg-gray-100" : "focus:bg-red-300"} 
-      ${params.valid ? "focus:outline-gray-200" : "focus:outline-red-400"}`}
+      className={`flex w-full h-full rounded-[15px] pl-2 pr-2 bg-gray-50 text-gray-700 outline-2
+      ${params.valid ? "outline-black/10" : "outline-red-300" }
+      ${params.valid ? "focus:outline-black/30" : "focus:outline-red-500"} 
+      ${params.valid ? "placeholder:text-black/30" : "placeholder:text-red-500"}`}
       onChange={() => params.setValid(true)}/>
   )
 }
