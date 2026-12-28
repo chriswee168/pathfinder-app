@@ -44,7 +44,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
   const [lineStyle, lineBorderStyle] = getRouteStyle(
     routeDetails.title, 
     routeDetails.colourHex,
-    focused
+    focused, showLabel
   );
 
   return (

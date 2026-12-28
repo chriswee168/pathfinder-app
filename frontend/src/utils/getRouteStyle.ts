@@ -6,7 +6,9 @@ export function getRouteStyle(
     /** Line colour. */
     colour: string,
     /** Controls opacity of line. */
-    focused: boolean
+    focused: boolean,
+    /** Used to control opacity of the route line border. */
+    showLabel: boolean
 )
 {     
     // Define style of route line.
@@ -29,7 +31,7 @@ export function getRouteStyle(
         id: `${idStr}_border`,
         type: "line",
         paint: {
-            'line-color': "#0000001A",
+            'line-color': showLabel ? "#00000080" : "#0000001A",
             'line-opacity': focused ? 1.0 : 0.25,
             'line-width': 10
         },
