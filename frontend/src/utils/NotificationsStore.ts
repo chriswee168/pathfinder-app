@@ -15,6 +15,8 @@ interface NoteStoreState
     
     /** Add new note to notes record. */
     addNote: (name: string, noteStatuses: NoteStatus[], statusIdx: number) => void;
+    /** Update status of existing note. */
+    updateNoteStatus: (name: string, newStatusIdx: number) => void;
     /** Delete new note by name. */
     deleteNote: (name: string) => void;
 }
@@ -29,6 +31,13 @@ export const useNoteStore = create<NoteStoreState>()(set => ({
                 notes: {...state.notes, [name]: nodeStatuses},
                 noteStatusIdxs: {...state.noteStatusIdxs, [name]: statusIdx}
             })
+        ),
+    updateNoteStatus: (name: string, newStatusIdx: number) => 
+        set(
+            state => {
+                const {[name]: prevStatusIdx, ...otherStatusIdxs} = state.noteStatusIdxs;
+                return {[name]: newStatusIdx, ...otherStatusIdxs}
+            }
         ),
     deleteNote: (name: string) => 
         set(
