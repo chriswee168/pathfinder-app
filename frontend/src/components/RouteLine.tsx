@@ -50,13 +50,10 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
   return (
     <>
       <Source type="geojson" data={routeGeoJSON}>
-          <Layer {...lineStyle} />
+        <Layer {...lineBorderStyle} />
+        <Layer {...lineStyle} />
       </Source>
       
-      <Source type="geojson" data={routeGeoJSON}>
-        <Layer {...lineBorderStyle} />
-      </Source>
-
       {
         srcCoord !== undefined && 
         <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
