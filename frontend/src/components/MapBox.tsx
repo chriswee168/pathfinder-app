@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
 import type { RouteDetails } from './RouteEntry';
-import { RouteLine } from './RouteLine';
+import { MarkerCircle, RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
 
 // Type for single geo coordinate.
@@ -48,10 +48,10 @@ export function MapBox()
     }
   }
 
-  // Get route data entries hashmap map to draw all route lines on map.
-  const routeDataEntries: Map<string, RouteDetails> = 
+  // Get route data entries record to draw all route lines on map.
+  const routeDataEntries: Record<string, RouteDetails> = 
     useRouteCollectStore(state => state.routeDataEntries)
-
+  
   return (
     <div>
       <div className='absolute'>
@@ -66,17 +66,21 @@ export function MapBox()
         >
           <NavigationControl position="top-right"/>
           {
-            Array.from(routeDataEntries, ([_, routeDetails], index) => 
-              <RouteLine key={index} routeDetails={routeDetails} />
+            Object.entries(routeDataEntries).map(([name, routeDetails]) => 
+              <RouteLine key={name} routeDetails={routeDetails} />
             )
           }
           {
             srcChosen &&
-            <Marker latitude={srcMarker.lat} longitude={srcMarker.long} color='black'/>
+            <Marker latitude={srcMarker.lat} longitude={srcMarker.long} anchor="left">
+              <MarkerCircle markerColour="text-blue-400" focused={true} />
+            </Marker>
           }
           {
             dstChosen &&
-            <Marker latitude={dstMarker.lat} longitude={dstMarker.long} color='black'/>
+            <Marker latitude={dstMarker.lat} longitude={dstMarker.long} anchor="left">
+              <MarkerCircle markerColour="text-orange-400" focused={true} />
+            </Marker>
           }
         </Map>
       </div>
