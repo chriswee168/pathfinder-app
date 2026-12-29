@@ -57,7 +57,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         srcCoord !== undefined && 
         <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
-          <div className="flex items-center">
+          <div className="flex gap-3 items-center -translate-x-2.5">
             <MarkerCircle markerColour="text-blue-400" focused={focused} />
             {
               showLabel && 
@@ -69,7 +69,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         dstCoord !== undefined &&
         <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
-          <div className="flex items-center">
+          <div className="flex gap-3 items-center -translate-x-2.5">
             <MarkerCircle markerColour="text-orange-400" focused={focused} />
             {
               showLabel && 
@@ -88,7 +88,7 @@ export function MarkerCircle(
 )
 {
   return (
-    <Circle className={`w-5 h-5 ${markerColour} fill-current -translate-x-1/2 
+    <Circle className={`w-5 h-5 ${markerColour} fill-current
     ring-4 ring-black/10 rounded-full ${!focused && "opacity-25" }`} />
   )
 }
