@@ -3,8 +3,9 @@ import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
 import { useNoteStore } from '../utils/NotificationsStore';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
+import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
-import { MarkerCircle, RouteLine } from './RouteLine';
+import { RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
 
 // Type for single geo coordinate.
