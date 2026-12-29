@@ -12,11 +12,15 @@ interface NoteStoreState
     notes: Record<string, NoteStatus[]>;
     /** Control which status is displayed for each note. */
     noteStatusIdxs: Record<string, number>;
+    /** Triggers to start note deletion countdowns. */
+    countdownTriggers: Record<string, boolean>;
     
     /** Add new note to notes record. */
     addNote: (name: string, noteStatuses: NoteStatus[], statusIdx: number) => void;
     /** Update status of existing note. */
     updateNoteStatus: (name: string, newStatusIdx: number) => void;
+    /** Start countdown of mark deletion. */
+    startCountdown: (name: string) => void;
     /** Delete new note by name. */
     deleteNote: (name: string) => void;
 }
@@ -25,11 +29,14 @@ interface NoteStoreState
 export const useNoteStore = create<NoteStoreState>()(set => ({
     notes: {},
     noteStatusIdxs: {},
+    countdownTriggers: {},
+    
     addNote: (name: string, nodeStatuses: NoteStatus[], statusIdx: number) => 
         set(
             state => ({
                 notes: {...state.notes, [name]: nodeStatuses},
-                noteStatusIdxs: {...state.noteStatusIdxs, [name]: statusIdx}
+                noteStatusIdxs: {...state.noteStatusIdxs, [name]: statusIdx},
+                countdownTriggers: {...state.countdownTriggers, [name]: false}
             })
         ),
     updateNoteStatus: (name: string, newStatusIdx: number) => 
@@ -39,15 +46,24 @@ export const useNoteStore = create<NoteStoreState>()(set => ({
                 return {[name]: newStatusIdx, ...otherStatusIdxs}
             }
         ),
+    startCountdown: (name: string) => 
+        set(
+            state => {
+                const {[name]: prevFlag, ...otherTriggers} = state.countdownTriggers;
+                return {[name]: true, ...otherTriggers}
+            }
+        ),
     deleteNote: (name: string) => 
         set(
             state => {
                 const {[name]: _a, ...otherNotes} = state.notes;
                 const {[name]: _b, ...otherStatusIdxs} = state.noteStatusIdxs;
+                const {[name]: _c, ...otherTriggers} = state.countdownTriggers;
 
                 return {
                     notes: otherNotes,
-                    noteStatusIdxs: otherStatusIdxs
+                    noteStatusIdxs: otherStatusIdxs,
+                    countdownTriggers: otherTriggers
                 }
             }
         )
