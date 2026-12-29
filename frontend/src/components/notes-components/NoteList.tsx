@@ -12,7 +12,7 @@ export function NoteList()
     z-20 top-5 left-1/2 -translate-x-1/2 pointer-events-none">
       {
         Object.entries(noteList).map(([name, noteStatuses]) =>
-          <Note key={name} noteStatus={noteStatuses[statusIdxs[name]]} />
+          <Note key={name} name={name} noteStatus={noteStatuses[statusIdxs[name]]} />
         )
       }
     </div>
