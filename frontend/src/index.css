@@ -35,6 +35,10 @@
 {
     @apply bg-blue-100
 }
+@utility src-ring-colour
+{
+    @apply ring-blue-600/20;
+}
 @utility dst-text-colour 
 {
     @apply text-orange-500;
@@ -42,4 +46,8 @@
 @utility dst-bg-colour 
 {
     @apply bg-orange-100;
+}
+@utility dst-ring-colour
+{
+    @apply ring-orange-500/20;
 }
