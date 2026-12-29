@@ -5,6 +5,8 @@ import { getRouteStyle } from "../utils/getRouteStyle";
 import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
 import type { RouteDetails } from "./RouteEntry";
+import { MarkerLabel } from "./marker-components/MarkerLabel";
+import { MarkerCircle } from "./marker-components/MarkerCircle";
 
 /** Route line component to store route segments. */
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
@@ -57,7 +59,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         srcCoord !== undefined && 
         <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
-          <div className="flex items-center">
+          <div className="flex gap-3 items-center -translate-x-2.5">
             <MarkerCircle markerColour="text-blue-400" focused={focused} />
             {
               showLabel && 
@@ -69,7 +71,7 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         dstCoord !== undefined &&
         <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
-          <div className="flex items-center">
+          <div className="flex gap-3 items-center -translate-x-2.5">
             <MarkerCircle markerColour="text-orange-400" focused={focused} />
             {
               showLabel && 
@@ -80,28 +82,4 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       }
     </>
   );  
-}
-
-/** Custom styled markers for route lines. */
-export function MarkerCircle(
-  {markerColour, focused}: {markerColour: string, focused: boolean}
-)
-{
-  return (
-    <Circle className={`w-5 h-5 ${markerColour} fill-current -translate-x-1/2 
-    ring-4 ring-black/10 rounded-full ${!focused && "opacity-25" }`} />
-  )
-}
-
-/** Used to display the source and destination names on route markers. */
-function MarkerLabel(
-  {text, textColour, bgColour}: {text: string, textColour: string, bgColour: string}
-)
-{
-  return (
-    <div className={`font-bold min-w-[10ch] max-w-30 ${textColour} ${bgColour} 
-    rounded-2xl p-1 ring-2 ring-black/10`}>
-      {text}
-    </div>
-  )
 }
