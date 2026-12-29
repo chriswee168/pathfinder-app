@@ -1,9 +1,11 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
+import { useNoteStore } from '../utils/NotificationsStore';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
+import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
-import { MarkerCircle, RouteLine } from './RouteLine';
+import { RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
 
 // Type for single geo coordinate.
@@ -22,6 +24,8 @@ export function MapBox()
   const [srcChosen, setSrcChosen] = useState<boolean>(false);
   const [dstChosen, setDstChosen] = useState<boolean>(false);
 
+  const addNote = useNoteStore(state => state.addNote);
+
   // Remove all selected markers if modal is closed by user.
   const handleModalClose = () => {
     setSrcChosen(false);
@@ -39,12 +43,20 @@ export function MapBox()
     {
       setSrcMarker(marker);
       setSrcChosen(true);
+      addNote("srcMarkerNote", [{
+        icon: <MarkerCircle markerColour="text-blue-400" focused={true} />,
+        message: "Source marker selected."}
+      ], 0);
     }
     else
     {
       setDstMarker(marker);
       setDstChosen(true);
       setShowModal(true);
+      addNote("dstMarkerNote", [{
+        icon: <MarkerCircle markerColour="text-orange-400" focused={true} />,
+        message: "Destination marker selected."}
+      ], 0);
     }
   }
 
@@ -72,13 +84,13 @@ export function MapBox()
           }
           {
             srcChosen &&
-            <Marker latitude={srcMarker.lat} longitude={srcMarker.long} anchor="left">
+            <Marker latitude={srcMarker.lat} longitude={srcMarker.long}>
               <MarkerCircle markerColour="text-blue-400" focused={true} />
             </Marker>
           }
           {
             dstChosen &&
-            <Marker latitude={dstMarker.lat} longitude={dstMarker.long} anchor="left">
+            <Marker latitude={dstMarker.lat} longitude={dstMarker.long}>
               <MarkerCircle markerColour="text-orange-400" focused={true} />
             </Marker>
           }
