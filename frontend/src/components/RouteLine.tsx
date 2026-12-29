@@ -1,12 +1,11 @@
-import { Circle } from "lucide-react";
 import { Layer, Marker, Source } from "react-map-gl/maplibre";
 import { getRouteGeoJSON } from "../utils/getRouteGeoJSON";
 import { getRouteStyle } from "../utils/getRouteStyle";
 import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
-import type { RouteDetails } from "./RouteEntry";
-import { MarkerLabel } from "./marker-components/MarkerLabel";
 import { MarkerCircle } from "./marker-components/MarkerCircle";
+import { MarkerLabel } from "./marker-components/MarkerLabel";
+import type { RouteDetails } from "./RouteEntry";
 
 /** Route line component to store route segments. */
 export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
@@ -60,10 +59,10 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         srcCoord !== undefined && 
         <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
           <div className="flex gap-3 items-center -translate-x-2.5">
-            <MarkerCircle markerColour="text-blue-400" focused={focused} />
+            <MarkerCircle markerColour="src-text-colour" focused={focused} />
             {
               showLabel && 
-              <MarkerLabel text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+              <MarkerLabel text={routeDetails.srcName} textColour="src-text-colour" bgColour="src-bg-colour"/>
             }
           </div>
         </Marker>
@@ -72,10 +71,10 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
         dstCoord !== undefined &&
         <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
           <div className="flex gap-3 items-center -translate-x-2.5">
-            <MarkerCircle markerColour="text-orange-400" focused={focused} />
+            <MarkerCircle markerColour="dst-text-colour" focused={focused} />
             {
               showLabel && 
-              <MarkerLabel text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+              <MarkerLabel text={routeDetails.dstName} textColour="dst-text-colour" bgColour="dst-bg-colour"/>
             }
           </div>
         </Marker>

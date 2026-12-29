@@ -44,7 +44,7 @@ export function MapBox()
       setSrcMarker(marker);
       setSrcChosen(true);
       addNote("srcMarkerNote", [{
-        icon: <MarkerCircle markerColour="text-blue-400" focused={true} />,
+        icon: <MarkerCircle markerColour="src-text-colour" focused={true} />,
         message: "Source marker selected."}
       ], 0);
     }
@@ -54,7 +54,7 @@ export function MapBox()
       setDstChosen(true);
       setShowModal(true);
       addNote("dstMarkerNote", [{
-        icon: <MarkerCircle markerColour="text-orange-400" focused={true} />,
+        icon: <MarkerCircle markerColour="dst-text-colour" focused={true} />,
         message: "Destination marker selected."}
       ], 0);
     }
@@ -85,13 +85,13 @@ export function MapBox()
           {
             srcChosen &&
             <Marker latitude={srcMarker.lat} longitude={srcMarker.long}>
-              <MarkerCircle markerColour="text-blue-400" focused={true} />
+              <MarkerCircle markerColour="src-text-colour" focused={true} />
             </Marker>
           }
           {
             dstChosen &&
             <Marker latitude={dstMarker.lat} longitude={dstMarker.long}>
-              <MarkerCircle markerColour="text-orange-400" focused={true} />
+              <MarkerCircle markerColour="dst-text-colour" focused={true} />
             </Marker>
           }
         </Map>
