@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 /** Details to include in a note status. */
 export type NoteStatus = {
-    icon: React.ReactNode;
+    icon?: React.ReactNode;
     message: string;
 }
 
