@@ -17,3 +17,11 @@ export function addMarkerNote(
     ], 0);
     startCountdown(name);
 }
+
+/** Function for adding note to indicate pathfinding status. */
+export function addPathfindNote(name: string)
+{
+    const addNote = useNoteStore.getState().addNote;
+
+    
+}
