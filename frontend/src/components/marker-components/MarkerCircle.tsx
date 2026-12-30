@@ -7,6 +7,6 @@ export function MarkerCircle(
 {
   return (
     <Circle className={`w-5 h-5 ${markerColour} fill-current
-    ring-4 ${ringColour} rounded-full ${!focused && "opacity-25" }`} />
+    ring-4 ${ringColour} rounded-full ${!focused && "opacity-0" }`} />
   )
 }
