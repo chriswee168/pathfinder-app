@@ -1,9 +1,10 @@
-import { Circle } from "lucide-react";
 import { Layer, Marker, Source } from "react-map-gl/maplibre";
 import { getRouteGeoJSON } from "../utils/getRouteGeoJSON";
 import { getRouteStyle } from "../utils/getRouteStyle";
 import { joinSegmentCoords } from "../utils/joinSegmentCoords";
 import { useRouteCollectStore } from "../utils/RouteCollectStore";
+import { MarkerCircle } from "./marker-components/MarkerCircle";
+import { MarkerLabel } from "./marker-components/MarkerLabel";
 import type { RouteDetails } from "./RouteEntry";
 
 /** Route line component to store route segments. */
@@ -44,27 +45,24 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
   const [lineStyle, lineBorderStyle] = getRouteStyle(
     routeDetails.title, 
     routeDetails.colourHex,
-    focused
+    focused, showLabel
   );
 
   return (
     <>
       <Source type="geojson" data={routeGeoJSON}>
-          <Layer {...lineStyle} />
+        <Layer {...lineBorderStyle} />
+        <Layer {...lineStyle} />
       </Source>
       
-      <Source type="geojson" data={routeGeoJSON}>
-        <Layer {...lineBorderStyle} />
-      </Source>
-
       {
         srcCoord !== undefined && 
         <Marker longitude={srcCoord[0]} latitude={srcCoord[1]} anchor="left">
-          <div className="flex items-center">
-            <MarkerCircle markerColour="text-blue-400" focused={focused} />
+          <div className="flex gap-3 items-center -translate-x-2.5">
+            <MarkerCircle markerColour="src-text-colour" ringColour="src-ring-colour" focused={focused} />
             {
               showLabel && 
-              <MarkerLabel text={routeDetails.srcName} textColour="text-blue-400" bgColour="bg-blue-100"/>
+              <MarkerLabel text={routeDetails.srcName} textColour="src-text-colour" bgColour="src-bg-colour"/>
             }
           </div>
         </Marker>
@@ -72,39 +70,15 @@ export function RouteLine({routeDetails}: {routeDetails: RouteDetails})
       {
         dstCoord !== undefined &&
         <Marker longitude={dstCoord[0]} latitude={dstCoord[1]} anchor="left">
-          <div className="flex items-center">
-            <MarkerCircle markerColour="text-orange-400" focused={focused} />
+          <div className="flex gap-3 items-center -translate-x-2.5">
+            <MarkerCircle markerColour="dst-text-colour" ringColour="dst-ring-colour" focused={focused} />
             {
               showLabel && 
-              <MarkerLabel text={routeDetails.dstName} textColour="text-orange-400" bgColour="bg-orange-100"/>
+              <MarkerLabel text={routeDetails.dstName} textColour="dst-text-colour" bgColour="dst-bg-colour"/>
             }
           </div>
         </Marker>
       }
     </>
   );  
-}
-
-/** Custom styled markers for route lines. */
-export function MarkerCircle(
-  {markerColour, focused}: {markerColour: string, focused: boolean}
-)
-{
-  return (
-    <Circle className={`w-5 h-5 ${markerColour} fill-current -translate-x-1/2 
-    ring-4 ring-black/10 rounded-full ${!focused && "opacity-25" }`} />
-  )
-}
-
-/** Used to display the source and destination names on route markers. */
-function MarkerLabel(
-  {text, textColour, bgColour}: {text: string, textColour: string, bgColour: string}
-)
-{
-  return (
-    <div className={`font-bold min-w-[10ch] max-w-30 ${textColour} ${bgColour} 
-    rounded-2xl p-1 ring-2 ring-black/10`}>
-      {text}
-    </div>
-  )
 }

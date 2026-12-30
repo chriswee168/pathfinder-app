@@ -1,9 +1,11 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
+import { addMarkerNote } from '../utils/addNotes';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
+import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
-import { MarkerCircle, RouteLine } from './RouteLine';
+import { RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
 
 // Type for single geo coordinate.
@@ -39,12 +41,26 @@ export function MapBox()
     {
       setSrcMarker(marker);
       setSrcChosen(true);
+      
+      addMarkerNote(
+        "srcMarkerNote",
+        "Selected source",
+        <MarkerCircle markerColour="src-text-colour" 
+        ringColour="src-ring-colour" focused={true} />,
+      );
     }
     else
     {
       setDstMarker(marker);
       setDstChosen(true);
       setShowModal(true);
+      
+      addMarkerNote(
+        "dstMarkerNote",
+        "Selected destination",
+        <MarkerCircle markerColour="dst-text-colour" 
+        ringColour="dst-ring-colour" focused={true} />,
+      );
     }
   }
 
@@ -72,14 +88,14 @@ export function MapBox()
           }
           {
             srcChosen &&
-            <Marker latitude={srcMarker.lat} longitude={srcMarker.long} anchor="left">
-              <MarkerCircle markerColour="text-blue-400" focused={true} />
+            <Marker latitude={srcMarker.lat} longitude={srcMarker.long}>
+              <MarkerCircle markerColour="src-text-colour" ringColour="src-ring-colour" focused={true} />
             </Marker>
           }
           {
             dstChosen &&
-            <Marker latitude={dstMarker.lat} longitude={dstMarker.long} anchor="left">
-              <MarkerCircle markerColour="text-orange-400" focused={true} />
+            <Marker latitude={dstMarker.lat} longitude={dstMarker.long}>
+              <MarkerCircle markerColour="dst-text-colour" ringColour="dst-ring-colour" focused={true} />
             </Marker>
           }
         </Map>
@@ -94,3 +110,4 @@ export function MapBox()
     </div>
   )
 }
+

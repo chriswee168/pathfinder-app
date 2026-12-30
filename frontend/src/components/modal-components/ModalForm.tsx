@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../../api/apiCalcRoute";
+import { addPathfindNote } from "../../utils/addNotes";
 import { convertMetresStr } from "../../utils/convertMetresStr";
 import { convertSecsStr } from "../../utils/convertSecsStr";
 import { createStrFormData } from "../../utils/createStrFormData";
+import { useNoteStore } from "../../utils/NotificationsStore";
 import { useRouteCollectStore } from "../../utils/RouteCollectStore";
 import type { SrcDstCoords } from "../RouteModal";
 import type { RouteSegmentDetails } from "../RouteSegment";
@@ -25,6 +27,11 @@ type ModalFormType = {
 export function ModalForm(params: ModalFormType)
 {
   const addRouteDataEntry = useRouteCollectStore(state => state.addRouteDataEntry);
+  
+  // Required to manage pathfinding notification.
+  const startCountdown = useNoteStore(state => state.startCountdown);
+  const updateNoteStatus = useNoteStore(state => state.updateNoteStatus);
+  const pathfindNoteName: string = "pathfindNote";
 
   const [titleValid, setTitleValid] = useState<boolean>(true);
   const [srcValid, setSrcValid] = useState<boolean>(true);
@@ -85,6 +92,10 @@ export function ModalForm(params: ModalFormType)
 
     if (strInputsValid)
     {
+      // Add pathfinding note to indicate pathfinding has started.
+      // Default status is pending.
+      addPathfindNote(pathfindNoteName);
+
       // Send HTTP POST request to perform A* search and return route segments.
       apiCalcRoute(
         {
@@ -114,9 +125,22 @@ export function ModalForm(params: ModalFormType)
         addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
         params.showModalSetter(false);
         params.handleClose(); // Clear user selected source and destination markers.
+        
+        // Set pathfinding completed status.
+        updateNoteStatus(pathfindNoteName, 1);
+        startCountdown(pathfindNoteName);
 
       })
-      .catch(error => console.error(error));
+      .catch(error => {
+        if (error instanceof TypeError)
+        {
+          console.error(error)
+
+          // Set pathfinding error status.
+          updateNoteStatus(pathfindNoteName, 2);
+          startCountdown(pathfindNoteName);
+        }
+      });
     }
   }
 
