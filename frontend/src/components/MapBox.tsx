@@ -1,7 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
-import { addMarkerNote } from '../utils/addMarkerNote';
+import { addMarkerNote } from '../utils/addNotes';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
 import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
@@ -44,7 +44,7 @@ export function MapBox()
       
       addMarkerNote(
         "srcMarkerNote",
-        "Selected Source",
+        "Selected source",
         <MarkerCircle markerColour="src-text-colour" 
         ringColour="src-ring-colour" focused={true} />,
       );
@@ -57,7 +57,7 @@ export function MapBox()
       
       addMarkerNote(
         "dstMarkerNote",
-        "Selected Destination",
+        "Selected destination",
         <MarkerCircle markerColour="dst-text-colour" 
         ringColour="dst-ring-colour" focused={true} />,
       );
