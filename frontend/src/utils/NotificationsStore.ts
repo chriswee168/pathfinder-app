@@ -42,14 +42,14 @@ export const useNoteStore = create<NoteStoreState>()(set => ({
     updateNoteStatus: (name: string, newStatusIdx: number) => 
         set(
             state => {
-                const {[name]: prevStatusIdx, ...otherStatusIdxs} = state.noteStatusIdxs;
+                const {[name]: _, ...otherStatusIdxs} = state.noteStatusIdxs;
                 return {noteStatusIdxs: {[name]: newStatusIdx, ...otherStatusIdxs}}
             }
         ),
     startCountdown: (name: string) => 
         set(
             state => {
-                const {[name]: prevFlag, ...otherTriggers} = state.countdownTriggers;
+                const {[name]: _, ...otherTriggers} = state.countdownTriggers;
                 return {countdownTriggers: {[name]: true, ...otherTriggers}}
             }
         ),

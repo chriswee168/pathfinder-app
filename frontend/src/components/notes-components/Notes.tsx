@@ -18,6 +18,7 @@ export function Note({name, noteStatus, timeoutSecs}: NoteType)
   const countdownTriggers = useNoteStore(state => state.countdownTriggers);
 
   const firstRun = useRef(true);
+  const triggerCountdown: boolean = countdownTriggers[name];
   const transitionDurationMs = 500;
 
   /* Make notification automatically fade after N seconds and remove it 
@@ -31,7 +32,7 @@ export function Note({name, noteStatus, timeoutSecs}: NoteType)
     }
 
     // Only if specific countdown trigger for this note is set to true.
-    if (countdownTriggers[name])
+    if (triggerCountdown)
     {
       // Make note fade after N seconds.
       const timeoutID1 = setTimeout(
@@ -55,7 +56,7 @@ export function Note({name, noteStatus, timeoutSecs}: NoteType)
     }
   
   // Check if specific countdown trigger is changed.
-  }, [countdownTriggers[name]]);
+  }, [triggerCountdown, timeoutSecs, deleteNote, name]);
 
   return (
     <div className={`flex gap-2 text-gray-700 justify-center items-center w-fit h-9 bg-white p-2 
