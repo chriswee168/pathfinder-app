@@ -17,7 +17,7 @@ export function getRouteStyle(
         type: "line",
         paint: {
             'line-color': colour,
-            'line-opacity': focused ? 1.0 : 0.25,
+            'line-opacity': focused ? 1.0 : 0.0,
             'line-width': 5
         },
         layout: {
@@ -32,7 +32,7 @@ export function getRouteStyle(
         type: "line",
         paint: {
             'line-color': showLabel ? "#00000080" : "#0000001A",
-            'line-opacity': focused ? 1.0 : 0.25,
+            'line-opacity': focused ? 1.0 : 0.0,
             'line-width': 10
         },
         layout: {
