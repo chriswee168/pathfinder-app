@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useNoteStore, type NoteStatus } from "../../utils/NotificationsStore";
 
+type NoteType = {
+  /** Note name. */
+  name: string;
+  /** Message and optional icon to display. */
+  noteStatus: NoteStatus;
+  /** Time in seconds until note fades and gets deleted. */
+  timeoutSecs: number;
+}
+
 /** Notification component to display an icon and status. */
-export function Note({name, noteStatus}: {name: string, noteStatus: NoteStatus})
+export function Note({name, noteStatus, timeoutSecs}: NoteType)
 {
   const [hidden, setHidden] = useState<boolean>(false);
   const deleteNote = useNoteStore(state => state.deleteNote);
   const countdownTriggers = useNoteStore(state => state.countdownTriggers);
 
   const firstRun = useRef(true);
+  const transitionDurationMs = 500;
 
   /* Make notification automatically fade after N seconds and remove it 
     from note store. */
@@ -27,14 +37,14 @@ export function Note({name, noteStatus}: {name: string, noteStatus: NoteStatus})
       const timeoutID1 = setTimeout(
         () => {
           setHidden(true);
-        }, 3000
+        }, timeoutSecs * 1000
       );
 
       // Remove note M seconds later where M = N + transition duration.
       const timeoutID2 = setTimeout(
         () => {
           deleteNote(name);
-        }, 3500
+        }, timeoutSecs * 1000 + transitionDurationMs
       )
 
       // Cancel timeouts.
@@ -48,8 +58,8 @@ export function Note({name, noteStatus}: {name: string, noteStatus: NoteStatus})
   }, [countdownTriggers[name]]);
 
   return (
-    <div className={`flex gap-2 text-gray-700 justify-center items-center w-fit h-9 bg-white p-2 duration-500
-    rounded-3xl ring-2 ring-black/10 ${hidden && "opacity-0"}`}>
+    <div className={`flex gap-2 text-gray-700 justify-center items-center w-fit h-9 bg-white p-2 
+      duration-${transitionDurationMs} rounded-3xl ring-2 ring-black/10 ${hidden && "opacity-0"}`}>
       {noteStatus.icon}
       <p>{noteStatus.message}</p>
     </div>
