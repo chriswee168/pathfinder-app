@@ -16,7 +16,7 @@ export type GeoCoord = {
 
 export function MapBox()
 {
-  const [showModal, setShowModal] = useState<boolean>(true);
+  const [showModal, setShowModal] = useState<boolean>(false);
 
   // States required to display markers selected by user.
   const [srcMarker, setSrcMarker] = useState<GeoCoord>({lat: 0, long: 0});
