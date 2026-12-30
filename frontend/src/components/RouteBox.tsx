@@ -12,7 +12,7 @@ type ShowListState = {
  */
 export function RouteBox()
 {
-  const [showList, setShowList] = useState<boolean>(false);
+  const [showList, setShowList] = useState<boolean>(true);
 
   return (
     <div className={`absolute h-full w-90 flex flex-row-reverse bg-white/10 backdrop-blur-lg backdrop-saturate-150 z-10 
