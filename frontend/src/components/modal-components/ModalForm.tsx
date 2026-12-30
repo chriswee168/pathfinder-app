@@ -148,7 +148,7 @@ export function ModalForm(params: ModalFormType)
     <form className="w-114 mt-1" onSubmit={handleSubmit}>
       <table className="text-left w-full table-fixed">
         <colgroup>
-          <col className="w-31" />
+          <col className="w-35" />
           <col className="w-55" />
         </colgroup>
         <tbody>
@@ -215,7 +215,7 @@ export function ModalForm(params: ModalFormType)
       </table>
       <div className="flex flex-row-reverse">
         <button className="rounded-4xl bg-gray-700 text-white hover:bg-black 
-        cursor-pointer w-25 h-12 text-2xl pb-1" type="submit">Apply</button>
+        cursor-pointer w-35 h-12 text-2xl" type="submit">Get Route</button>
       </div>
     </form>
   )
