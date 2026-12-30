@@ -1,4 +1,4 @@
-import { PathfindComplete, PathfindFailed, PathfindPending } from "../components/notes-components/NotesIcons";
+import { PathfindCompleteIcon, PathfindFailedIcon, PathfindPendingIcon } from "../components/notes-components/NotesIcons";
 import { useNoteStore } from "./NotificationsStore";
 
 /** Helper function for adding notes to indicate user has selected locations on the map. */
@@ -28,16 +28,16 @@ export function addPathfindNote(name: string)
         name,
         [
             {
-                icon: <PathfindPending/>,
-                message: "Calculating route..."
+                icon: <PathfindPendingIcon/>,
+                message: "Calculating shortest route..."
             },
             {
-                icon: <PathfindComplete/>,
-                message: "Route calculated."
+                icon: <PathfindCompleteIcon/>,
+                message: "Calculated shortest route."
             },
             {
-                icon: <PathfindFailed/>,
-                message: "Failed backend API connection."
+                icon: <PathfindFailedIcon/>,
+                message: "Backend API connection failed."
             }
         ], 0
     )
