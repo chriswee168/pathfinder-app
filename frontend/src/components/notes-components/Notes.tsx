@@ -14,7 +14,7 @@ export function Note({name, noteStatus}: {name: string, noteStatus: NoteStatus})
     from note store. */
   useEffect(() => {
     // Ignore first run.
-    if (firstRun)
+    if (firstRun.current)
     {
       firstRun.current = false;
       return;
