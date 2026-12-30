@@ -19,7 +19,7 @@ export function RouteList()
           <span className="text-4xl">No Routes</span><br/>
           Select source and destination on <br/> the map to create a new route.
         </p> : 
-        Object.entries(routeDataEntries).map(([_, routeData]) => 
+        Object.entries(routeDataEntries).map(([,routeData]) => 
           <RouteEntry 
             key={routeData.title}
             title={routeData.title}
