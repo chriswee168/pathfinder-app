@@ -48,7 +48,7 @@ export function Note({name, noteStatus}: {name: string, noteStatus: NoteStatus})
   }, [countdownTriggers[name]]);
 
   return (
-    <div className={`flex gap-2 justify-center items-center w-fit h-9 bg-white p-2 duration-500
+    <div className={`flex gap-2 text-gray-700 justify-center items-center w-fit h-9 bg-white p-2 duration-500
     rounded-3xl ring-2 ring-black/10 ${hidden && "opacity-0"}`}>
       {noteStatus.icon}
       <p>{noteStatus.message}</p>
