@@ -1,7 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
-import { useNoteStore } from '../utils/NotificationsStore';
+import { addMarkerNote } from '../utils/addNotes';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
 import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
@@ -24,8 +24,6 @@ export function MapBox()
   const [srcChosen, setSrcChosen] = useState<boolean>(false);
   const [dstChosen, setDstChosen] = useState<boolean>(false);
 
-  const addNote = useNoteStore(state => state.addNote);
-
   // Remove all selected markers if modal is closed by user.
   const handleModalClose = () => {
     setSrcChosen(false);
@@ -43,20 +41,26 @@ export function MapBox()
     {
       setSrcMarker(marker);
       setSrcChosen(true);
-      addNote("srcMarkerNote", [{
-        icon: <MarkerCircle markerColour="text-blue-400" focused={true} />,
-        message: "Source marker selected."}
-      ], 0);
+      
+      addMarkerNote(
+        "srcMarkerNote",
+        "Selected source",
+        <MarkerCircle markerColour="src-text-colour" 
+        ringColour="src-ring-colour" focused={true} />,
+      );
     }
     else
     {
       setDstMarker(marker);
       setDstChosen(true);
       setShowModal(true);
-      addNote("dstMarkerNote", [{
-        icon: <MarkerCircle markerColour="text-orange-400" focused={true} />,
-        message: "Destination marker selected."}
-      ], 0);
+      
+      addMarkerNote(
+        "dstMarkerNote",
+        "Selected destination",
+        <MarkerCircle markerColour="dst-text-colour" 
+        ringColour="dst-ring-colour" focused={true} />,
+      );
     }
   }
 
@@ -85,13 +89,13 @@ export function MapBox()
           {
             srcChosen &&
             <Marker latitude={srcMarker.lat} longitude={srcMarker.long}>
-              <MarkerCircle markerColour="text-blue-400" focused={true} />
+              <MarkerCircle markerColour="src-text-colour" ringColour="src-ring-colour" focused={true} />
             </Marker>
           }
           {
             dstChosen &&
             <Marker latitude={dstMarker.lat} longitude={dstMarker.long}>
-              <MarkerCircle markerColour="text-orange-400" focused={true} />
+              <MarkerCircle markerColour="dst-text-colour" ringColour="dst-ring-colour" focused={true} />
             </Marker>
           }
         </Map>
@@ -106,3 +110,4 @@ export function MapBox()
     </div>
   )
 }
+
