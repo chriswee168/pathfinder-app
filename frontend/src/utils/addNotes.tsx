@@ -33,11 +33,11 @@ export function addPathfindNote(name: string)
             },
             {
                 icon: <PathfindCompleteIcon/>,
-                message: "Calculated shortest route."
+                message: "Calculated shortest route"
             },
             {
                 icon: <PathfindFailedIcon/>,
-                message: "Backend API connection failed."
+                message: "Backend API connection failed"
             }
         ], 0
     )

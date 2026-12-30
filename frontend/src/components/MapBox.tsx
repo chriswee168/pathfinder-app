@@ -44,7 +44,7 @@ export function MapBox()
       
       addMarkerNote(
         "srcMarkerNote",
-        "Selected Source",
+        "Selected source",
         <MarkerCircle markerColour="src-text-colour" 
         ringColour="src-ring-colour" focused={true} />,
       );
@@ -57,7 +57,7 @@ export function MapBox()
       
       addMarkerNote(
         "dstMarkerNote",
-        "Selected Destination",
+        "Selected destination",
         <MarkerCircle markerColour="dst-text-colour" 
         ringColour="dst-ring-colour" focused={true} />,
       );
