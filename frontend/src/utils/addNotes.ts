@@ -2,7 +2,9 @@ import { useNoteStore } from "./NotificationsStore";
 
 /** Helper function for adding notes to indicate user has selected locations on the map. */
 export function addMarkerNote(
-    name: string, message: string, icon?: React.ReactNode
+    name: string, 
+    message: string, 
+    icon: React.ReactNode
 )
 {
     const addNote = useNoteStore.getState().addNote;

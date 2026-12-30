@@ -1,7 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
-import { addMarkerNote } from '../utils/addMarkerNote';
+import { addMarkerNote } from '../utils/addNotes';
 import { useRouteCollectStore } from '../utils/RouteCollectStore';
 import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
