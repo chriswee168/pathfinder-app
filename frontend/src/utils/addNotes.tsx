@@ -23,6 +23,7 @@ export function addMarkerNote(
 export function addPathfindNote(name: string)
 {
     const addNote = useNoteStore.getState().addNote;
+    const failedHeading: string = "Failed to calculate route";
 
     addNote(
         name,
@@ -37,8 +38,12 @@ export function addPathfindNote(name: string)
             },
             {
                 icon: <PathfindFailedIcon/>,
-                message: "Backend API connection failed"
-            }
+                message: failedHeading + ": Route does not exist"
+            },
+            {
+                icon: <PathfindFailedIcon/>,
+                message: failedHeading + ": Backend API connection failed"
+            },
         ], 0
     )
 }

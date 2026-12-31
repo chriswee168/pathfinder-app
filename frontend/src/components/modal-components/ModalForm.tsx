@@ -112,32 +112,43 @@ export function ModalForm(params: ModalFormType)
         return response.json();
       })
       .then((routeSegments: RouteSegmentDetails[]) => {
-        let totalDistM: number = 0, totalSecs: number = 0;
-        for (const segment of routeSegments)
+        if (routeSegments == null)
         {
-          totalDistM += segment.length_m;
-          totalSecs += segment.travel_time_s;
+          // Set pathfinding completed status.
+          updateNoteStatus(pathfindNoteName, 2);
+        }
+        else
+        {
+          // Get total distance and travel time of route.
+          let totalDistM: number = 0, totalSecs: number = 0;
+          for (const segment of routeSegments)
+          {
+            totalDistM += segment.length_m;
+            totalSecs += segment.travel_time_s;
+          }
+          const totalTimeStr = convertSecsStr(totalSecs);
+          const totalDistStr = convertMetresStr(totalDistM);
+
+          // Add new route, close modal and remove original source and destination markers.
+          addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
+          params.showModalSetter(false);
+          params.handleClose(); // Clear user selected source and destination markers.
+          
+          // Set pathfinding completed status.
+          updateNoteStatus(pathfindNoteName, 1);
         }
 
-        const totalTimeStr = convertSecsStr(totalSecs);
-        const totalDistStr = convertMetresStr(totalDistM);
-        console.log(totalTimeStr, totalDistStr);
-        addNewRoute(formDataStr, totalTimeStr, totalDistStr, routeSegments);
-        params.showModalSetter(false);
-        params.handleClose(); // Clear user selected source and destination markers.
-        
-        // Set pathfinding completed status.
-        updateNoteStatus(pathfindNoteName, 1);
+        // Close the notification.
         startCountdown(pathfindNoteName);
-
       })
       .catch(error => {
+        // If backend API connection fails.
         if (error instanceof TypeError)
         {
           console.error(error)
 
           // Set pathfinding error status.
-          updateNoteStatus(pathfindNoteName, 2);
+          updateNoteStatus(pathfindNoteName, 3);
           startCountdown(pathfindNoteName);
         }
       });
