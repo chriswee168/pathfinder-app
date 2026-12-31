@@ -13,7 +13,7 @@ jobs:
         with:
           working-directory: backend/rust_lib
           command: build
-          args: --release --out dist
+          args: --release -i python3.11 --out dist
           manylinux: auto
       - uses: actions/upload-artifact@v4
         with:
