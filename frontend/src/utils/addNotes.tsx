@@ -1,8 +1,8 @@
-import { PathfindCompleteIcon, PathfindFailedIcon, PathfindPendingIcon } from "../components/notes-components/NotesIcons";
+import { ErrorIcon, PathfindCompleteIcon, PathfindPendingIcon } from "../components/notes-components/NotesIcons";
 import { useNoteStore } from "./NotificationsStore";
 
-/** Helper function for adding notes to indicate user has selected locations on the map. */
-export function addMarkerNote(
+/** Helper function for adding notes. */
+export function addNoteHelper(
     name: string, 
     message: string, 
     icon: React.ReactNode
@@ -11,7 +11,7 @@ export function addMarkerNote(
     const addNote = useNoteStore.getState().addNote;
     const startCountdown = useNoteStore.getState().startCountdown;
 
-    // Add marker note and immediately trigger countdown to deletion.
+    // Add note and immediately trigger countdown to deletion.
     addNote(name, [{
         icon: icon,
         message: message}
@@ -37,11 +37,11 @@ export function addPathfindNote(name: string)
                 message: "Calculated shortest route"
             },
             {
-                icon: <PathfindFailedIcon/>,
+                icon: <ErrorIcon/>,
                 message: failedHeading + ": Route does not exist"
             },
             {
-                icon: <PathfindFailedIcon/>,
+                icon: <ErrorIcon/>,
                 message: failedHeading + ": Backend API connection failed"
             },
         ], 0

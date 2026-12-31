@@ -1,12 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { apiCalcRoute } from "../../api/apiCalcRoute";
-import { addPathfindNote } from "../../utils/addNotes";
+import { addNoteHelper, addPathfindNote } from "../../utils/addNotes";
 import { convertMetresStr } from "../../utils/convertMetresStr";
 import { convertSecsStr } from "../../utils/convertSecsStr";
 import { createStrFormData } from "../../utils/createStrFormData";
+import { HttpError } from "../../utils/errorClasses";
 import { useNoteStore } from "../../utils/NotificationsStore";
 import { useRouteCollectStore } from "../../utils/RouteCollectStore";
+import { ErrorIcon } from "../notes-components/NotesIcons";
 import type { SrcDstCoords } from "../RouteModal";
 import type { RouteSegmentDetails } from "../RouteSegment";
 import { ModalNumberInput, ModalStringInput } from "./ModalInputs";
@@ -31,6 +33,7 @@ export function ModalForm(params: ModalFormType)
   // Required to manage pathfinding notification.
   const startCountdown = useNoteStore(state => state.startCountdown);
   const updateNoteStatus = useNoteStore(state => state.updateNoteStatus);
+  const deleteNote = useNoteStore(state => state.deleteNote);
   const pathfindNoteName: string = "pathfindNote";
 
   const [titleValid, setTitleValid] = useState<boolean>(true);
@@ -108,7 +111,7 @@ export function ModalForm(params: ModalFormType)
         }
       )
       .then(response => {
-        if (!response.ok) throw new Error(`Error: ${response.status} ${response.statusText}`);
+        if (!response.ok) throw new HttpError(response.status, response.statusText);
         return response.json();
       })
       .then((routeSegments: RouteSegmentDetails[]) => {
@@ -142,14 +145,21 @@ export function ModalForm(params: ModalFormType)
         startCountdown(pathfindNoteName);
       })
       .catch(error => {
+        console.error(error)
+
         // If backend API connection fails.
         if (error instanceof TypeError)
         {
-          console.error(error)
-
           // Set pathfinding error status.
           updateNoteStatus(pathfindNoteName, 3);
           startCountdown(pathfindNoteName);
+        }
+        // If received HTTP code other than 200 OK.
+        else if (error instanceof HttpError)
+        {
+          deleteNote(pathfindNoteName);
+          addNoteHelper("httpError", `Received HTTP code ${error.errorCode}: ${error.message}`, <ErrorIcon/>);
+          startCountdown("httpError");
         }
       });
     }

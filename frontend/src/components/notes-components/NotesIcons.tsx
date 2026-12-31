@@ -17,7 +17,7 @@ export function PathfindCompleteIcon()
 }
 
 /** Red cross if pathfinding failed. */
-export function PathfindFailedIcon()
+export function ErrorIcon()
 {
   return (
     <X className="text-red-600" strokeWidth={4} strokeLinecap="butt" strokeLinejoin="miter" />
