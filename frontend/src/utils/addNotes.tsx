@@ -30,11 +30,11 @@ export function addPathfindNote(name: string)
         [
             {
                 icon: <PathfindPendingIcon/>,
-                message: "Calculating shortest route..."
+                message: "Calculating quickest route..."
             },
             {
                 icon: <PathfindCompleteIcon/>,
-                message: "Calculated shortest route"
+                message: "Calculated quickest route"
             },
             {
                 icon: <ErrorIcon/>,
