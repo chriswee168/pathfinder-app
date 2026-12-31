@@ -6,7 +6,7 @@ export const BASE_URL = import.meta.env.VITE_BASE_URL ?? `${localhostURL}:${loca
 
 // All API endpoints.
 export const API_ENDPOINTS = {
-    // Calculate the shortest path between two lat/long coordinates 
+    // Calculate the quickest path between two lat/long coordinates 
     // using A* search algorithm.
     calc_route_v1: "/api/v1/route"
 } as const;
