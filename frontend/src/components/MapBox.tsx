@@ -1,3 +1,5 @@
+import { setWorkerUrl } from 'maplibre-gl';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import { useState } from 'react';
 import Map, { Marker, NavigationControl, type MapLayerMouseEvent } from 'react-map-gl/maplibre';
@@ -7,6 +9,9 @@ import { MarkerCircle } from './marker-components/MarkerCircle';
 import type { RouteDetails } from './RouteEntry';
 import { RouteLine } from './RouteLine';
 import { RouteModal } from './RouteModal';
+
+// For npm run preview.
+setWorkerUrl(workerUrl);
 
 // Type for single geo coordinate.
 export type GeoCoord = {

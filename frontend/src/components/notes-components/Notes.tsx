@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNoteStore, type NoteStatus } from "../../utils/NotificationsStore";
 
 type NoteType = {
@@ -17,20 +17,12 @@ export function Note({name, noteStatus, timeoutSecs}: NoteType)
   const deleteNote = useNoteStore(state => state.deleteNote);
   const countdownTriggers = useNoteStore(state => state.countdownTriggers);
 
-  const firstRun = useRef(true);
   const triggerCountdown: boolean = countdownTriggers[name];
   const transitionDurationMs = 500;
 
   /* Make notification automatically fade after N seconds and remove it 
     from note store. */
   useEffect(() => {
-    // Ignore first run.
-    if (firstRun.current)
-    {
-      firstRun.current = false;
-      return;
-    }
-
     // Only if specific countdown trigger for this note is set to true.
     if (triggerCountdown)
     {
