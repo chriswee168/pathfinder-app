@@ -1,6 +1,6 @@
 use std::collections::{BinaryHeap, HashMap, HashSet};
 
-use crate::graph::{haversine::haversine, types::{Edge, GraphMap, Node, NodeIDWrapper}};
+use crate::{graph::{haversine::haversine, types::{Edge, GraphMap, Node, NodeIDWrapper}}, utils::match_highway::match_highway};
 
 /// Implement A* search algorithm from start to end node.
 /// Return the shortest route between start and end node as a vector of string tuples.
@@ -62,7 +62,8 @@ pub fn a_star_search(
                         );
 
                         // Calculate updated cost from heuristic.
-                        let updated_cost: f32 = current_cost + edge.travel_time_s + hav_dist;
+                        let highway_val: f32 = match_highway(&edge.highway);
+                        let updated_cost: f32 = current_cost + edge.travel_time_s + highway_val + hav_dist;
 
                         // Add dst node ID wrapper to priority queue.
                         let dst_node_id_wrapper: NodeIDWrapper = NodeIDWrapper {
