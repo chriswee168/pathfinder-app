@@ -12,6 +12,7 @@ pub struct Edge {
     pub src_coord: (f32, f32),
     pub dst_coord: (f32, f32),
     pub street_name: String,
+    pub highway: String,
     pub speed_kph: f32,
     pub travel_time_s: f32,
     pub length_m: f32,

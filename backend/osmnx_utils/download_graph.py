@@ -106,6 +106,7 @@ def create_graph_dict(graph) -> dict:
         v = index[1]
         key = index[2]
         street_name = row["name"]
+        highway = row["highway"]
         speed_kph = row["speed_kph"]
         travel_time_s = row["travel_time"]
         length_m = row["length"]
@@ -120,6 +121,9 @@ def create_graph_dict(graph) -> dict:
             if not isinstance(street_name, str):
                 street_name = "N/A"
 
+        if isinstance(highway, list):
+            highway = "/".join(highway)
+
         # Include source and destination geographical coordinates.
         src_coord = (graph_dict[u]["lat"], graph_dict[u]["long"])
         dst_coord = (graph_dict[v]["lat"], graph_dict[v]["long"])
@@ -129,6 +133,7 @@ def create_graph_dict(graph) -> dict:
             "src_coord": src_coord,
             "dst_coord": dst_coord,
             "street_name": street_name,
+            "highway": highway,
             "speed_kph": speed_kph,
             "travel_time_s": travel_time_s,
             "length_m": length_m,
